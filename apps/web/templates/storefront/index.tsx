@@ -88,6 +88,7 @@ export default function Storefront({ accent = 'danger' }: { accent?: Accent }) {
   const shopRef = React.useRef<HTMLElement>(null);
   const viewTitle = React.useId();
   const checkoutTitle = React.useId();
+  const uid = React.useId();
 
   const products = React.useMemo(() => {
     const list = PRODUCTS.filter((p) => (cats.length === 0 || cats.includes(p.category)) && p.price <= maxPrice && (!inStock || p.stock > 0));
@@ -166,13 +167,14 @@ export default function Storefront({ accent = 'danger' }: { accent?: Accent }) {
     setCheckoutOpen(true);
   };
 
-  const filterPanel = (
+  // Rendered twice (sidebar and mobile panel), so each placement gets its own ids.
+  const filterPanel = (place: string) => (
     <Stack spacing={2.5}>
       <Box>
-        <Typography id="sf-cat" sx={{ fontWeight: 700, fontSize: 14, mb: 0.5 }}>
+        <Typography id={`${uid}-${place}-cat`} sx={{ fontWeight: 700, fontSize: 14, mb: 0.5 }}>
           Category
         </Typography>
-        <Box role="group" aria-labelledby="sf-cat" sx={{ display: 'grid' }}>
+        <Box role="group" aria-labelledby={`${uid}-${place}-cat`} sx={{ display: 'grid' }}>
           {CATEGORIES.map((c) => (
             <Checkbox
               key={c}
@@ -186,11 +188,11 @@ export default function Storefront({ accent = 'danger' }: { accent?: Accent }) {
         </Box>
       </Box>
       <Box>
-        <Typography id="sf-price" sx={{ fontWeight: 700, fontSize: 14, mb: 0.5 }}>
+        <Typography id={`${uid}-${place}-price`} sx={{ fontWeight: 700, fontSize: 14, mb: 0.5 }}>
           Max price: {money(maxPrice).replace('.00', '')}
         </Typography>
         <Box sx={{ px: 1 }}>
-          <Slider size="sm" color={accent} min={20} max={MAX_PRICE} step={5} value={maxPrice} onChange={(_, v) => setMaxPrice(v as number)} aria-labelledby="sf-price" getAriaValueText={(v) => `$${v}`} />
+          <Slider size="sm" color={accent} min={20} max={MAX_PRICE} step={5} value={maxPrice} onChange={(_, v) => setMaxPrice(v as number)} aria-labelledby={`${uid}-${place}-price`} getAriaValueText={(v) => `$${v}`} />
         </Box>
       </Box>
       <Checkbox size="sm" color={accent} label="In stock only" checked={inStock} onChange={(e) => setInStock(e.target.checked)} />
@@ -304,10 +306,10 @@ export default function Storefront({ accent = 'danger' }: { accent?: Accent }) {
 
         <Box sx={{ display: 'grid', gap: filtersOpen ? 3 : 0, gridTemplateColumns: 'minmax(0, 1fr)', [CQ.md]: { gap: 3, gridTemplateColumns: '220px minmax(0, 1fr)' } }}>
           <Box component="aside" aria-label="Filters" id="sf-filters">
-            <Box sx={{ display: 'none', [CQ.md]: { display: 'block', position: 'sticky', top: 110 } }}>{filterPanel}</Box>
+            <Box sx={{ display: 'none', [CQ.md]: { display: 'block', position: 'sticky', top: 110 } }}>{filterPanel('side')}</Box>
             <Box sx={{ [CQ.md]: { display: 'none' } }}>
               <Collapse in={filtersOpen}>
-                <Box sx={{ p: 2, border: 1, borderColor: 'divider', borderRadius: '16px', bgcolor: 'background.paper' }}>{filterPanel}</Box>
+                <Box sx={{ p: 2, border: 1, borderColor: 'divider', borderRadius: '16px', bgcolor: 'background.paper' }}>{filterPanel('panel')}</Box>
               </Collapse>
             </Box>
           </Box>
@@ -330,7 +332,7 @@ export default function Storefront({ accent = 'danger' }: { accent?: Accent }) {
                       <ProductArt shape={p.shape} glaze={p.glazes[0]} />
                       <Stack direction="row" sx={{ position: 'absolute', top: 10, left: 10, gap: 0.5 }}>
                         {p.isNew && <Chip size="xs" variant="solid" color={accent} label="New" />}
-                        {soldOut ? <Chip size="xs" variant="solid" color="neutral" label="Sold out" /> : p.stock <= 5 && <Chip size="xs" variant="soft" color="warning" label={`Only ${p.stock} left`} />}
+                        {soldOut ? <Chip size="xs" variant="solid" color="neutral" label="Sold out" /> : p.stock <= 5 && <Chip size="xs" variant="solid" color="warning" label={`Only ${p.stock} left`} />}
                       </Stack>
                       <Button
                         className="qv"

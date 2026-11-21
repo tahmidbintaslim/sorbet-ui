@@ -445,7 +445,7 @@ function SettingsView({
           variant="soft"
           value={tab}
           onChange={onTabChange}
-          aria-label="Settings sections"
+          aria-label="Acme settings sections"
           tabs={[
             {
               id: 'profile',

@@ -147,7 +147,7 @@ export default function SaasLanding({ accent = 'primary' }: { accent?: Accent })
         <Box component="header" sx={{ position: 'sticky', top: 0, zIndex: 5, backdropFilter: 'blur(12px)', bgcolor: (t) => (t.palette.mode === 'dark' ? 'rgba(15,23,42,.82)' : 'rgba(255,255,255,.85)'), borderBottom: 1, borderColor: 'divider' }}>
           <Stack direction="row" sx={{ ...WRAP, alignItems: 'center', gap: 2, minHeight: 64 }}>
             <Box sx={{ flex: 1 }}>{brand}</Box>
-            <Box component="nav" aria-label="Main" sx={{ display: 'none', [CQ.md]: { display: 'flex' }, gap: 0.5 }}>
+            <Box component="nav" aria-label="Fernway" sx={{ display: 'none', [CQ.md]: { display: 'flex' }, gap: 0.5 }}>
               {NAV.map((n) => (
                 <Button key={n.id} variant="plain" color="neutral" size="sm" onClick={() => go(n.id)}>
                   {n.label}
@@ -401,7 +401,7 @@ export default function SaasLanding({ accent = 'primary' }: { accent?: Accent })
                     {f.q}
                   </Typography>
                 </AccordionSummary>
-                <AccordionDetails id={`fw-faq-${i}`} sx={{ px: 0, pt: 0, pb: 2.5 }}>
+                <AccordionDetails sx={{ px: 0, pt: 0, pb: 2.5 }}>
                   <Typography sx={{ color: 'text.secondary' }}>{f.a}</Typography>
                 </AccordionDetails>
               </Accordion>

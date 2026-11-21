@@ -91,7 +91,7 @@ function SelectDemo({ x, ...p }: P) {
 
 function PaginationDemo({ x, ...p }: P) {
   const [page, setPage] = React.useState(2);
-  return <Pagination {...p} {...x} count={8} page={page} onChange={(_e, n) => setPage(n)} />;
+  return <Pagination {...p} {...x} aria-label="Pagination playground" count={8} page={page} onChange={(_e, n) => setPage(n)} />;
 }
 
 function SliderDemo({ x, ...p }: P) {
@@ -484,7 +484,7 @@ export const DEMOS: Demo[] = [
   },
   {
     slug: 'breadcrumbs',
-    render: (p) => <Breadcrumbs {...p} items={crumbs} />,
+    render: (p) => <Breadcrumbs {...p} aria-label="Breadcrumb playground" items={crumbs} />,
     code: (p) =>
       `<Breadcrumbs ${attrs(p)}\n  items={[\n    { id: 'home', label: 'Home', href: '/' },\n    { id: 'docs', label: 'Docs', href: '/docs' },\n    { id: 'components', label: 'Components', href: '/docs/components' },\n    { id: 'current', label: 'Breadcrumbs' },\n  ]}\n/>`,
   },
@@ -512,7 +512,7 @@ export const DEMOS: Demo[] = [
     flags: ['clickable', 'loading'],
     render: (p, x) => (
       <Card {...p} {...x} sx={{ p: 2, width: 260, maxWidth: '100%' }}>
-        <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
+        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700 }}>
           Card title
         </Typography>
         <Typography variant="body2">Cards group related content.</Typography>

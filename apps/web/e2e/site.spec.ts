@@ -562,7 +562,7 @@ test('demo: the new-order dialog starts empty after Cancel and Escape', async ({
 test('demo: settings keep edits across tabs and views; Save and Cancel work', async ({ page }) => {
   await page.goto('/demo#settings');
   const app = page.getByTestId('demo-app');
-  const sections = app.getByRole('tablist', { name: 'Settings sections' });
+  const sections = app.getByRole('tablist', { name: 'Acme settings sections' });
   const email = app.getByRole('textbox', { name: 'Email' });
 
   await email.fill('sam@acme.example');
