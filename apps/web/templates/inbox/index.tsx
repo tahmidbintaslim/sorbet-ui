@@ -61,6 +61,8 @@ export default function Inbox({ accent = 'secondary' }: { accent?: Accent }) {
   const listHeading = React.useRef<HTMLHeadingElement>(null);
   const readHeading = React.useRef<HTMLHeadingElement>(null);
   const composeTitle = React.useId();
+  const uid = React.useId();
+  const listTitle = `${uid}-list-title`;
 
   const needle = query.trim().toLowerCase();
   const list = mail.filter(
@@ -156,7 +158,8 @@ export default function Inbox({ accent = 'secondary' }: { accent?: Accent }) {
     </ButtonBase>
   );
 
-  const folders = (
+  // Rendered twice (sidebar and drawer), so each placement gets its own ids.
+  const folders = (place: string) => (
     <Stack spacing={2} sx={{ p: 1.5 }}>
       <Button
         color={accent}
@@ -173,10 +176,10 @@ export default function Inbox({ accent = 'secondary' }: { accent?: Accent }) {
         {FOLDERS.map((f) => navItem(f.id, folder === f.id && !label, () => goFolder(f.id), f.icon, f.label, f.id === 'inbox' || f.id === 'starred' ? unreadIn(f.id) : undefined))}
       </Box>
       <Box>
-        <Typography id="inbox-labels" sx={{ px: 1.5, pb: 0.5, fontSize: 12, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '.06em' }}>
+        <Typography id={`${uid}-${place}-labels`} sx={{ px: 1.5, pb: 0.5, fontSize: 12, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '.06em' }}>
           Labels
         </Typography>
-        <Box role="group" aria-labelledby="inbox-labels" sx={{ display: 'grid', gap: 0.25 }}>
+        <Box role="group" aria-labelledby={`${uid}-${place}-labels`} sx={{ display: 'grid', gap: 0.25 }}>
           {LABELS.map((l) =>
             navItem(l, label === l, () => goFolder('inbox', l), <Box aria-hidden sx={{ width: 10, height: 10, mx: '5px', borderRadius: '50%', bgcolor: colorPalette[LABEL_COLOR[l]][500] }} />, l),
           )}
@@ -189,7 +192,7 @@ export default function Inbox({ accent = 'secondary' }: { accent?: Accent }) {
   const listPane = (
     <Box
       component="section"
-      aria-labelledby="inbox-list-title"
+      aria-labelledby={listTitle}
       sx={{
         display: reading ? 'none' : 'flex',
         flexDirection: 'column',
@@ -205,7 +208,7 @@ export default function Inbox({ accent = 'secondary' }: { accent?: Accent }) {
           <IconButton aria-label="Open folders" aria-expanded={navOpen} onClick={() => setNavOpen(true)} edge="start" sx={{ [CQ.lg]: { display: 'none' }, ...TAP }}>
             <MenuIcon />
           </IconButton>
-          <Typography ref={listHeading} id="inbox-list-title" component="h2" tabIndex={-1} sx={{ flex: 1, fontWeight: 800, fontSize: 20, letterSpacing: '-0.02em', outline: 'none' }}>
+          <Typography ref={listHeading} id={listTitle} component="h2" tabIndex={-1} sx={{ flex: 1, fontWeight: 800, fontSize: 20, letterSpacing: '-0.02em', outline: 'none' }}>
             {title}
           </Typography>
           <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>{list.length} {list.length === 1 ? 'message' : 'messages'}</Typography>
@@ -473,7 +476,7 @@ export default function Inbox({ accent = 'secondary' }: { accent?: Accent }) {
         <Box component="aside" aria-label="Mailbox" sx={{ display: 'none', [CQ.lg]: { display: 'flex' }, flexDirection: 'column', width: 236, flexShrink: 0, borderRight: 1, borderColor: 'divider', bgcolor: 'background.paper' }}>
           <Brand accent={accent} />
           <Divider />
-          {folders}
+          {folders('side')}
         </Box>
         {listPane}
         {readingPane}
@@ -488,7 +491,7 @@ export default function Inbox({ accent = 'secondary' }: { accent?: Accent }) {
             </IconButton>
           </Stack>
           <Divider />
-          {folders}
+          {folders('drawer')}
         </Box>
       </Drawer>
 

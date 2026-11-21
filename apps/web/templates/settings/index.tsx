@@ -121,6 +121,7 @@ export default function Settings({ accent = 'info' }: { accent?: Accent }) {
   const heading = React.useRef<HTMLHeadingElement>(null);
   const inviteTitle = React.useId();
   const deleteTitle = React.useId();
+  const sectionTitle = React.useId();
 
   const p = draft.profile;
   const profileErrors = {
@@ -594,9 +595,9 @@ export default function Settings({ accent = 'info' }: { accent?: Accent }) {
             );
           })}
         </Box>
-        <Box component="section" aria-labelledby="settings-section-title" sx={{ flex: 1, minWidth: 0, minHeight: 0, overflowY: 'auto', position: 'relative' }}>
+        <Box component="section" aria-labelledby={sectionTitle} sx={{ flex: 1, minWidth: 0, minHeight: 0, overflowY: 'auto', position: 'relative' }}>
           <Box sx={{ maxWidth: 860, px: 2, py: 3, [CQ.md]: { px: 4 } }}>
-            <Typography ref={heading} id="settings-section-title" component="h2" tabIndex={-1} sx={{ fontWeight: 800, fontSize: 20, mb: 2, outline: 'none' }}>
+            <Typography ref={heading} id={sectionTitle} component="h2" tabIndex={-1} sx={{ fontWeight: 800, fontSize: 20, mb: 2, outline: 'none' }}>
               {current.label}
             </Typography>
             {triedSave && !profileOk && section === 'profile' && (

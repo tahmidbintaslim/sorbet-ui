@@ -180,6 +180,7 @@ export default function Kanban({ accent = 'success' }: { accent?: Accent }) {
   const notify = (message: string) => setToast((t) => ({ id: (t?.id ?? 0) + 1, message, open: true }));
   const columnEls = React.useRef<Partial<Record<ColumnId, HTMLElement | null>>>({});
   const dialogTitle = React.useId();
+  const uid = React.useId();
 
   const columnAt = (x: number, y: number) =>
     COLUMNS.find((c) => {
@@ -313,7 +314,7 @@ export default function Kanban({ accent = 'success' }: { accent?: Accent }) {
             const mine = shown.filter((t) => t.column === c.id);
             const all = tasks.filter((t) => t.column === c.id).length;
             const overLimit = !!c.limit && all > c.limit;
-            const headingId = `kanban-col-${c.id}`;
+            const headingId = `${uid}-col-${c.id}`;
             return (
               <Box
                 key={c.id}

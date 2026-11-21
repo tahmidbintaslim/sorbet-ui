@@ -118,6 +118,8 @@ const CheckboxIcon = ({ size, variant, colorScale, checked, indeterminate }: Ico
     <Box sx={{ ...baseStyles, ...getVariantStyles() }}>
       {(checked || indeterminate) && (
         <svg
+          aria-hidden="true"
+          focusable="false"
           width={size * 0.6}
           height={size * 0.6}
           viewBox="0 0 24 24"

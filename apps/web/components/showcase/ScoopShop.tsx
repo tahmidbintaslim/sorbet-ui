@@ -479,7 +479,7 @@ function Sidebar({ shop, flavor }: { shop: Shop; flavor: Color }) {
   return (
     <Box
       component="nav"
-      aria-label="Scoop Shop"
+      aria-label="Scoop Shop sections"
       sx={(t) => ({
         flexShrink: 0,
         width: 184,
@@ -746,7 +746,7 @@ function PhoneApp({ shop, flavor, density }: AppProps) {
           </Panel>
         </Box>
       )}
-      <Box component="nav" aria-label="Scoop Shop" sx={(t) => ({ display: 'grid', gridTemplateColumns: '1fr 1fr', borderTop: `1px solid ${hairline(t)}`, bgcolor: 'background.paper', pb: 1.5 })}>
+      <Box component="nav" aria-label="Scoop Shop tabs" sx={(t) => ({ display: 'grid', gridTemplateColumns: '1fr 1fr', borderTop: `1px solid ${hairline(t)}`, bgcolor: 'background.paper', pb: 1.5 })}>
         {NAV.map(({ id, label: text, Icon }) => {
           const on = shop.view === id;
           return (
