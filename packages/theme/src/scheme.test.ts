@@ -126,6 +126,29 @@ describe('schemeSx and schemeColor', () => {
 });
 
 describe('createSorbetTheme', () => {
+  it('applies scheme overrides before creation, so CSS variables and channels follow them', () => {
+    const t = createSorbetTheme({
+      colorSchemeSelector: 'data-mode',
+      overrides: {
+        colorSchemes: {
+          light: { palette: { primary: { main: '#7c3aed' } } },
+          dark: { palette: { primary: { main: '#a78bfa' } } },
+        },
+      },
+    }) as typeof sorbetTheme & {
+      colorSchemes: Record<
+        'light' | 'dark',
+        { palette: { primary: { main: string; mainChannel: string } } }
+      >;
+      generateStyleSheets: () => Record<string, Record<string, string>>[];
+    };
+    expect(t.colorSchemes.light.palette.primary.mainChannel).toBe('124 58 237');
+    expect(t.colorSchemes.dark.palette.primary.mainChannel).toBe('167 139 250');
+    const sheets = Object.assign({}, ...t.generateStyleSheets());
+    expect(sheets['[data-mode="dark"]']['--mui-palette-primary-main']).toBe('#a78bfa');
+    expect(sheets['[data-mode="dark"]']['--mui-palette-primary-mainChannel']).toBe('167 139 250');
+  });
+
   it('has both schemes as CSS variables, with the classic palettes', () => {
     const t = sorbetTheme as typeof sorbetTheme & {
       colorSchemes: Record<'light' | 'dark', { palette: typeof lightTheme.palette } | undefined>;

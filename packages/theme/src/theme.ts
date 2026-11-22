@@ -109,14 +109,37 @@ export function createSorbetTheme({
   overrides,
 }: SorbetThemeOptions = {}) {
   const { palette: _palette, ...shared } = themeOptions;
+  // Overrides are merged into the options before the theme is created, so MUI derives
+  // everything from the final palettes: the CSS variables, and the channel values
+  // (mainChannel etc.) it uses for translucent tints. Passing them to createTheme as a
+  // second argument would merge them afterwards and leave those stale.
   return createTheme(
-    {
-      ...shared,
-      cssVariables: { colorSchemeSelector, ...(cssVarPrefix ? { cssVarPrefix } : {}) },
-      colorSchemes: { light: { palette: lightPalette }, dark: { palette: darkPalette } },
-    },
-    overrides ?? {}
+    mergeOptions(
+      {
+        ...shared,
+        cssVariables: { colorSchemeSelector, ...(cssVarPrefix ? { cssVarPrefix } : {}) },
+        colorSchemes: { light: { palette: lightPalette }, dark: { palette: darkPalette } },
+      },
+      overrides ?? {}
+    ) as ThemeOptions
   );
+}
+
+const isPlainObject = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' &&
+  v !== null &&
+  !Array.isArray(v) &&
+  Object.getPrototypeOf(v) === Object.prototype;
+
+/** Deep merge of plain objects; anything else in `extra` replaces the base value. */
+function mergeOptions(base: object, extra: object): Record<string, unknown> {
+  const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+  for (const [key, value] of Object.entries(extra)) {
+    const current = out[key];
+    out[key] =
+      isPlainObject(current) && isPlainObject(value) ? mergeOptions(current, value) : value;
+  }
+  return out;
 }
 
 /** `createSorbetTheme()` with the defaults: the `.dark` class selects the dark scheme. */
