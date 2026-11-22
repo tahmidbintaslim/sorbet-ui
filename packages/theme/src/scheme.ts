@@ -117,9 +117,28 @@ export function schemeStyles<P extends { theme: Theme }>(
   };
 }
 
-/** The same for an `sx` callback: `sx={schemeSx((theme) => ({ ... }))}`. */
-export function schemeSx(fn: (theme: Theme) => CSSObject | AnyStyles): (theme: Theme) => CSSObject {
-  const wrapped = schemeStyles(({ theme }: { theme: Theme }) => fn(theme));
+// sx lets a single property be a function of the theme (`bgcolor: (t) => ...`).
+// Resolve those with the scheme's theme too, before the schemes are merged.
+function resolveThemeFns(styles: AnyStyles, theme: Theme): AnyStyles {
+  const out: AnyStyles = {};
+  for (const [key, value] of Object.entries(styles)) {
+    if (typeof value === 'function') out[key] = (value as (t: Theme) => unknown)(theme);
+    else if (isPlainObject(value)) out[key] = resolveThemeFns(value, theme);
+    else out[key] = value;
+  }
+  return out;
+}
+
+/**
+ * The same for `sx`: `sx={schemeSx((theme) => ({ ... }))}`, or an object whose
+ * properties are theme functions: `sx={schemeSx({ bgcolor: (t) => ... })}`.
+ */
+export function schemeSx(
+  fn: ((theme: Theme) => CSSObject | AnyStyles) | AnyStyles
+): (theme: Theme) => CSSObject {
+  const wrapped = schemeStyles(({ theme }: { theme: Theme }) =>
+    resolveThemeFns((typeof fn === 'function' ? fn(theme) : fn) as AnyStyles, theme)
+  );
   return (theme: Theme) => wrapped({ theme });
 }
 

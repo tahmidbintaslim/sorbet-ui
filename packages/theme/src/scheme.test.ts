@@ -108,6 +108,16 @@ describe('schemeSx and schemeColor', () => {
     expect(sx(lightTheme)).toEqual({ borderColor: lightTheme.palette.divider });
     expect(String(sx(sorbetTheme).borderColor)).toMatch(/^light-dark\(/);
   });
+  it('schemeSx resolves theme functions on single properties, per scheme', () => {
+    const subtle = (t: typeof lightTheme) => (t.palette.mode === 'dark' ? '#1e293b' : '#f8fafc');
+    const sx = schemeSx({ bgcolor: subtle, '&:hover': { borderColor: subtle } });
+    expect(sx(lightTheme)).toEqual({ bgcolor: '#f8fafc', '&:hover': { borderColor: '#f8fafc' } });
+    expect(sx(darkTheme)).toEqual({ bgcolor: '#1e293b', '&:hover': { borderColor: '#1e293b' } });
+    expect(sx(sorbetTheme)).toEqual({
+      bgcolor: 'light-dark(#f8fafc, #1e293b)',
+      '&:hover': { borderColor: 'light-dark(#f8fafc, #1e293b)' },
+    });
+  });
   it('schemeColor picks by mode, or light-dark() with CSS variables', () => {
     expect(schemeColor(lightTheme, '#000', '#fff')).toBe('#000');
     expect(schemeColor(darkTheme, '#000', '#fff')).toBe('#fff');
@@ -121,12 +131,8 @@ describe('createSorbetTheme', () => {
       colorSchemes: Record<'light' | 'dark', { palette: typeof lightTheme.palette } | undefined>;
     };
     expect(t.vars).toBeDefined();
-    expect(t.colorSchemes.light?.palette.primary.main).toBe(
-      lightTheme.palette.primary.main
-    );
-    expect(t.colorSchemes.dark?.palette.primary.main).toBe(
-      darkTheme.palette.primary.main
-    );
+    expect(t.colorSchemes.light?.palette.primary.main).toBe(lightTheme.palette.primary.main);
+    expect(t.colorSchemes.dark?.palette.primary.main).toBe(darkTheme.palette.primary.main);
     expect(t.colorSchemes.dark?.palette.background.default).toBe(
       darkTheme.palette.background.default
     );
