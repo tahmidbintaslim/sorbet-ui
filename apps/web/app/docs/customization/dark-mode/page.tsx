@@ -19,6 +19,7 @@ const toc: TocItem[] = [
   { id: 'try-it', label: 'Try it', depth: 3 },
   { id: 'follow-system', label: 'Follow the system setting', depth: 2 },
   { id: 'toggle', label: 'A toggle that remembers', depth: 2 },
+  { id: 'switch-in-one-step', label: 'Switch in one step', depth: 3 },
   { id: 'no-flash', label: 'Avoid a flash of the wrong theme', depth: 2 },
   { id: 'how-this-site-does-it', label: 'How this site does it', depth: 3 },
   { id: 'check-components', label: 'Check each component in dark mode', depth: 2 },
@@ -72,6 +73,7 @@ const TOGGLE = `'use client';
 import * as React from 'react';
 import { CssBaseline, ThemeProvider } from '@mui/material';
 import { darkTheme, lightTheme } from '@sorbet-ui/theme';
+import { switchTheme } from './theme-switch';
 
 type Mode = 'light' | 'dark';
 const KEY = 'color-mode';
@@ -114,15 +116,50 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       return next;
     });
   }, []);
+  // Wrap the toggle so the whole page changes in one frame (see "Switch in one step").
+  const toggleCleanly = React.useCallback(() => switchTheme(toggle), [toggle]);
 
   return (
-    <ColorMode.Provider value={{ mode, toggle }}>
+    <ColorMode.Provider value={{ mode, toggle: toggleCleanly }}>
       <ThemeProvider theme={mode === 'dark' ? darkTheme : lightTheme}>
         <CssBaseline />
         {children}
       </ThemeProvider>
     </ColorMode.Provider>
   );
+}`;
+
+const SWITCH = `// theme-switch.ts
+import { flushSync } from 'react-dom';
+
+const NO_TRANSITIONS = '*,*::before,*::after{transition:none!important}';
+
+// Turn transitions off until the next paint (used when adopting the mode on load).
+export function suppressTransitions() {
+  const style = document.createElement('style');
+  style.textContent = NO_TRANSITIONS;
+  document.head.appendChild(style);
+  requestAnimationFrame(() => requestAnimationFrame(() => style.remove()));
+}
+
+export function switchTheme(update: () => void) {
+  const style = document.createElement('style');
+  style.textContent = NO_TRANSITIONS;
+  const apply = () => {
+    document.head.appendChild(style);
+    flushSync(update); // the new theme lands in a single render
+    void getComputedStyle(document.body).backgroundColor; // recalc with transitions off
+  };
+  // Turn transitions back on after the new theme has painted.
+  const restore = () => requestAnimationFrame(() => requestAnimationFrame(() => style.remove()));
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && document.startViewTransition) {
+    document.startViewTransition(apply).finished.finally(restore); // short crossfade
+  } else {
+    apply();
+    restore();
+  }
 }`;
 
 const TOGGLE_BUTTON = `'use client';
@@ -147,8 +184,12 @@ const INIT_MODE = \`try{var m=localStorage.getItem('\${KEY}');
 if(m!=='light'&&m!=='dark')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 var d=document.documentElement;d.dataset.mode=m;d.style.colorScheme=m}catch(e){}\`;
 
-// Paints the dark page color until the theme takes over.
-const PRE_HYDRATION_CSS = \`html[data-mode="dark"] body{background-color:#0f172a;color:#f8fafc}\`;
+// Paints the dark page color until the theme takes over. The HTML was rendered with
+// the light theme, so its content stays hidden for dark visitors until the provider
+// marks <html data-ready>; if scripts never run, it is revealed after 3s anyway.
+const PRE_HYDRATION_CSS = \`html[data-mode="dark"] body{background-color:#0f172a;color:#f8fafc}
+html[data-mode="dark"]:not([data-ready]) body>*{visibility:hidden;animation:reveal 0s 3s forwards}
+@keyframes reveal{to{visibility:visible}}\`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -163,14 +204,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }`;
 
 const ADOPT = `// components/ColorMode.tsx (excerpt)
+import { suppressTransitions } from './theme-switch';
+
 // useLayoutEffect runs after hydration but before the browser paints.
 const useIsoLayoutEffect = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
 
 const [mode, setMode] = React.useState<Mode>('light');
+const [ready, setReady] = React.useState(false);
 useIsoLayoutEffect(() => {
   const marked = document.documentElement.dataset.mode; // set by the inline script
+  suppressTransitions(); // adopting the mode must not animate from light to dark
   setMode(marked === 'dark' || marked === 'light' ? marked : (readStored() ?? 'light'));
-}, []);`;
+  setReady(true);
+}, []);
+useIsoLayoutEffect(() => {
+  document.documentElement.dataset.mode = mode;
+  if (ready) document.documentElement.dataset.ready = ''; // reveal the page
+}, [mode, ready]);`;
 
 const OWN = `'use client';
 import { Box } from '@mui/material';
@@ -233,6 +283,16 @@ export default function Page() {
           The button says what it will do, so its accessible name changes with the mode. Every storage call is in a{' '}
           <code>try</code>: storage can throw, and the toggle should still work for this visit.
         </p>
+
+        <H3 id="switch-in-one-step">Switch in one step</H3>
+        <p>
+          Material UI components animate their color, background and border for about 250ms, while the page background
+          changes at once. A plain theme swap therefore shows both themes mixed for a few frames: dark text fading out
+          on an already-dark page. Turn transitions off for the frame the new theme lands in, and apply it in a single
+          render. Where the browser supports view transitions, the swap becomes a short crossfade; with reduced motion
+          it is instant.
+        </p>
+        <CodeBlock code={SWITCH} title="theme-switch.ts" label="Switch the theme without a half-way frame" />
       </Section>
 
       <Section id="no-flash" title="Avoid a flash of the wrong theme">
@@ -247,7 +307,9 @@ export default function Page() {
           </li>
           <li>
             <strong>During hydration,</strong> the provider renders light (to match the server HTML), then adopts the
-            marked mode in a layout effect, which runs before the browser paints the hydrated page.
+            marked mode in a layout effect, which runs before the browser paints the hydrated page. Until then the
+            HTML holds light-themed components, so for dark visitors the CSS keeps the content hidden and the provider
+            reveals it once the dark theme is in.
           </li>
         </Steps>
 

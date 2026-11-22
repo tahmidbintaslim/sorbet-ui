@@ -21,6 +21,7 @@ import CodeBlock from '../CodeBlock';
 import Ink, { ARROW } from '../fun/Ink';
 import ScoopShop, { useShop } from './ScoopShop';
 import { DEFAULT_SETTINGS, FLAVORS, stageCode, stageTheme, swatch, type Density, type StageMode, type StageSettings } from './stage-theme';
+import { switchTheme } from '@/lib/theme-switch';
 
 /** Both frames from this width up; below it the phone alone. */
 const WIDE = '@media (min-width: 1000px)';
@@ -305,7 +306,7 @@ export default function DeviceShowcase() {
       </Box>
 
       <Box sx={{ display: 'grid', gap: 2.5, justifyItems: 'center', minWidth: 0, [WIDE]: { mt: -6.5 }, [NOT_WIDE]: { justifyItems: 'stretch' } }}>
-        <ThemeBar settings={settings} set={(p) => setPicked((s) => ({ ...s, ...p }))} setMode={setOverride} />
+        <ThemeBar settings={settings} set={(p) => setPicked((s) => ({ ...s, ...p }))} setMode={(m) => switchTheme(() => setOverride(m))} />
         <Box sx={{ width: '100%', maxWidth: 860, minWidth: 0 }}>
           <CodeBlock code={stageCode(settings)} label="Theme for the current stage settings" />
         </Box>

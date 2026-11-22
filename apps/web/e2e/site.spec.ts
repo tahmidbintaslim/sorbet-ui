@@ -79,6 +79,44 @@ test('dark-mode visitors get the dark background before hydration', async ({ bro
   await ctx.close();
 });
 
+// The static HTML uses the light MUI theme, so before hydration a dark visitor would see
+// light components on the dark page. The content stays hidden until the dark theme is in.
+test('dark-mode visitors never see light components before hydration', async ({ browser }) => {
+  const ctx = await browser.newContext({ colorScheme: 'dark' });
+  const page = await ctx.newPage();
+  await page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      const header = document.querySelector('header');
+      (window as unknown as { early: string }).early = header ? getComputedStyle(header).visibility : 'none';
+    });
+  });
+  await page.goto('/docs/components/button');
+  expect(await page.evaluate(() => (window as unknown as { early: string }).early)).toBe('hidden');
+  // After hydration the page is shown, in the dark theme.
+  await expect(page.locator('html')).toHaveAttribute('data-ready', '');
+  await expect(page.locator('header')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Button' })).toBeVisible();
+  await ctx.close();
+});
+
+test('if scripts fail to load, a dark-mode page is still revealed', async ({ browser }) => {
+  const ctx = await browser.newContext({ colorScheme: 'dark' });
+  const page = await ctx.newPage();
+  await page.route('**/_next/static/chunks/**', (route) => route.abort());
+  await page.goto('/docs');
+  await expect(page.locator('header')).toBeVisible({ timeout: 6000 });
+  await ctx.close();
+});
+
+test('light-mode visitors see the page straight away', async ({ browser }) => {
+  const ctx = await browser.newContext({ colorScheme: 'light' });
+  const page = await ctx.newPage();
+  await page.route('**/_next/static/chunks/**', (route) => route.abort());
+  await page.goto('/docs');
+  await expect(page.locator('header')).toBeVisible({ timeout: 1000 });
+  await ctx.close();
+});
+
 test('unknown route gives the 404 page', async ({ page }) => {
   const res = await page.goto('/docs/components/nope');
   expect(res?.status()).toBe(404);
@@ -94,6 +132,53 @@ test('dark mode toggle switches theme and persists', async ({ page }) => {
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark');
   await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
+});
+
+// MUI animates color/background (~250ms) while page backgrounds swap at once, so a plain
+// theme swap shows both themes mixed for a few frames. Sample colors every animation
+// frame across a toggle: a clean switch has exactly two states, before and after.
+async function colorStatesAcrossToggle(page: Page, sample: string, click: () => Promise<void>) {
+  await page.evaluate((sel) => {
+    const els = [...document.querySelectorAll(sel)].slice(0, 6);
+    const w = window as unknown as { __states: string[]; __sample: () => void };
+    w.__states = [];
+    const tick = () => {
+      w.__states.push(els.map((e) => `${getComputedStyle(e).color}/${getComputedStyle(e).backgroundColor}`).join(' '));
+      if (w.__states.length < 45) requestAnimationFrame(tick);
+    };
+    w.__sample = () => requestAnimationFrame(tick);
+  }, sample);
+  await page.evaluate(() => (window as unknown as { __sample: () => void }).__sample());
+  await click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __states: string[] }).__states.length)).toBe(45);
+  return new Set(await page.evaluate(() => (window as unknown as { __states: string[] }).__states)).size;
+}
+
+for (const from of ['light', 'dark'] as const) {
+  test(`theme toggle switches in one step, with no mixed colors (from ${from})`, async ({ browser }) => {
+    for (const reducedMotion of ['reduce', 'no-preference'] as const) {
+      const context = await browser.newContext({ colorScheme: from, reducedMotion });
+      const page = await context.newPage();
+      await page.goto('/');
+      await expect(page.locator('html')).toHaveAttribute('data-mode', from);
+      const states = await colorStatesAcrossToggle(page, 'nav[aria-label="Main"] a, header a, main a', () =>
+        page.getByRole('button', { name: /Switch to (light|dark) theme/ }).click(),
+      );
+      expect(states, `colors passed through in-between states (${reducedMotion})`).toBe(2);
+      // The no-transition guard is removed once the new theme has painted.
+      await expect(page.locator('style[data-theme-switch]')).toHaveCount(0);
+      await context.close();
+    }
+  });
+}
+
+test('template preview theme switches in one step, with no mixed colors', async ({ page }) => {
+  await page.goto('/templates/settings');
+  const preview = page.getByTestId('template-preview');
+  await expect(preview.getByRole('button').first()).toBeVisible();
+  const group = page.getByRole('group', { name: 'Preview theme' });
+  const states = await colorStatesAcrossToggle(page, '[data-testid="template-preview"] button', () => group.getByRole('button', { name: /dark/i }).click());
+  expect(states).toBe(2);
 });
 
 test('respects OS dark preference', async ({ browser }) => {
