@@ -17,6 +17,9 @@ on:
 
 permissions:
   contents: read
+  # Lets npm attach a provenance statement: a signed record that each package was
+  # built by this workflow from this repository and commit.
+  id-token: write
 
 concurrency:
   group: release
@@ -82,3 +85,4 @@ jobs:
         run: pnpm -r --filter "./packages/*" publish --access public --no-git-checks
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: "true"
