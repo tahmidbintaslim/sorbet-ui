@@ -19,6 +19,7 @@ import { Alert, Badge, Button, Checkbox, Chip, Dialog, Drawer, MenuItem, Progres
 import { colorPalette } from '@sorbet-ui/tokens';
 import ProductArt, { glazeColor } from './art';
 import { CATEGORIES, FREE_SHIPPING, PRODUCTS, SHIPPING, SORTS, money, type Accent, type Category, type Glaze, type Product, type ShippingId, type SortId } from './data';
+import { schemeSx } from '@sorbet-ui/theme';
 
 const CQ = { sm: '@container (min-width: 600px)', md: '@container (min-width: 900px)' } as const;
 const TAP = { '@media (pointer: coarse)': { minHeight: 44, minWidth: 44 } } as const;
@@ -242,7 +243,7 @@ export default function Storefront({ accent = 'danger' }: { accent?: Accent }) {
 
       {/* Hero */}
       <Box sx={{ maxWidth: 1200, mx: 'auto', px: 2, pt: 3, [CQ.md]: { px: 4, pt: 4 } }}>
-        <Box sx={{ position: 'relative', overflow: 'hidden', borderRadius: '24px', p: 3, display: 'grid', gap: 2, alignItems: 'center', bgcolor: (t) => (t.palette.mode === 'dark' ? colorPalette[accent].alpha12 : colorPalette[accent][50]), [CQ.sm]: { gridTemplateColumns: '1.2fr 1fr', p: 5 } }}>
+        <Box sx={schemeSx({ position: 'relative', overflow: 'hidden', borderRadius: '24px', p: 3, display: 'grid', gap: 2, alignItems: 'center', bgcolor: (t) => (t.palette.mode === 'dark' ? colorPalette[accent].alpha12 : colorPalette[accent][50]), [CQ.sm]: { gridTemplateColumns: '1.2fr 1fr', p: 5 } })}>
           <Box>
             <Chip size="sm" variant="soft" color={accent} label="Winter collection" />
             <Typography component="h2" sx={{ mt: 1.5, fontWeight: 800, fontSize: 30, lineHeight: 1.1, letterSpacing: '-0.03em', [CQ.md]: { fontSize: 44 } }}>
@@ -528,7 +529,7 @@ export default function Storefront({ accent = 'danger' }: { accent?: Accent }) {
           <>
             <DialogContent>
               <Stack spacing={1.5} sx={{ alignItems: 'center', textAlign: 'center', py: 2 }}>
-                <CheckCircleOutlined sx={{ fontSize: 56, color: (t) => colorPalette.success[t.palette.mode === 'dark' ? 300 : 600] }} />
+                <CheckCircleOutlined sx={schemeSx({ fontSize: 56, color: (t) => colorPalette.success[t.palette.mode === 'dark' ? 300 : 600] })} />
                 <Typography sx={{ fontWeight: 800, fontSize: 20 }}>Thank you, {form.name.split(' ')[0]}!</Typography>
                 <Typography color="text.secondary">
                   Order {placed.id} for {money(placed.total)} is confirmed. A receipt is on its way to {placed.email}.

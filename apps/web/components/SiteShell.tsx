@@ -17,6 +17,7 @@ import { TOUCH, touchRow, touchTarget } from '@/lib/touch';
 import { NO_MOTION, SCOOPS, scoop, scoopAt, scoopVars, type Scoop } from '@/lib/scoops';
 import { SECTION_FLAVOR, flavorOf } from '@/lib/sections';
 import { Drips, ScoopDot, ScoopRow } from './fun/Decor';
+import { schemeSx } from '@sorbet-ui/theme';
 
 const wiggle = keyframes`
   0%, 100% { transform: rotate(0) scale(1); }
@@ -133,7 +134,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       {/* Translucent sticky header. Below md it is one row: logo, theme toggle and a menu button. */}
       <Box
         component="header"
-        sx={(t) => ({
+        sx={schemeSx((t) => ({
           position: 'sticky',
           top: 0,
           zIndex: t.zIndex.appBar,
@@ -153,7 +154,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               ? `repeating-linear-gradient(90deg, ${scoop(flavor, 'fill')} 0 24px, ${scoop(flavor, 'pastel')} 24px 48px)`
               : `linear-gradient(90deg, ${SCOOPS.map((c) => scoop(c, 'fill')).join(', ')})`,
           },
-        })}
+        }))}
       >
         <Container maxWidth="lg" sx={{ display: 'flex', alignItems: 'center', columnGap: 3, minHeight: 64 }}>
           <Stack
@@ -218,7 +219,10 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               aria-label={mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               sx={touchTarget}
             >
-              {mode === 'dark' ? <LightMode /> : <DarkMode />}
+              {/* Both icons are rendered and the scheme attribute picks one, so the
+                  icon is right before hydration too. */}
+              <LightMode sx={{ display: 'none', '[data-mode="dark"] &': { display: 'block' } }} />
+              <DarkMode sx={{ '[data-mode="dark"] &': { display: 'none' } }} />
             </IconButton>
             <IconButton
               ref={menuButton}

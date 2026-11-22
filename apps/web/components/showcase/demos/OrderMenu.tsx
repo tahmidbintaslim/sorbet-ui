@@ -5,6 +5,7 @@ import * as React from 'react';
 import { Box, IconButton, Typography } from '@mui/material';
 import MoreHoriz from '@mui/icons-material/MoreHoriz';
 import { Avatar, Chip, Menu, MenuItem } from '@sorbet-ui/react';
+import { schemeSx } from '@sorbet-ui/theme';
 
 type Status = { label: string; color: 'warning' | 'success' | 'info' | 'danger' };
 const ACTIONS: { id: string; label: string; status: Status }[] = [
@@ -22,7 +23,7 @@ export default function OrderMenu() {
 
   return (
     <Box sx={{ height: '100%', display: 'grid', placeItems: 'center', p: 2 }}>
-      <Box sx={(t) => ({ width: '100%', maxWidth: 320, p: 2, borderRadius: '20px', bgcolor: 'background.paper', border: `1px solid ${t.palette.divider}`, boxShadow: '0 1px 2px rgb(15 23 42 / 0.05), 0 18px 36px -18px rgb(15 23 42 / 0.25)' })}>
+      <Box sx={schemeSx((t) => ({ width: '100%', maxWidth: 320, p: 2, borderRadius: '20px', bgcolor: 'background.paper', border: `1px solid ${t.palette.divider}`, boxShadow: '0 1px 2px rgb(15 23 42 / 0.05), 0 18px 36px -18px rgb(15 23 42 / 0.25)' }))}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
           <Avatar size="md" color="secondary" variant="soft">
             NH

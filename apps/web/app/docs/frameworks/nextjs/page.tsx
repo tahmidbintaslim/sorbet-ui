@@ -92,48 +92,30 @@ export default function Page() {
 }`;
 
 const DARK_PROVIDERS = `'use client';
-import * as React from 'react';
 import { ThemeProvider, CssBaseline } from '@mui/material';
-import { lightTheme, darkTheme } from '@sorbet-ui/theme';
+import { sorbetTheme } from '@sorbet-ui/theme';
 
-// useLayoutEffect warns on the server; it only matters in the browser.
-const useIsoLayoutEffect = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
-
+// One theme with both schemes as CSS variables. "system" follows the OS until the
+// visitor picks a mode with useColorScheme().setMode(); MUI remembers the pick.
 export default function Providers({ children }: { children: React.ReactNode }) {
-  // Server HTML and the first client render both use light, so hydration matches.
-  // Then switch to the system setting before the browser paints.
-  const [dark, setDark] = React.useState(false);
-  useIsoLayoutEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    setDark(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setDark(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-
   return (
-    <ThemeProvider theme={dark ? darkTheme : lightTheme}>
-      <CssBaseline />
+    <ThemeProvider theme={sorbetTheme} defaultMode="system" disableTransitionOnChange>
+      <CssBaseline enableColorScheme />
       {children}
     </ThemeProvider>
   );
 }`;
 
-const DARK_LAYOUT = `import { darkTheme } from '@sorbet-ui/theme';
+const DARK_LAYOUT = `import InitColorSchemeScript from '@mui/material/InitColorSchemeScript';
 // ...the other imports from the layout above
-
-// Paints the dark page background before React loads, so dark-mode visitors
-// do not see a white page first.
-const { background, text } = darkTheme.palette;
-const DARK_BODY = \`@media (prefers-color-scheme: dark){html body{background-color:\${background.default};color:\${text.primary}}}\`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.className}>
-      <head>
-        <style dangerouslySetInnerHTML={{ __html: DARK_BODY }} />
-      </head>
+    // The script changes <html>'s class before React hydrates.
+    <html lang="en" className={inter.className} suppressHydrationWarning>
       <body>
+        {/* Before first paint: adds class="dark" from the saved choice or the OS. */}
+        <InitColorSchemeScript attribute="class" />
         <AppRouterCacheProvider>
           <Providers>{children}</Providers>
         </AppRouterCacheProvider>
@@ -249,21 +231,25 @@ export default function NextjsGuide() {
 
       <Section id="dark-mode" title="Dark mode">
         <p>
-          To follow the operating system setting, replace <code>app/providers.tsx</code> with this
-          version. The first render is always light, so the server HTML and the first client render
-          match. A layout effect then switches to the system setting before the browser paints.
+          Use <code>sorbetTheme</code>: one theme with both color schemes as CSS variables. The
+          server HTML is the same for every visitor and already right in light and dark, so a
+          dark-mode visitor never sees a light page first, and there is nothing to keep in sync
+          during hydration. Replace <code>app/providers.tsx</code>:
         </p>
-        <CodeBlock code={DARK_PROVIDERS} title="app/providers.tsx" label="Next.js: providers that follow the system theme" />
+        <CodeBlock code={DARK_PROVIDERS} title="app/providers.tsx" label="Next.js: providers with both color schemes" />
         <p>
-          The server cannot know the visitor&apos;s setting, so the server HTML is light. Add one
-          style tag to the layout so the page background is dark from the first frame:
+          Then mark <code>&lt;html&gt;</code> before the first paint with MUI&apos;s{' '}
+          <code>InitColorSchemeScript</code>:
         </p>
-        <CodeBlock code={DARK_LAYOUT} title="app/layout.tsx" label="Next.js: dark background before hydration" />
+        <CodeBlock code={DARK_LAYOUT} title="app/layout.tsx" label="Next.js: pick the scheme before first paint" />
         <p>
-          With this, the page background is right before any JavaScript runs. The components
-          themselves switch to dark when React hydrates, so on a slow connection a dark-mode visitor
-          can see light components for a moment. For a toggle that remembers the visitor&apos;s
-          choice, see <Link href="/docs/customization/dark-mode">Dark mode</Link>.
+          For a toggle, forcing a scheme on part of a page, and your own scheme-aware styles, see{' '}
+          <Link href="/docs/customization/dark-mode">Dark mode</Link>.
+        </p>
+        <p>
+          We checked this on Next.js 16 with Material UI 7: the static HTML is right for a dark
+          visitor before any JavaScript runs (the page and a solid Button in their dark colors), the
+          toggle switches schemes, and there are no console errors.
         </p>
       </Section>
 
@@ -296,8 +282,8 @@ export default function NextjsGuide() {
           The server and the first client render produced different HTML. With themes, a common cause
           is reading the color mode during render: <code>localStorage</code>,{' '}
           <code>window.matchMedia</code>, or <code>useMediaQuery</code> with{' '}
-          <code>noSsr</code>. Render light first and switch in an effect, as in the dark-mode
-          providers above.
+          <code>noSsr</code>. With <code>sorbetTheme</code> (see Dark mode above) the render does not
+          depend on the mode at all; otherwise render light first and switch in an effect.
         </p>
         <H3 id="style-flash">Wrong, missing or out-of-order styles</H3>
         <p>

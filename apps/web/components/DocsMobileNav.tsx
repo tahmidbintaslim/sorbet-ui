@@ -13,6 +13,7 @@ import DocsSearch from './docs/DocsSearch';
 import { scoop } from '@/lib/scoops';
 import { flavorOf } from '@/lib/sections';
 import { ScoopRow } from './fun/Decor';
+import { schemeSx } from '@sorbet-ui/theme';
 
 const BAR = 61; // sticky bar height, kept clear when jumping to #anchors
 
@@ -33,7 +34,7 @@ export default function DocsMobileNav() {
     <>
       <GlobalStyles styles={{ '@media (max-width: 899.95px)': { html: { scrollPaddingTop: BAR } } }} />
       <Box
-        sx={(t) => ({
+        sx={schemeSx((t) => ({
           display: { xs: 'flex', md: 'none' },
           gap: 1,
           position: 'sticky',
@@ -46,7 +47,7 @@ export default function DocsMobileNav() {
           backdropFilter: 'saturate(180%) blur(12px)',
           borderBottom: 1,
           borderColor: 'divider',
-        })}
+        }))}
       >
         <Button
           fullWidth

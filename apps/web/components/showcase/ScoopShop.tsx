@@ -19,6 +19,7 @@ import { touchTarget } from '@/lib/touch';
 import { CountUp } from '../motion';
 import Burst from '../fun/Burst';
 import type { Density } from './stage-theme';
+import { schemeSx } from '@sorbet-ui/theme';
 
 // ---------------------------------------------------------------------------
 // Sample data
@@ -241,7 +242,7 @@ function OrderRow({ o, selected, onSelect, dense }: { o: Order; selected: boolea
       <ButtonBase
         onClick={onSelect}
         aria-current={selected ? 'true' : undefined}
-        sx={(t) => ({
+        sx={schemeSx((t) => ({
           width: '100%',
           display: 'grid',
           gridTemplateColumns: 'auto minmax(0, 1fr) auto',
@@ -257,7 +258,7 @@ function OrderRow({ o, selected, onSelect, dense }: { o: Order; selected: boolea
           boxShadow: selected ? `inset 0 0 0 1px ${alpha(t.palette.primary.main, 0.35)}` : 'none',
           '&:hover': { bgcolor: selected ? tint(t) : subtle(t) },
           ...focusRing,
-        })}
+        }))}
       >
         <Box aria-hidden sx={{ gridRow: 'span 2', display: 'flex' }}>
           <Avatar color={o.c} variant="soft" size={dense ? 'sm' : 'md'} disableAnimation>
@@ -378,7 +379,7 @@ function Toaster({ toast, bottom }: { toast: Toast | null; bottom: number }) {
               transition={{ type: 'spring', stiffness: 380, damping: 26 }}
             >
               <Box
-                sx={(t) => ({
+                sx={schemeSx((t) => ({
                   display: 'flex',
                   alignItems: 'center',
                   gap: 1,
@@ -391,9 +392,9 @@ function Toaster({ toast, bottom }: { toast: Toast | null; bottom: number }) {
                   bgcolor: t.palette.mode === 'dark' ? colorPalette.neutral[50] : colorPalette.neutral[900],
                   color: t.palette.mode === 'dark' ? colorPalette.neutral[900] : colorPalette.neutral[50],
                   boxShadow: '0 8px 24px -6px rgb(15 23 42 / 0.45)',
-                })}
+                }))}
               >
-                <CheckCircle sx={(t) => ({ fontSize: 18, color: t.palette.mode === 'dark' ? colorPalette.success[700] : colorPalette.success[400] })} />
+                <CheckCircle sx={schemeSx((t) => ({ fontSize: 18, color: t.palette.mode === 'dark' ? colorPalette.success[700] : colorPalette.success[400] }))} />
                 {toast.text}
               </Box>
             </motion.div>
@@ -437,7 +438,7 @@ function StockList({ shop, flavor, dense }: { shop: Shop; flavor: Color; dense: 
 }
 
 function Panel({ children, sx }: { children: React.ReactNode; sx?: object }) {
-  return <Box sx={[(t: Theme) => ({ p: 2, bgcolor: 'background.paper', border: `1px solid ${hairline(t)}`, borderRadius: `${Math.min(Number(t.shape.borderRadius) * 1.25, 24)}px` }), sx ?? {}]}>{children}</Box>;
+  return <Box sx={[schemeSx((t: Theme) => ({ p: 2, bgcolor: 'background.paper', border: `1px solid ${hairline(t)}`, borderRadius: `${Math.min(Number(t.shape.borderRadius) * 1.25, 24)}px` })), sx ?? {}]}>{children}</Box>;
 }
 
 function RevenuePanel({ shop, chart = 110 }: { shop: Shop; chart?: number }) {
@@ -480,7 +481,7 @@ function Sidebar({ shop, flavor }: { shop: Shop; flavor: Color }) {
     <Box
       component="nav"
       aria-label="Scoop Shop sections"
-      sx={(t) => ({
+      sx={schemeSx((t) => ({
         flexShrink: 0,
         width: 184,
         display: 'flex',
@@ -490,7 +491,7 @@ function Sidebar({ shop, flavor }: { shop: Shop; flavor: Color }) {
         bgcolor: subtle(t),
         borderRight: `1px solid ${hairline(t)}`,
         [NARROW]: { width: 60, px: 1, alignItems: 'center' },
-      })}
+      }))}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, px: 0.75, pt: 0.5, pb: 1.75, [NARROW]: { px: 0 } }}>
         <Brand />
@@ -505,7 +506,7 @@ function Sidebar({ shop, flavor }: { shop: Shop; flavor: Color }) {
             key={id}
             onClick={() => shop.setView(id)}
             aria-current={on ? 'page' : undefined}
-            sx={(t) => ({
+            sx={schemeSx((t) => ({
               justifyContent: 'flex-start',
               gap: 1.25,
               px: 1.25,
@@ -519,7 +520,7 @@ function Sidebar({ shop, flavor }: { shop: Shop; flavor: Color }) {
               '&:hover': { bgcolor: on ? tint(t, 0.12) : alpha(t.palette.text.primary, 0.05) },
               ...focusRing,
               [NARROW]: { width: 40, px: 0, justifyContent: 'center' },
-            })}
+            }))}
           >
             <Icon sx={{ fontSize: 20, color: on ? 'primary.main' : 'inherit' }} />
             <Box component="span" sx={collapses}>
@@ -534,7 +535,7 @@ function Sidebar({ shop, flavor }: { shop: Shop; flavor: Color }) {
         );
       })}
       <Box sx={{ flex: 1 }} />
-      <Box sx={(t) => ({ p: 1.5, mb: 1, bgcolor: 'background.paper', border: `1px solid ${hairline(t)}`, borderRadius: `${t.shape.borderRadius}px`, [NARROW]: { display: 'none' } })}>
+      <Box sx={schemeSx((t) => ({ p: 1.5, mb: 1, bgcolor: 'background.paper', border: `1px solid ${hairline(t)}`, borderRadius: `${t.shape.borderRadius}px`, [NARROW]: { display: 'none' } }))}>
         <Typography sx={label}>Today</Typography>
         <Box sx={{ mt: 0.5, mb: 1 }}>
           <Revenue value={shop.revenue} size={20} />
@@ -564,7 +565,7 @@ function Detail({ shop, flavor, dense }: { shop: Shop; flavor: Color; dense: boo
       component="section"
       aria-label="Order details"
       data-testid="order-detail"
-      sx={(t) => ({
+      sx={schemeSx((t) => ({
         flexShrink: 0,
         width: 272,
         display: 'flex',
@@ -575,7 +576,7 @@ function Detail({ shop, flavor, dense }: { shop: Shop; flavor: Color; dense: boo
         bgcolor: subtle(t),
         ...thinScroll,
         [NARROW]: { width: 236, p: 1.5 },
-      })}
+      }))}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Typography sx={label}>Order #{o.id}</Typography>
@@ -619,7 +620,7 @@ function Detail({ shop, flavor, dense }: { shop: Shop; flavor: Color; dense: boo
             </Box>
           ))}
         </Box>
-        <Box sx={(t) => ({ display: 'flex', justifyContent: 'space-between', px: 1.5, py: 1.25, borderTop: `1px solid ${hairline(t)}`, fontWeight: 700, fontSize: 14 })}>
+        <Box sx={schemeSx((t) => ({ display: 'flex', justifyContent: 'space-between', px: 1.5, py: 1.25, borderTop: `1px solid ${hairline(t)}`, fontWeight: 700, fontSize: 14 }))}>
           <span>Total</span>
           <Box component="span" sx={{ fontVariantNumeric: 'tabular-nums' }}>
             {money(total(o))}
@@ -627,7 +628,7 @@ function Detail({ shop, flavor, dense }: { shop: Shop; flavor: Color; dense: boo
         </Box>
       </Panel>
       {o.note && (
-        <Typography sx={(t) => ({ px: 1.5, py: 1, fontSize: 13, lineHeight: 1.4, borderRadius: `${t.shape.borderRadius}px`, bgcolor: tint(t, 0.08), borderLeft: `3px solid ${t.palette.primary.main}` })}>{o.note}</Typography>
+        <Typography sx={schemeSx((t) => ({ px: 1.5, py: 1, fontSize: 13, lineHeight: 1.4, borderRadius: `${t.shape.borderRadius}px`, bgcolor: tint(t, 0.08), borderLeft: `3px solid ${t.palette.primary.main}` }))}>{o.note}</Typography>
       )}
       <Box sx={{ mt: 'auto' }}>
         <ActionButton shop={shop} dense={dense} />
@@ -642,7 +643,7 @@ function DesktopApp({ shop, flavor, density }: AppProps) {
     <Box data-testid="scoop-shop" sx={{ containerType: 'inline-size', containerName: 'shop', position: 'relative', height: '100%', display: 'flex', bgcolor: 'background.default', color: 'text.primary', overflow: 'hidden' }}>
       <Sidebar shop={shop} flavor={flavor} />
       <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-        <Box sx={(t) => ({ display: 'flex', alignItems: 'center', gap: 1.5, px: 2, py: dense ? 1.25 : 1.75, borderBottom: `1px solid ${hairline(t)}` })}>
+        <Box sx={schemeSx((t) => ({ display: 'flex', alignItems: 'center', gap: 1.5, px: 2, py: dense ? 1.25 : 1.75, borderBottom: `1px solid ${hairline(t)}` }))}>
           <Box sx={{ minWidth: 0, mr: 'auto' }}>
             <Typography sx={{ fontWeight: 800, fontSize: 19, letterSpacing: '-0.02em', lineHeight: 1.2 }}>{shop.view === 'orders' ? 'Orders' : 'Flavors'}</Typography>
             <Typography sx={{ fontSize: 12.5, color: 'text.secondary', ...truncate }}>{shop.view === 'orders' ? `Today · ${shop.counts.open} open` : 'Stock and sales, today'}</Typography>
@@ -670,7 +671,7 @@ function DesktopApp({ shop, flavor, density }: AppProps) {
             <Detail shop={shop} flavor={flavor} dense={dense} />
           </Box>
         ) : (
-          <Box sx={(t) => ({ flex: 1, minHeight: 0, p: 2, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 2, alignItems: 'start', bgcolor: subtle(t), ...thinScroll })} tabIndex={0} role="group" aria-label="Flavors">
+          <Box sx={schemeSx((t) => ({ flex: 1, minHeight: 0, p: 2, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 2, alignItems: 'start', bgcolor: subtle(t), ...thinScroll }))} tabIndex={0} role="group" aria-label="Flavors">
             <RevenuePanel shop={shop} chart={150} />
             <Panel>
               <Typography sx={{ ...label, mb: 1.5 }}>Flavor stock</Typography>
@@ -720,7 +721,7 @@ function PhoneApp({ shop, flavor, density }: AppProps) {
             component="section"
             aria-label="Order details"
             data-testid="order-detail"
-            sx={(t) => ({ mx: 1, mb: 1, p: 1.5, bgcolor: 'background.paper', border: `1px solid ${hairline(t)}`, borderRadius: `${Math.min(Number(t.shape.borderRadius) * 1.25, 22)}px`, boxShadow: '0 -6px 20px -8px rgb(15 23 42 / 0.18)' })}
+            sx={schemeSx((t) => ({ mx: 1, mb: 1, p: 1.5, bgcolor: 'background.paper', border: `1px solid ${hairline(t)}`, borderRadius: `${Math.min(Number(t.shape.borderRadius) * 1.25, 22)}px`, boxShadow: '0 -6px 20px -8px rgb(15 23 42 / 0.18)' }))}
           >
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
               <Box sx={{ minWidth: 0, flex: 1 }}>
@@ -738,7 +739,7 @@ function PhoneApp({ shop, flavor, density }: AppProps) {
           </Box>
         </>
       ) : (
-        <Box tabIndex={0} role="group" aria-label="Flavors" sx={(t) => ({ flex: 1, minHeight: 0, px: 1.5, py: 1.5, display: 'grid', gap: 1.5, alignContent: 'start', bgcolor: subtle(t), ...thinScroll })}>
+        <Box tabIndex={0} role="group" aria-label="Flavors" sx={schemeSx((t) => ({ flex: 1, minHeight: 0, px: 1.5, py: 1.5, display: 'grid', gap: 1.5, alignContent: 'start', bgcolor: subtle(t), ...thinScroll }))}>
           <RevenuePanel shop={shop} chart={84} />
           <Panel>
             <Typography sx={{ ...label, mb: 1.5 }}>Flavor stock</Typography>
@@ -746,12 +747,12 @@ function PhoneApp({ shop, flavor, density }: AppProps) {
           </Panel>
         </Box>
       )}
-      <Box component="nav" aria-label="Scoop Shop tabs" sx={(t) => ({ display: 'grid', gridTemplateColumns: '1fr 1fr', borderTop: `1px solid ${hairline(t)}`, bgcolor: 'background.paper', pb: 1.5 })}>
+      <Box component="nav" aria-label="Scoop Shop tabs" sx={schemeSx((t) => ({ display: 'grid', gridTemplateColumns: '1fr 1fr', borderTop: `1px solid ${hairline(t)}`, bgcolor: 'background.paper', pb: 1.5 }))}>
         {NAV.map(({ id, label: text, Icon }) => {
           const on = shop.view === id;
           return (
             <ButtonBase key={id} onClick={() => shop.setView(id)} aria-current={on ? 'page' : undefined} sx={{ flexDirection: 'column', gap: 0.25, pt: 1, pb: 0.5, minHeight: 48, fontSize: 11.5, fontWeight: on ? 700 : 500, color: on ? 'text.primary' : 'text.secondary', ...focusRing }}>
-              <Box sx={(t) => ({ display: 'grid', placeItems: 'center', width: 52, height: 26, borderRadius: 999, bgcolor: on ? tint(t, 0.14) : 'transparent', transition: 'background-color .2s' })}>
+              <Box sx={schemeSx((t) => ({ display: 'grid', placeItems: 'center', width: 52, height: 26, borderRadius: 999, bgcolor: on ? tint(t, 0.14) : 'transparent', transition: 'background-color .2s' }))}>
                 <Icon sx={{ fontSize: 20, color: on ? 'primary.main' : 'inherit' }} />
               </Box>
               {text}

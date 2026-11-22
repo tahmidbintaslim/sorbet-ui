@@ -4,15 +4,32 @@
 // the arrow keys. Text uses the theme's text colors; only the marks carry the accent.
 import * as React from 'react';
 import { Box, Typography } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
+import { alpha, useTheme } from '@mui/material/styles';
+import { schemeColor } from '@sorbet-ui/theme';
 import { motion, useReducedMotion } from 'motion/react';
 import { colorPalette } from '@sorbet-ui/tokens';
 import type { Accent } from './data';
 
-/** Mark color for an accent: darker on light surfaces, lighter on dark ones. */
-export function useMarkColor(accent: Accent) {
-  const dark = useTheme().palette.mode === 'dark';
-  return { line: colorPalette[accent][dark ? 400 : 600], soft: colorPalette[accent][dark ? 400 : 500], dark };
+/**
+ * Chart colors for an accent: darker marks on light surfaces, lighter on dark ones.
+ * Each is one CSS color for both schemes (`light-dark()` with the CSS-variables theme),
+ * applied through `style` so SVG gets it as a CSS value.
+ */
+export function useChartColors(accent: Accent) {
+  const theme = useTheme();
+  const c = colorPalette[accent];
+  const v = (theme.vars ?? theme).palette;
+  return {
+    line: schemeColor(theme, c[600], c[400]),
+    soft: schemeColor(theme, c[500], c[400]),
+    // The area fill's top stop: the mark color, more opaque on dark surfaces.
+    areaTop: schemeColor(theme, alpha(c[600], 0.22), alpha(c[400], 0.32)),
+    rule: schemeColor(theme, 'rgba(15,23,42,.08)', 'rgba(148,163,184,.18)'),
+    track: schemeColor(theme, 'rgba(15,23,42,.06)', 'rgba(148,163,184,.14)'),
+    tipShadow: `0 8px 24px ${schemeColor(theme, 'rgba(15,23,42,.12)', 'rgba(0,0,0,.5)')}`,
+    muted: v.text.secondary,
+    paper: v.background.paper,
+  };
 }
 
 // False for the server render and the first client render, so charts are fully drawn in
@@ -47,8 +64,7 @@ export type AreaChartProps = {
 
 export function AreaChart({ label, values, compare, labels, accent, format, height = 264 }: AreaChartProps) {
   const reduce = useReducedMotion();
-  const theme = useTheme();
-  const { line, dark } = useMarkColor(accent);
+  const { line, areaTop, rule, tipShadow, muted, paper } = useChartColors(accent);
   const wrap = React.useRef<HTMLDivElement>(null);
   const [width, setWidth] = React.useState(720);
   const [active, setActive] = React.useState<number | null>(null);
@@ -76,8 +92,6 @@ export function AreaChart({ label, values, compare, labels, accent, format, heig
   // About one date label per 110px, always including the first and last point.
   const tickCount = Math.max(2, Math.min(n, Math.floor(w / 110) + 1));
   const ticks = Array.from({ length: tickCount }, (_, i) => Math.round((i / (tickCount - 1)) * (n - 1)));
-  const muted = theme.palette.text.secondary;
-  const rule = dark ? 'rgba(148,163,184,.18)' : 'rgba(15,23,42,.08)';
 
   const fromPointer = (e: React.PointerEvent) => {
     const box = wrap.current!.getBoundingClientRect();
@@ -119,30 +133,30 @@ export function AreaChart({ label, values, compare, labels, accent, format, heig
         <svg width={width} height={height} aria-hidden style={{ display: 'block', maxWidth: '100%' }}>
           <defs>
             <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={line} stopOpacity={dark ? 0.32 : 0.22} />
-              <stop offset="100%" stopColor={line} stopOpacity={0} />
+              <stop offset="0%" style={{ stopColor: areaTop }} />
+              <stop offset="100%" style={{ stopColor: line, stopOpacity: 0 }} />
             </linearGradient>
           </defs>
           {grid.map((g) => (
             <g key={g}>
-              <line x1={pad.left} x2={width - pad.right} y1={y(g)} y2={y(g)} stroke={rule} />
-              <text x={pad.left - 10} y={y(g) + 4} textAnchor="end" fontSize="11" fill={muted} style={{ fontVariantNumeric: 'tabular-nums' }}>
+              <line x1={pad.left} x2={width - pad.right} y1={y(g)} y2={y(g)} style={{ stroke: rule }} />
+              <text x={pad.left - 10} y={y(g) + 4} textAnchor="end" fontSize="11" style={{ fill: muted, fontVariantNumeric: 'tabular-nums' }}>
                 {format(g)}
               </text>
             </g>
           ))}
           {ticks.map((i, k) => (
-            <text key={i} x={x(i)} y={height - 8} fontSize="11" fill={muted} textAnchor={k === 0 ? 'start' : k === ticks.length - 1 ? 'end' : 'middle'}>
+            <text key={i} x={x(i)} y={height - 8} fontSize="11" style={{ fill: muted }} textAnchor={k === 0 ? 'start' : k === ticks.length - 1 ? 'end' : 'middle'}>
               {labels[i]}
             </text>
           ))}
-          <path d={path(compare)} fill="none" stroke={muted} strokeOpacity={0.55} strokeWidth={1.5} strokeDasharray="4 5" strokeLinecap="round" />
+          <path d={path(compare)} fill="none" style={{ stroke: muted }} strokeOpacity={0.55} strokeWidth={1.5} strokeDasharray="4 5" strokeLinecap="round" />
           <motion.path key={`a-${n}`} d={area} fill={`url(#${gradient})`} initial={animateIn ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={reduce ? { duration: 0 } : { duration: 0.6, delay: 0.25 }} />
           <motion.path
             key={`l-${n}`}
             d={path(values)}
             fill="none"
-            stroke={line}
+            style={{ stroke: line }}
             strokeWidth={2}
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -152,9 +166,9 @@ export function AreaChart({ label, values, compare, labels, accent, format, heig
           />
           {active !== null && (
             <g>
-              <line x1={x(active)} x2={x(active)} y1={pad.top} y2={pad.top + h} stroke={muted} strokeOpacity={0.5} />
-              <circle cx={x(active)} cy={y(compare[active])} r={3.5} fill={theme.palette.background.paper} stroke={muted} strokeWidth={1.5} />
-              <circle cx={x(active)} cy={y(values[active])} r={5} fill={line} stroke={theme.palette.background.paper} strokeWidth={2} />
+              <line x1={x(active)} x2={x(active)} y1={pad.top} y2={pad.top + h} style={{ stroke: muted }} strokeOpacity={0.5} />
+              <circle cx={x(active)} cy={y(compare[active])} r={3.5} style={{ fill: paper, stroke: muted }} strokeWidth={1.5} />
+              <circle cx={x(active)} cy={y(values[active])} r={5} style={{ fill: line, stroke: paper }} strokeWidth={2} />
             </g>
           )}
         </svg>
@@ -174,7 +188,7 @@ export function AreaChart({ label, values, compare, labels, accent, format, heig
               border: 1,
               borderColor: 'divider',
               bgcolor: 'background.paper',
-              boxShadow: dark ? '0 8px 24px rgba(0,0,0,.5)' : '0 8px 24px rgba(15,23,42,.12)',
+              boxShadow: tipShadow,
             }}
           >
             <Typography sx={{ fontSize: 12, fontWeight: 700 }}>{labels[active]}</Typography>
@@ -219,7 +233,7 @@ function Legend({ swatch, name }: { swatch: React.ReactNode; name: string }) {
 
 /** Horizontal bars with the value and share written next to each one. */
 export function BarList({ items, accent, format }: { items: { name: string; value: number }[]; accent: Accent; format: (n: number) => string }) {
-  const { soft, dark } = useMarkColor(accent);
+  const { soft, track } = useChartColors(accent);
   const reduce = useReducedMotion();
   const animateIn = useAnimateChanges();
   const total = items.reduce((a, b) => a + b.value, 0);
@@ -239,7 +253,7 @@ export function BarList({ items, accent, format }: { items: { name: string; valu
               {Math.round((item.value / total) * 100)}%
             </Box>
           </Box>
-          <Box aria-hidden sx={{ mt: 0.75, height: 8, borderRadius: '4px', bgcolor: dark ? 'rgba(148,163,184,.14)' : 'rgba(15,23,42,.06)', overflow: 'hidden' }}>
+          <Box aria-hidden sx={{ mt: 0.75, height: 8, borderRadius: '4px', bgcolor: track, overflow: 'hidden' }}>
             <motion.div
               key={item.value}
               initial={animateIn ? { width: 0 } : false}
@@ -256,13 +270,13 @@ export function BarList({ items, accent, format }: { items: { name: string; valu
 
 /** Tiny trend line for a KPI card. Decorative: the number beside it carries the value. */
 export function Sparkline({ values, accent, width = 96, height = 32 }: { values: number[]; accent: Accent; width?: number; height?: number }) {
-  const { line } = useMarkColor(accent);
+  const { line } = useChartColors(accent);
   const min = Math.min(...values);
   const span = Math.max(...values) - min || 1;
   const points = values.map((v, i) => `${((i / (values.length - 1)) * width).toFixed(1)},${(height - 3 - ((v - min) / span) * (height - 6)).toFixed(1)}`).join(' ');
   return (
     <svg aria-hidden width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: 'block', flexShrink: 0 }}>
-      <polyline points={points} fill="none" stroke={line} strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />
+      <polyline points={points} fill="none" style={{ stroke: line }} strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }

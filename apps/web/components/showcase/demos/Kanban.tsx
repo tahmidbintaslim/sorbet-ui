@@ -9,6 +9,7 @@ import { LayoutGroup, motion } from 'motion/react';
 import { Card, Chip } from '@sorbet-ui/react';
 import type { Color } from '@/lib/site';
 import { TOUCH } from '@/lib/touch';
+import { schemeSx } from '@sorbet-ui/theme';
 
 const COLS = ['Queued', 'Scooping', 'Ready'] as const;
 const COL_COLOR: Color[] = ['info', 'warning', 'success'];
@@ -52,7 +53,7 @@ export default function Kanban() {
               role="group"
               aria-label={name}
               data-col={col}
-              sx={(t) => ({ display: 'flex', flexDirection: 'column', gap: 1, p: 0.75, borderRadius: '14px', bgcolor: t.palette.mode === 'dark' ? 'rgb(255 255 255 / 0.04)' : 'rgb(15 23 42 / 0.04)', minWidth: 0 })}
+              sx={schemeSx((t) => ({ display: 'flex', flexDirection: 'column', gap: 1, p: 0.75, borderRadius: '14px', bgcolor: t.palette.mode === 'dark' ? 'rgb(255 255 255 / 0.04)' : 'rgb(15 23 42 / 0.04)', minWidth: 0 }))}
             >
               <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 0.5, pt: 0.25 }}>
                 <Typography component="span" sx={{ fontSize: 12.5, fontWeight: 700 }}>

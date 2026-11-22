@@ -42,7 +42,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 
 const EXTEND = `// theme.ts
 import type { ThemeOptions } from '@mui/material/styles';
-import { createTheme, darkTheme, lightTheme } from '@sorbet-ui/theme';
+import { createSorbetTheme, createTheme, darkTheme, lightTheme } from '@sorbet-ui/theme';
 
 // One set of changes, applied to both themes.
 const changes: ThemeOptions = {
@@ -53,9 +53,12 @@ const changes: ThemeOptions = {
 };
 
 export const appLight = createTheme(lightTheme, changes);
-export const appDark = createTheme(darkTheme, changes);`;
+export const appDark = createTheme(darkTheme, changes);
 
-const BRAND_MUI = `import { createTheme, darkTheme, lightTheme } from '@sorbet-ui/theme';
+// Or both schemes in one theme, as CSS variables:
+export const appTheme = createSorbetTheme({ overrides: changes });`;
+
+const BRAND_MUI = `import { createSorbetTheme, createTheme, darkTheme, lightTheme } from '@sorbet-ui/theme';
 
 // Stock @mui/material components read these. Pick shades per mode:
 // a darker one for the white page, a lighter one for the dark page.
@@ -64,6 +67,16 @@ export const appLight = createTheme(lightTheme, {
 });
 export const appDark = createTheme(darkTheme, {
   palette: { primary: { main: '#a78bfa', dark: '#c4b5fd', contrastText: '#0f172a' } },
+});
+
+// With the CSS variables theme, set each scheme's palette:
+export const appTheme = createSorbetTheme({
+  overrides: {
+    colorSchemes: {
+      light: { palette: { primary: { main: '#7c3aed', dark: '#6d28d9', contrastText: '#ffffff' } } },
+      dark: { palette: { primary: { main: '#a78bfa', dark: '#c4b5fd', contrastText: '#0f172a' } } },
+    },
+  },
 });`;
 
 const CHECK = `import { getContrastRatio } from '@mui/material/styles';
@@ -150,8 +163,10 @@ export default function Page() {
           <A href="/docs/guides/server-rendering">server rendering guide</A> has the full setup.
         </p>
         <p>
-          To switch between light and dark, pick the theme by mode. <A href="/docs/customization/dark-mode">Dark mode</A>{' '}
-          shows how to follow the system setting and remember a toggle.
+          <code>@sorbet-ui/theme</code> has three themes. <code>sorbetTheme</code> holds light and dark as CSS
+          variables: the server-rendered HTML is right in both, and switching is a class change. Use it with server
+          rendering or static sites. <code>lightTheme</code> and <code>darkTheme</code> are one scheme each, for
+          apps that pick a theme in React. <A href="/docs/customization/dark-mode">Dark mode</A> shows both setups.
         </p>
       </Section>
 
@@ -220,7 +235,10 @@ export default function Page() {
           <code>createTheme</code>.
         </p>
         <CodeBlock code={EXTEND} title="theme.ts" label="Extend both themes" />
-        <p>Apply the same changes to both themes, then pick between them by mode.</p>
+        <p>
+          Apply the same changes to both themes, then pick between them by mode, or pass them to{' '}
+          <code>createSorbetTheme</code> for one theme with both schemes.
+        </p>
         <Callout tone="warning" title="Changing the font needs more than typography.fontFamily">
           MUI computes each text variant (<code>body1</code>, <code>h4</code> and so on) when the theme is created,
           so merging a new <code>typography.fontFamily</code> into an existing theme leaves those variants on the old

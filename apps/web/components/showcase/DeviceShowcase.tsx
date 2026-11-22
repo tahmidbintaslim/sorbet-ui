@@ -20,8 +20,10 @@ import { useColorMode } from '../ColorMode';
 import CodeBlock from '../CodeBlock';
 import Ink, { ARROW } from '../fun/Ink';
 import ScoopShop, { useShop } from './ScoopShop';
-import { DEFAULT_SETTINGS, FLAVORS, stageCode, stageTheme, swatch, type Density, type StageMode, type StageSettings } from './stage-theme';
+import { DEFAULT_SETTINGS, FLAVORS, stageCode, swatch, type Density, type StageMode, type StageSettings } from './stage-theme';
+import { flavorVarsSx, radiusVarsSx, schemeAttr, scopedTheme } from '../scheme-scope';
 import { switchTheme } from '@/lib/theme-switch';
+import { schemeSx } from '@sorbet-ui/theme';
 
 /** Both frames from this width up; below it the phone alone. */
 const WIDE = '@media (min-width: 1000px)';
@@ -37,7 +39,7 @@ const frameShadow = '0 1px 1px rgb(15 23 42 / 0.06), 0 6px 12px -4px rgb(15 23 4
 function BrowserFrame({ children }: { children: React.ReactNode }) {
   return (
     <Box
-      sx={(t) => ({
+      sx={schemeSx((t) => ({
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
@@ -46,11 +48,11 @@ function BrowserFrame({ children }: { children: React.ReactNode }) {
         bgcolor: 'background.default',
         border: `1px solid ${t.palette.mode === 'dark' ? 'rgb(255 255 255 / 0.12)' : 'rgb(15 23 42 / 0.12)'}`,
         boxShadow: frameShadow,
-      })}
+      }))}
     >
       <Box
         aria-hidden
-        sx={(t) => ({
+        sx={schemeSx((t) => ({
           flexShrink: 0,
           height: 42,
           display: 'grid',
@@ -59,7 +61,7 @@ function BrowserFrame({ children }: { children: React.ReactNode }) {
           px: 1.75,
           bgcolor: t.palette.mode === 'dark' ? colorPalette.neutral[800] : colorPalette.neutral[100],
           borderBottom: `1px solid ${t.palette.mode === 'dark' ? 'rgb(255 255 255 / 0.08)' : colorPalette.neutral[200]}`,
-        })}
+        }))}
       >
         <Box sx={{ display: 'flex', gap: '7px' }}>
           {(['danger', 'warning', 'success'] as const).map((c) => (
@@ -67,7 +69,7 @@ function BrowserFrame({ children }: { children: React.ReactNode }) {
           ))}
         </Box>
         <Box
-          sx={(t) => ({
+          sx={schemeSx((t) => ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -79,7 +81,7 @@ function BrowserFrame({ children }: { children: React.ReactNode }) {
             color: 'text.secondary',
             bgcolor: t.palette.mode === 'dark' ? colorPalette.neutral[900] : '#fff',
             border: `1px solid ${t.palette.mode === 'dark' ? 'rgb(255 255 255 / 0.06)' : colorPalette.neutral[200]}`,
-          })}
+          }))}
         >
           <LockOutlined sx={{ fontSize: 12 }} />
           scoopshop.example/orders
@@ -142,7 +144,7 @@ function ThemeBar({ settings, set, setMode }: { settings: StageSettings; set: (p
       role="group"
       aria-label="Stage theme"
       data-testid="theme-bar"
-      sx={(t) => ({
+      sx={schemeSx((t) => ({
         position: 'relative',
         display: 'flex',
         flexWrap: 'wrap',
@@ -158,7 +160,7 @@ function ThemeBar({ settings, set, setMode }: { settings: StageSettings; set: (p
         boxShadow: '0 1px 2px rgb(15 23 42 / 0.06), 0 16px 36px -16px rgb(15 23 42 / 0.3)',
         // Stacked rows next to (tablet) or under (phone) the phone frame.
         [NOT_WIDE]: { flexDirection: 'column', alignItems: 'stretch', px: 2.5, py: 2, rowGap: 1.75 },
-      })}
+      }))}
     >
       <Group stack label="Accent" id={`${id}-accent`}>
         <Box role="radiogroup" aria-labelledby={`${id}-accent`} sx={{ display: 'flex', gap: 0.75, [NOT_WIDE]: { gap: 0, justifyContent: 'space-between', mx: -1 } }}>
@@ -181,7 +183,7 @@ function ThemeBar({ settings, set, setMode }: { settings: StageSettings; set: (p
               />
               <Box
                 aria-hidden
-                sx={{
+                sx={schemeSx({
                   width: 22,
                   height: 22,
                   borderRadius: '50%',
@@ -193,7 +195,7 @@ function ThemeBar({ settings, set, setMode }: { settings: StageSettings; set: (p
                   'input:focus-visible + &': { outline: '2px solid', outlineColor: 'text.primary', outlineOffset: 5 },
                   'label:hover &': { scale: '1.12' },
                   '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
-                }}
+                })}
               />
             </Box>
           ))}
@@ -239,7 +241,13 @@ export default function DeviceShowcase() {
   const [override, setOverride] = React.useState<StageMode | null>(null);
   const [picked, setPicked] = React.useState(DEFAULT_SETTINGS);
   const settings: StageSettings = React.useMemo(() => ({ ...picked, mode: override ?? siteMode }), [picked, override, siteMode]);
-  const theme = React.useMemo(() => stageTheme(settings), [settings]);
+  // The stage narrows the site theme: flavor and radius, and a forced scheme only when
+  // the visitor flips it, all as CSS so the static HTML is right (see scheme-scope.ts).
+  const [host, setHost] = React.useState<HTMLDivElement | null>(null);
+  const theme = React.useMemo(
+    () => scopedTheme({ host, radius: settings.radius, flavor: settings.flavor, mode: override ?? undefined }),
+    [host, settings.radius, settings.flavor, override],
+  );
   const shop = useShop();
   // One accessible copy of the app: the browser frame on wide screens (the phone is
   // a visual mirror), the phone below that (the browser frame is display: none).
@@ -281,6 +289,7 @@ export default function DeviceShowcase() {
         }}
       >
         <ThemeProvider theme={theme}>
+          <Box data-stage-scheme {...schemeAttr(override ?? undefined)} sx={{ display: 'contents', ...flavorVarsSx(settings.flavor), ...radiusVarsSx(settings.radius) }}>
           <Box data-frame="browser" sx={{ display: 'none', flex: 1, minWidth: 0, [WIDE]: { display: 'block' } }}>
             <BrowserFrame>
               <ScoopShop shop={shop} flavor={settings.flavor} density={settings.density} />
@@ -295,6 +304,8 @@ export default function DeviceShowcase() {
             <PhoneFrame>
               <ScoopShop compact shop={shop} flavor={settings.flavor} density={settings.density} />
             </PhoneFrame>
+          </Box>
+          <div ref={setHost} />
           </Box>
         </ThemeProvider>
         <Box aria-hidden sx={{ display: 'none', [WIDE]: { display: 'block' }, position: 'absolute', left: 36, top: -44, rotate: '-4deg', pointerEvents: 'none' }}>

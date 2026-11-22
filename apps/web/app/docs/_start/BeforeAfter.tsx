@@ -1,8 +1,8 @@
 'use client';
 // The same stock @mui/material screen rendered twice: once with Material UI's
 // default theme, once inside the Sorbet theme. Nothing else changes between the
-// two panels. Follows the site's light or dark mode.
-import * as React from 'react';
+// two panels. Both themes hold both schemes as CSS variables, so the panels follow
+// the page's light or dark mode in CSS, before hydration too.
 import {
   Box,
   Button,
@@ -16,9 +16,8 @@ import {
   ThemeProvider,
   Typography,
   createTheme,
-  useTheme,
 } from '@mui/material';
-import { darkTheme, lightTheme } from '@sorbet-ui/theme';
+import { PUBLISHED_SORBET_THEME, STOCK_MUI_THEME } from '@/lib/stock-theme';
 
 /** Plain Material UI code: no Sorbet imports. */
 function InviteCard() {
@@ -77,15 +76,13 @@ function Panel({ caption, theme, testId }: { caption: string; theme: ReturnType<
 }
 
 export default function BeforeAfter() {
-  const mode = useTheme().palette.mode;
-  const stock = React.useMemo(() => createTheme({ palette: { mode } }), [mode]);
   return (
     <Box
       data-testid="before-after"
       sx={{ my: 3, display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 2 }}
     >
-      <Panel caption="Material UI default theme" theme={stock} testId="before-panel" />
-      <Panel caption="Same code inside the Sorbet theme" theme={mode === 'dark' ? darkTheme : lightTheme} testId="after-panel" />
+      <Panel caption="Material UI default theme" theme={STOCK_MUI_THEME} testId="before-panel" />
+      <Panel caption="Same code inside the Sorbet theme" theme={PUBLISHED_SORBET_THEME} testId="after-panel" />
     </Box>
   );
 }

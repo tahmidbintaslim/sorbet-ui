@@ -4,6 +4,7 @@
 import * as React from 'react';
 import { Box, Typography } from '@mui/material';
 import { Button, Chip, Stepper } from '@sorbet-ui/react';
+import { schemeSx } from '@sorbet-ui/theme';
 
 const FLAVORS = ['Mango Tango', 'Raspberry Ripple', 'Ube Swirl'] as const;
 const TOPPINGS = ['Sprinkles', 'Hot fudge', 'Cherry', 'Waffle bits'] as const;
@@ -22,7 +23,7 @@ export default function Sundae() {
 
   return (
     <Box sx={{ height: '100%', display: 'grid', placeItems: 'center', p: 2 }}>
-      <Box sx={(t) => ({ width: '100%', maxWidth: 340, p: 2.5, borderRadius: '20px', bgcolor: 'background.paper', border: `1px solid ${t.palette.divider}`, boxShadow: '0 1px 2px rgb(15 23 42 / 0.05), 0 18px 36px -18px rgb(15 23 42 / 0.25)' })}>
+      <Box sx={schemeSx((t) => ({ width: '100%', maxWidth: 340, p: 2.5, borderRadius: '20px', bgcolor: 'background.paper', border: `1px solid ${t.palette.divider}`, boxShadow: '0 1px 2px rgb(15 23 42 / 0.05), 0 18px 36px -18px rgb(15 23 42 / 0.25)' }))}>
         <Stepper
           aria-label="Sundae order"
           size="sm"

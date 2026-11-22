@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Avatar } from '@sorbet-ui/react';
 import { colorPalette } from '@sorbet-ui/tokens';
 import type { Color } from '@/lib/site';
+import { schemeSx } from '@sorbet-ui/theme';
 
 type Event = { time: string; title: string; who: string; c: Color };
 const DAYS: { short: string; long: string; date: number; events: Event[] }[] = [
@@ -32,7 +33,7 @@ export default function Agenda() {
               onClick={() => setDay(i)}
               aria-pressed={on}
               aria-label={`${x.long} ${x.date}, ${x.events.length} ${x.events.length === 1 ? 'event' : 'events'}`}
-              sx={(t) => ({
+              sx={schemeSx((t) => ({
                 flexDirection: 'column',
                 gap: 0.25,
                 py: 0.75,
@@ -43,7 +44,7 @@ export default function Agenda() {
                 border: `1px solid ${on ? 'transparent' : t.palette.divider}`,
                 transition: 'background-color .15s',
                 '&:focus-visible': { outline: '2px solid', outlineColor: 'text.primary', outlineOffset: 2 },
-              })}
+              }))}
             >
               <Box component="span" sx={{ fontSize: 11, fontWeight: 600, opacity: on ? 1 : undefined, color: on ? 'inherit' : 'text.secondary' }}>
                 {x.short}
@@ -71,7 +72,7 @@ export default function Agenda() {
               <Box
                 component="li"
                 key={e.title}
-                sx={(t) => ({ listStyle: 'none', display: 'flex', alignItems: 'center', gap: 1.25, pl: 1.25, pr: 1, py: 1, borderRadius: '12px', bgcolor: 'background.paper', border: `1px solid ${t.palette.divider}`, borderLeft: `4px solid ${colorPalette[e.c][400]}` })}
+                sx={schemeSx((t) => ({ listStyle: 'none', display: 'flex', alignItems: 'center', gap: 1.25, pl: 1.25, pr: 1, py: 1, borderRadius: '12px', bgcolor: 'background.paper', border: `1px solid ${t.palette.divider}`, borderLeft: `4px solid ${colorPalette[e.c][400]}` }))}
               >
                 <Typography component="span" sx={{ width: 38, flexShrink: 0, fontSize: 12.5, fontWeight: 600, color: 'text.secondary', fontVariantNumeric: 'tabular-nums' }}>
                   {e.time}

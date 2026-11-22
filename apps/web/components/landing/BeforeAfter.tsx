@@ -26,16 +26,13 @@ import {
   ThemeProvider,
   Toolbar,
   Typography,
-  createTheme,
   useTheme,
 } from '@mui/material';
 import UnfoldMore from '@mui/icons-material/UnfoldMore';
-import { darkTheme, lightTheme } from '@sorbet-ui/theme';
+import { PUBLISHED_SORBET_THEME, STOCK_MUI_THEME } from '@/lib/stock-theme';
 import { animate, useInView, useReducedMotion } from 'motion/react';
+import { schemeSx } from '@sorbet-ui/theme';
 
-// Stock MUI theme in the site's current mode.
-const muiDefault = { light: createTheme(), dark: createTheme({ palette: { mode: 'dark' } }) };
-const sorbet = { light: lightTheme, dark: darkTheme };
 
 const STATS = [
   { label: 'Revenue', value: '$48,210', delta: '+12%', color: 'success' as const, progress: 72 },
@@ -61,7 +58,7 @@ const Dashboard = React.memo(function Dashboard({ label }: { label: string }) {
           <Typography component="p" sx={{ fontWeight: 700, flexGrow: 1 }}>
             Acme Analytics
           </Typography>
-          <Avatar sx={{ width: 32, height: 32, fontSize: 14, bgcolor: theme.palette.primary.main }}>SL</Avatar>
+          <Avatar sx={schemeSx({ width: 32, height: 32, fontSize: 14, bgcolor: theme.palette.primary.main })}>SL</Avatar>
         </Toolbar>
       </AppBar>
       <Box sx={{ p: { xs: 2, sm: 3 } }}>
@@ -139,7 +136,6 @@ export default function Root() {
 }`;
 
 export default function BeforeAfter() {
-  const mode = useTheme().palette.mode;
   const [pos, setPos] = React.useState(50);
   const ref = React.useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
@@ -181,7 +177,7 @@ export default function BeforeAfter() {
             which would otherwise paint the back layer's labels over the front one. */}
         {/* Sorbet theme (back layer, visible right of the handle) */}
         <Box data-ba-layer="sorbet" sx={{ position: 'absolute', inset: 0, zIndex: 0, isolation: 'isolate', overflow: 'hidden' }}>
-          <ThemeProvider theme={sorbet[mode]}>
+          <ThemeProvider theme={PUBLISHED_SORBET_THEME}>
             <Dashboard label="Sorbet theme" />
           </ThemeProvider>
         </Box>
@@ -194,7 +190,7 @@ export default function BeforeAfter() {
           sx={{ position: 'absolute', inset: 0, zIndex: 1, isolation: 'isolate', overflow: 'hidden' }}
           style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
         >
-          <ThemeProvider theme={muiDefault[mode]}>
+          <ThemeProvider theme={STOCK_MUI_THEME}>
             <Dashboard label="Default MUI" />
           </ThemeProvider>
         </Box>

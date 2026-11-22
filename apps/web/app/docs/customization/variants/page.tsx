@@ -62,7 +62,7 @@ export default function Matrix({ size = 'sm' }: { size?: 'xs' | 'sm' | 'md' | 'l
 
 const PRESETS = `'use client';
 import { Box } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
+import { schemeSx } from '@sorbet-ui/theme';
 import { getVariantCss, getVariantStyles } from '@sorbet-ui/core';
 
 // The raw colors for a variant and color, in light or dark mode.
@@ -70,10 +70,15 @@ const soft = getVariantStyles('soft', 'success', false);
 console.log(soft.backgroundColor, soft.color); // the alpha12 tint and the dark shade
 
 // Or a ready-made style object with hover, active, focus and disabled states.
+// schemeSx resolves it for each color scheme, so it works with lightTheme / darkTheme
+// and with the CSS-variables theme (createSorbetTheme).
 export function RemoveButton() {
-  const isDark = useTheme().palette.mode === 'dark';
   return (
-    <Box component="button" type="button" sx={getVariantCss('outlined', 'danger', isDark)}>
+    <Box
+      component="button"
+      type="button"
+      sx={schemeSx((theme) => getVariantCss('outlined', 'danger', theme.palette.mode === 'dark'))}
+    >
       Remove
     </Box>
   );

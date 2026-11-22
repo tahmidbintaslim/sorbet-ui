@@ -44,10 +44,18 @@ export default function TemplateFullscreen({ slug, name, layout, children }: { s
           aria-label={mode === 'dark' ? 'Switch preview to light' : 'Switch preview to dark'}
           sx={{ color: 'inherit', width: 44, height: 44, flexShrink: 0, '&:hover': { bgcolor: 'rgba(255,255,255,.12)' } }}
         >
-          {mode === 'dark' ? <LightModeOutlined fontSize="small" /> : <DarkModeOutlined fontSize="small" />}
+          {picked ? (
+            picked === 'dark' ? <LightModeOutlined fontSize="small" /> : <DarkModeOutlined fontSize="small" />
+          ) : (
+            // Following the page: the scheme attribute picks the icon, right before hydration too.
+            <>
+              <LightModeOutlined fontSize="small" sx={{ display: 'none', '[data-mode="dark"] &': { display: 'block' } }} />
+              <DarkModeOutlined fontSize="small" sx={{ '[data-mode="dark"] &': { display: 'none' } }} />
+            </>
+          )}
         </IconButton>
       </Box>
-      <TemplateStage mode={mode} scroll={layout === 'page'} data-testid="template-preview" sx={{ height: `calc(100dvh - ${BAR}px)` }}>
+      <TemplateStage mode={picked ?? undefined} scroll={layout === 'page'} data-testid="template-preview" sx={{ height: `calc(100dvh - ${BAR}px)` }}>
         {children}
       </TemplateStage>
     </>

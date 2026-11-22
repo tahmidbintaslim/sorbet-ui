@@ -27,6 +27,7 @@ When working on UI:
 
 - Variants: `solid | soft | outlined | ghost | plain` (Button also `dash | link`). Colors: `primary | secondary | success | warning | danger | info | neutral`. Sizes: `xs`–`xl`.
 - Colors come from `@sorbet-ui/tokens`; never hardcode a color that can break contrast. Any new color pair needs a test in `packages/tokens/src/contrast.test.ts`.
+- Both color schemes come from one stylesheet (CSS variables; the site uses `createSorbetTheme`). A style that computes a color from `theme.palette` or `palette.mode` in JavaScript must go through `schemeSx` (sx), `schemeStyles` (styled / overrides; library components get it from `src/internal/styled.ts`) or `schemeColor` (a single value), all from `@sorbet-ui/theme`. Never read the mode in a component body to pick colors: it is only known after hydration. For Storybook, check both the Theme (classic / CSS variables) and Scheme toolbars.
 - Every interactive element needs an accessible name; every form control a label.
 - Site blocks: start with `'use client';` and a `// @block {"name","description"}` line, then run `node apps/web/scripts/gen-blocks.mjs`. The site build also publishes each block as a shadcn registry item at `/r/<kebab-name>.json` (`scripts/gen-registry.mjs`); blocks must stay self-contained (npm imports only). Content is fictional sample content; never invent real customers or numbers.
 - Respect `prefers-reduced-motion` for any animation.
