@@ -11,6 +11,7 @@ import LightModeOutlined from '@mui/icons-material/LightModeOutlined';
 import DarkModeOutlined from '@mui/icons-material/DarkModeOutlined';
 import TemplateStage, { type StageMode } from './TemplateStage';
 import { useColorMode } from './ColorMode';
+import { switchTheme } from '@/lib/theme-switch';
 
 // The site chrome is every sibling of <main id="main">: hide it on this route.
 const HIDE_CHROME = { '*:has(~ #main), #main ~ *': { display: 'none !important' } };
@@ -39,7 +40,7 @@ export default function TemplateFullscreen({ slug, name, layout, children }: { s
           {name} template
         </Typography>
         <IconButton
-          onClick={() => setPicked(mode === 'dark' ? 'light' : 'dark')}
+          onClick={() => switchTheme(() => setPicked(mode === 'dark' ? 'light' : 'dark'))}
           aria-label={mode === 'dark' ? 'Switch preview to light' : 'Switch preview to dark'}
           sx={{ color: 'inherit', width: 44, height: 44, flexShrink: 0, '&:hover': { bgcolor: 'rgba(255,255,255,.12)' } }}
         >

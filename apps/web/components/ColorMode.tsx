@@ -7,6 +7,7 @@ import { CssBaseline, ThemeProvider, createTheme } from '@mui/material';
 import { darkTheme, lightTheme } from '@sorbet-ui/theme';
 import { MotionConfig } from 'motion/react';
 import { COLOR_MODE_KEY } from '@/lib/site';
+import { suppressTransitions, switchTheme } from '@/lib/theme-switch';
 
 // The site self-hosts Inter and JetBrains Mono through next/font (see app/layout.tsx),
 // exposed as CSS variables; layer them over the published themes.
@@ -48,14 +49,19 @@ export default function ColorModeProvider({ children }: { children: React.ReactN
   // app/layout.tsx has already marked <html> with the right mode; adopt it in a
   // layout effect, which runs before the browser paints the hydrated page.
   const [mode, setMode] = React.useState<Mode>('light');
+  const [ready, setReady] = React.useState(false);
 
   useIsoLayoutEffect(() => {
     const marked = document.documentElement.dataset.mode;
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    // Adopting the mode must not animate: MUI components would fade from the light
+    // colors of the static HTML to the dark ones on every dark page load.
+    suppressTransitions();
     setMode(marked === 'dark' || marked === 'light' ? marked : (readStored() ?? (mq.matches ? 'dark' : 'light')));
+    setReady(true);
     // Follow OS changes until the visitor picks a mode themselves.
     const onChange = (e: MediaQueryListEvent) => {
-      if (!readStored()) setMode(e.matches ? 'dark' : 'light');
+      if (!readStored()) switchTheme(() => setMode(e.matches ? 'dark' : 'light'));
     };
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
@@ -71,7 +77,7 @@ export default function ColorModeProvider({ children }: { children: React.ReactN
         } catch {
           /* storage unavailable: the choice just won't persist */
         }
-        setMode(next);
+        switchTheme(() => setMode(next));
       },
     }),
     [mode],
@@ -80,7 +86,10 @@ export default function ColorModeProvider({ children }: { children: React.ReactN
   useIsoLayoutEffect(() => {
     document.documentElement.style.colorScheme = mode;
     document.documentElement.dataset.mode = mode;
-  }, [mode]);
+    // Reveal the page (hidden for dark visitors until now, see app/layout.tsx) once
+    // the right theme is in place.
+    if (ready) document.documentElement.dataset.ready = '';
+  }, [mode, ready]);
 
   return (
     <ColorModeContext.Provider value={value}>

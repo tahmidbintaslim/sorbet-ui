@@ -10,8 +10,12 @@ import { backgrounds, textColors } from '@sorbet-ui/tokens';
 // Runs before first paint: picks the saved or OS color mode and marks <html>,
 // so the page background and theme-aware images are right from the first frame
 // (the MUI theme itself switches during hydration, see ColorMode.tsx).
+// The static HTML is rendered with the light MUI theme, so until hydration a dark
+// visitor would see light components on the dark page. Hide the page content for
+// that moment instead; ColorMode marks <html data-ready> once the dark theme is
+// applied. If scripts never run, a delayed animation reveals the page anyway.
 const INIT_MODE = `try{var m=localStorage.getItem('${COLOR_MODE_KEY}');if(m!=='light'&&m!=='dark')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var d=document.documentElement;d.dataset.mode=m;d.style.colorScheme=m}catch(e){}`;
-const PRE_HYDRATION_CSS = `html[data-mode="dark"] body{background-color:${backgrounds.dark.default};color:${textColors.dark.primary}}`;
+const PRE_HYDRATION_CSS = `html[data-mode="dark"] body{background-color:${backgrounds.dark.default};color:${textColors.dark.primary}}html[data-mode="dark"]:not([data-ready]) body>*{visibility:hidden;animation:sorbet-reveal 0s 3s forwards}@keyframes sorbet-reveal{to{visibility:visible}}`;
 
 export const metadata: Metadata = {
   ...pageMeta({ path: '/' }),

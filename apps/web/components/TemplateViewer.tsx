@@ -18,6 +18,7 @@ import TemplateStage, { type StageMode } from './TemplateStage';
 import { useColorMode } from './ColorMode';
 import { touchTarget } from '@/lib/touch';
 import type { TemplateFile } from '@/lib/templates-source';
+import { switchTheme } from '@/lib/theme-switch';
 
 const DEVICES = [
   { id: 'desktop', label: 'Desktop', width: 1280, icon: <DesktopWindowsOutlined fontSize="small" /> },
@@ -82,7 +83,7 @@ export default function TemplateViewer({
                   </ToggleButton>
                 ))}
               </ToggleButtonGroup>
-              <ToggleButtonGroup size="small" exclusive value={mode} onChange={(_, v) => v && setPicked(v)} aria-label="Preview theme" sx={groupSx}>
+              <ToggleButtonGroup size="small" exclusive value={mode} onChange={(_, v) => v && switchTheme(() => setPicked(v))} aria-label="Preview theme" sx={groupSx}>
                 <ToggleButton value="light" aria-label="Light preview">
                   <Tooltip title="Light preview">
                     <LightModeOutlined fontSize="small" />
