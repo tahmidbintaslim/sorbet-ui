@@ -10,6 +10,7 @@ import PersonAddAlt from '@mui/icons-material/PersonAddAlt';
 import PrintOutlined from '@mui/icons-material/PrintOutlined';
 import Search from '@mui/icons-material/Search';
 import { TextField } from '@sorbet-ui/react';
+import { schemeSx } from '@sorbet-ui/theme';
 
 const COMMANDS = [
   { id: 'new', label: 'New order', hint: 'N', Icon: AddCircleOutline },
@@ -45,7 +46,7 @@ export default function Command() {
 
   return (
     <Box sx={{ height: '100%', display: 'grid', placeItems: 'center', p: 2 }}>
-      <Box sx={(t) => ({ width: '100%', maxWidth: 330, borderRadius: '20px', overflow: 'hidden', bgcolor: 'background.paper', border: `1px solid ${t.palette.divider}`, boxShadow: '0 1px 2px rgb(15 23 42 / 0.05), 0 18px 36px -18px rgb(15 23 42 / 0.25)' })}>
+      <Box sx={schemeSx((t) => ({ width: '100%', maxWidth: 330, borderRadius: '20px', overflow: 'hidden', bgcolor: 'background.paper', border: `1px solid ${t.palette.divider}`, boxShadow: '0 1px 2px rgb(15 23 42 / 0.05), 0 18px 36px -18px rgb(15 23 42 / 0.25)' }))}>
         <Box sx={{ p: 1.25 }}>
           <TextField
             fullWidth
@@ -74,7 +75,7 @@ export default function Command() {
             sx={{ '& .MuiInputBase-root': { minHeight: 40 }, '& input': { fontSize: 14 } }}
           />
         </Box>
-        <Box component="ul" role="listbox" id={`${id}-list`} aria-label="Commands" sx={(t) => ({ m: 0, p: 0.75, height: 176, overflowY: 'auto', borderTop: `1px solid ${t.palette.divider}` })}>
+        <Box component="ul" role="listbox" id={`${id}-list`} aria-label="Commands" sx={schemeSx((t) => ({ m: 0, p: 0.75, height: 176, overflowY: 'auto', borderTop: `1px solid ${t.palette.divider}` }))}>
           {list.map((c, i) => (
             <Box
               component="li"
@@ -84,7 +85,7 @@ export default function Command() {
               aria-selected={i === at}
               onClick={() => run(c.label)}
               onMouseMove={() => setActive(i)}
-              sx={(t) => ({
+              sx={schemeSx((t) => ({
                 listStyle: 'none',
                 display: 'flex',
                 alignItems: 'center',
@@ -96,13 +97,13 @@ export default function Command() {
                 cursor: 'pointer',
                 '&[aria-selected="true"]': { bgcolor: t.palette.mode === 'dark' ? 'rgb(255 255 255 / 0.08)' : 'rgb(15 23 42 / 0.06)', fontWeight: 600 },
                 '@media (pointer: coarse)': { minHeight: 44 },
-              })}
+              }))}
             >
               <c.Icon sx={{ fontSize: 18, color: 'text.secondary' }} />
               <Box component="span" sx={{ flex: 1 }}>
                 {c.label}
               </Box>
-              <Box component="kbd" aria-hidden sx={(t) => ({ px: 0.75, borderRadius: '6px', border: `1px solid ${t.palette.divider}`, fontFamily: 'inherit', fontSize: 11, color: 'text.secondary' })}>
+              <Box component="kbd" aria-hidden sx={schemeSx((t) => ({ px: 0.75, borderRadius: '6px', border: `1px solid ${t.palette.divider}`, fontFamily: 'inherit', fontSize: 11, color: 'text.secondary' }))}>
                 {c.hint}
               </Box>
             </Box>
@@ -113,7 +114,7 @@ export default function Command() {
             </Typography>
           )}
         </Box>
-        <Typography role="status" sx={(t) => ({ px: 1.75, py: 1, minHeight: 36, fontSize: 12.5, color: 'text.secondary', borderTop: `1px solid ${t.palette.divider}` })}>
+        <Typography role="status" sx={schemeSx((t) => ({ px: 1.75, py: 1, minHeight: 36, fontSize: 12.5, color: 'text.secondary', borderTop: `1px solid ${t.palette.divider}` }))}>
           {ran ? `Ran: ${ran}` : '↑ ↓ to move, Enter to run'}
         </Typography>
       </Box>

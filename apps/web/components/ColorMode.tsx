@@ -1,102 +1,63 @@
 'use client';
-// Client-side color mode: follows the OS setting until the visitor picks one,
-// then remembers the choice in localStorage. Storage access is always guarded
-// because it throws in private windows and with blocked site data.
+// Color mode on CSS variables. One theme holds both schemes, so the static HTML is
+// right in light and dark from the first paint; the scheme is the `data-mode`
+// attribute on <html>, set before paint by InitColorSchemeScript (app/layout.tsx) and
+// kept by MUI's ThemeProvider, which follows the OS until the visitor picks a mode,
+// remembers the pick, and syncs it across tabs. Switching is an attribute change,
+// with no React re-render of the page's styles.
 import * as React from 'react';
-import { CssBaseline, ThemeProvider, createTheme } from '@mui/material';
-import { darkTheme, lightTheme } from '@sorbet-ui/theme';
+import { CssBaseline, ThemeProvider, useColorScheme } from '@mui/material';
+import { createSorbetTheme } from '@sorbet-ui/theme';
+import { backgrounds } from '@sorbet-ui/tokens';
 import { MotionConfig } from 'motion/react';
-import { COLOR_MODE_KEY } from '@/lib/site';
-import { suppressTransitions, switchTheme } from '@/lib/theme-switch';
+import { COLOR_MODE_KEY, COLOR_SCHEME_ATTRIBUTE } from '@/lib/site';
+import { switchTheme } from '@/lib/theme-switch';
 
 // The site self-hosts Inter and JetBrains Mono through next/font (see app/layout.tsx),
-// exposed as CSS variables; layer them over the published themes.
+// exposed as CSS variables; layer them over the published theme.
 const FONT = 'var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-const site = (base: typeof lightTheme) =>
-  createTheme(base, {
+
+export const SITE_THEME = createSorbetTheme({
+  colorSchemeSelector: COLOR_SCHEME_ATTRIBUTE,
+  overrides: {
+    // The site's dark page is the dark background token (slate 900), a shade deeper
+    // than the published theme's default; callout and link contrast is checked on it.
+    colorSchemes: { dark: { palette: { background: { default: backgrounds.dark.default } } } },
     typography: { fontFamily: FONT },
     components: {
       MuiButton: { styleOverrides: { root: { textTransform: 'none' } } },
       MuiToggleButton: { styleOverrides: { root: { textTransform: 'none' } } },
     },
-  });
-const THEMES = { light: site(lightTheme), dark: site(darkTheme) };
+  },
+});
 
 export type Mode = 'light' | 'dark';
 
-// useLayoutEffect warns during server rendering; it only matters in the browser.
-const useIsoLayoutEffect = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
-const KEY = COLOR_MODE_KEY;
-
-const ColorModeContext = React.createContext<{ mode: Mode; toggle: () => void }>({
-  mode: 'light',
-  toggle: () => {},
-});
-
-export const useColorMode = () => React.useContext(ColorModeContext);
-
-function readStored(): Mode | null {
-  try {
-    const v = window.localStorage.getItem(KEY);
-    return v === 'light' || v === 'dark' ? v : null;
-  } catch {
-    return null;
-  }
+/**
+ * The current mode for code that needs it in JavaScript (labels, a preview's own
+ * toggle). Styles never need it: they follow the attribute. Before hydration this
+ * is 'light'; anything visible that depends on the mode should be drawn with CSS.
+ */
+export function useColorMode(): { mode: Mode; toggle: () => void } {
+  const { mode, systemMode, setMode } = useColorScheme();
+  const resolved: Mode = (mode === 'system' ? systemMode : mode) ?? 'light';
+  const toggle = React.useCallback(() => {
+    const next: Mode = resolved === 'light' ? 'dark' : 'light';
+    // Set the attribute in the same frame as the state, so the whole page switches
+    // at once (see lib/theme-switch.ts); MUI stores the choice.
+    switchTheme(() => {
+      document.documentElement.setAttribute(COLOR_SCHEME_ATTRIBUTE, next);
+      setMode(next);
+    });
+  }, [resolved, setMode]);
+  return { mode: resolved, toggle };
 }
 
 export default function ColorModeProvider({ children }: { children: React.ReactNode }) {
-  // Start light so server and first client render match. The inline script in
-  // app/layout.tsx has already marked <html> with the right mode; adopt it in a
-  // layout effect, which runs before the browser paints the hydrated page.
-  const [mode, setMode] = React.useState<Mode>('light');
-  const [ready, setReady] = React.useState(false);
-
-  useIsoLayoutEffect(() => {
-    const marked = document.documentElement.dataset.mode;
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    // Adopting the mode must not animate: MUI components would fade from the light
-    // colors of the static HTML to the dark ones on every dark page load.
-    suppressTransitions();
-    setMode(marked === 'dark' || marked === 'light' ? marked : (readStored() ?? (mq.matches ? 'dark' : 'light')));
-    setReady(true);
-    // Follow OS changes until the visitor picks a mode themselves.
-    const onChange = (e: MediaQueryListEvent) => {
-      if (!readStored()) switchTheme(() => setMode(e.matches ? 'dark' : 'light'));
-    };
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-
-  const value = React.useMemo(
-    () => ({
-      mode,
-      toggle: () => {
-        const next: Mode = mode === 'light' ? 'dark' : 'light';
-        try {
-          window.localStorage.setItem(KEY, next);
-        } catch {
-          /* storage unavailable: the choice just won't persist */
-        }
-        switchTheme(() => setMode(next));
-      },
-    }),
-    [mode],
-  );
-
-  useIsoLayoutEffect(() => {
-    document.documentElement.style.colorScheme = mode;
-    document.documentElement.dataset.mode = mode;
-    // Reveal the page (hidden for dark visitors until now, see app/layout.tsx) once
-    // the right theme is in place.
-    if (ready) document.documentElement.dataset.ready = '';
-  }, [mode, ready]);
-
   return (
-    <ColorModeContext.Provider value={value}>
-      <ThemeProvider theme={THEMES[mode]}>
-        <CssBaseline />
-        <MotionConfig reducedMotion="user">{children}</MotionConfig>
-      </ThemeProvider>
-    </ColorModeContext.Provider>
+    <ThemeProvider theme={SITE_THEME} defaultMode="system" modeStorageKey={COLOR_MODE_KEY} disableTransitionOnChange>
+      <CssBaseline enableColorScheme />
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </ThemeProvider>
   );
 }

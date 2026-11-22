@@ -127,15 +127,15 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';`;
 
-const DARK = `import { ThemeProvider, CssBaseline, useMediaQuery } from '@mui/material';
-import { lightTheme, darkTheme } from '@sorbet-ui/theme';
+const DARK = `import { ThemeProvider, CssBaseline } from '@mui/material';
+import { sorbetTheme } from '@sorbet-ui/theme';
 
+// Light and dark in one theme (CSS variables). Follows the operating system until
+// the visitor picks a mode with MUI's useColorScheme().
 function Root({ children }: { children: React.ReactNode }) {
-  // Follow the operating system setting.
-  const prefersDark = useMediaQuery('(prefers-color-scheme: dark)');
   return (
-    <ThemeProvider theme={prefersDark ? darkTheme : lightTheme}>
-      <CssBaseline />
+    <ThemeProvider theme={sorbetTheme} defaultMode="system">
+      <CssBaseline enableColorScheme />
       {children}
     </ThemeProvider>
   );
@@ -309,12 +309,14 @@ export default function Installation() {
 
       <Section id="dark-mode" title="Dark mode">
         <p>
-          Swap <code>lightTheme</code> for <code>darkTheme</code>. This root follows the operating
-          system setting. In Next.js, keep it in your <code>&apos;use client&apos;</code> providers
-          file; the <Link href="/docs/frameworks/nextjs#dark-mode">Next.js guide</Link> shows how to
-          avoid a white flash for dark-mode visitors.
+          Use <code>sorbetTheme</code>, which holds both color schemes as CSS variables. This root
+          follows the operating system setting. With server rendering, add MUI&apos;s{' '}
+          <code>InitColorSchemeScript</code> so the right scheme is on the page from the first paint
+          (the <Link href="/docs/frameworks/nextjs#dark-mode">Next.js guide</Link> shows where). The
+          classic <code>lightTheme</code> and <code>darkTheme</code> still work if you swap themes
+          yourself.
         </p>
-        <CodeBlock code={DARK} title="Root.tsx" label="Switch between lightTheme and darkTheme" />
+        <CodeBlock code={DARK} title="Root.tsx" label="Light and dark with sorbetTheme" />
       </Section>
 
       <Section id="fonts" title="Load the Inter font">

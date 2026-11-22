@@ -48,24 +48,28 @@ const ROLE_KEYS = ['main', 'dark', 'light', 'contrastText'] as const;
 
 const USE = `'use client';
 import { Box } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
+import { schemeSx } from '@sorbet-ui/theme';
 import { colorScaleForMode } from '@sorbet-ui/tokens';
 
 // A status pill in the "soft" style, using the same pairs the components use
 // (both are covered by the contrast tests).
+// schemeSx resolves the callback for each color scheme: works with lightTheme /
+// darkTheme and with the CSS-variables theme (createSorbetTheme).
 export function StatusPill({ children }: { children: React.ReactNode }) {
-  const isDark = useTheme().palette.mode === 'dark';
-  const scale = colorScaleForMode('success', isDark);
   return (
     <Box
       component="span"
-      sx={{
-        px: 1.5,
-        py: 0.5,
-        borderRadius: 999,
-        bgcolor: isDark ? scale.alpha20 : scale.alpha12,
-        color: isDark ? scale.light : scale.dark,
-      }}
+      sx={schemeSx((theme) => {
+        const isDark = theme.palette.mode === 'dark';
+        const scale = colorScaleForMode('success', isDark);
+        return {
+          px: 1.5,
+          py: 0.5,
+          borderRadius: 999,
+          bgcolor: isDark ? scale.alpha20 : scale.alpha12,
+          color: isDark ? scale.light : scale.dark,
+        };
+      })}
     >
       {children}
     </Box>

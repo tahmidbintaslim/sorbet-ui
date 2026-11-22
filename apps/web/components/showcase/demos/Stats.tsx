@@ -6,6 +6,7 @@ import { Box, Typography } from '@mui/material';
 import { motion } from 'motion/react';
 import { Chip, Tabs } from '@sorbet-ui/react';
 import { CountUp } from '../../motion';
+import { schemeSx } from '@sorbet-ui/theme';
 
 const RANGES = {
   '7d': { label: 'last 7 days', value: 1284, delta: 12, points: [20, 34, 28, 46, 40, 58, 52, 70, 64, 82, 76, 90] },
@@ -24,7 +25,7 @@ export default function Stats() {
   const line = path(r.points);
   return (
     <Box sx={{ height: '100%', display: 'grid', placeItems: 'center', p: 2 }}>
-      <Box sx={(t) => ({ width: '100%', maxWidth: 320, p: 2.5, borderRadius: '20px', bgcolor: 'background.paper', border: `1px solid ${t.palette.divider}`, boxShadow: '0 1px 2px rgb(15 23 42 / 0.05), 0 18px 36px -18px rgb(15 23 42 / 0.25)' })}>
+      <Box sx={schemeSx((t) => ({ width: '100%', maxWidth: 320, p: 2.5, borderRadius: '20px', bgcolor: 'background.paper', border: `1px solid ${t.palette.divider}`, boxShadow: '0 1px 2px rgb(15 23 42 / 0.05), 0 18px 36px -18px rgb(15 23 42 / 0.25)' }))}>
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
           <Typography id={`${id}-t`} sx={{ fontSize: 13, fontWeight: 600, color: 'text.secondary' }}>
             Scoops sold

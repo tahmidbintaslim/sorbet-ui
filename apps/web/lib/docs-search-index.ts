@@ -414,26 +414,32 @@ export const SEARCH_INDEX: SearchEntry[] = [
     "keywords": "Follow the system setting, add a toggle, and avoid a flash of the wrong theme."
   },
   {
-    "title": "Pick a theme by mode",
-    "href": "/docs/customization/dark-mode#pick-a-theme",
+    "title": "One theme for both schemes",
+    "href": "/docs/customization/dark-mode#css-variables",
     "group": "Guides",
     "hint": "Dark mode"
   },
   {
-    "title": "Follow the system setting",
-    "href": "/docs/customization/dark-mode#follow-system",
+    "title": "Your own styles in both schemes",
+    "href": "/docs/customization/dark-mode#own-styles",
     "group": "Guides",
     "hint": "Dark mode"
   },
   {
-    "title": "A toggle that remembers",
-    "href": "/docs/customization/dark-mode#toggle",
+    "title": "Switch in one step",
+    "href": "/docs/customization/dark-mode#switch-in-one-step",
     "group": "Guides",
     "hint": "Dark mode"
   },
   {
-    "title": "Avoid a flash of the wrong theme",
-    "href": "/docs/customization/dark-mode#no-flash",
+    "title": "Classic themes",
+    "href": "/docs/customization/dark-mode#classic",
+    "group": "Guides",
+    "hint": "Dark mode"
+  },
+  {
+    "title": "How this site does it",
+    "href": "/docs/customization/dark-mode#how-this-site-does-it",
     "group": "Guides",
     "hint": "Dark mode"
   },

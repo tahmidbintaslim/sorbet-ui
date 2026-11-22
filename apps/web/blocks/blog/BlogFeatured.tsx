@@ -2,6 +2,7 @@
 // @block {"name":"Featured post","description":"One large featured post next to a list of three recent posts."}
 import { alpha, Box, Container, Divider, Grid, Link, Stack, Typography } from '@mui/material';
 import { Avatar, Card, Chip } from '@sorbet-ui/react';
+import { schemeSx } from '@sorbet-ui/theme';
 
 const RECENT = [
   { category: 'Engineering', title: 'Shipping offline mode without breaking sync', date: 'Oct 21, 2026', iso: '2026-10-21', read: '7 min read' },
@@ -21,11 +22,11 @@ export default function BlogFeatured() {
             <Card component="article" variant="outlined" sx={{ height: '100%', p: 0, overflow: 'hidden' }}>
               <Box
                 aria-hidden
-                sx={{
+                sx={schemeSx({
                   height: { xs: 180, md: 260 },
                   background: (t) =>
                     `linear-gradient(135deg, ${alpha(t.palette.primary.main, 0.25)}, ${alpha(t.palette.secondary.main, 0.25)})`,
-                }}
+                })}
               />
               <Box sx={{ p: { xs: 3, md: 4 } }}>
                 <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>

@@ -11,6 +11,7 @@ import CodeBlock from '../CodeBlock';
 import Burst from '../fun/Burst';
 import { CandyFrame } from '../fun/Decor';
 import { COLORS, SIZES, type Color, type Size } from '@/lib/site';
+import { schemeSx } from '@sorbet-ui/theme';
 
 const VARIANTS = ['solid', 'soft', 'outlined', 'dash', 'ghost', 'plain'] as const;
 type V = (typeof VARIANTS)[number];
@@ -73,7 +74,7 @@ export default function LivePlayground() {
           <Box
            
             data-testid="playground-preview"
-            sx={(t) => ({
+            sx={schemeSx((t) => ({
               position: 'relative',
               flex: 1,
               minHeight: 200,
@@ -81,7 +82,7 @@ export default function LivePlayground() {
               placeItems: 'center',
               backgroundImage: `radial-gradient(${t.palette.divider} 1.5px, transparent 1.5px)`,
               backgroundSize: '18px 18px',
-            })}
+            }))}
           >
             <motion.div layout transition={{ type: 'spring', stiffness: 380, damping: 26 }}>
               <Button variant={variant} color={color} size={size} loading={loading} onClick={fire} sx={{ borderRadius: `${radius}px` }}>

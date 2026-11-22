@@ -7,7 +7,6 @@
 import * as React from 'react';
 import { Box, type SxProps, type Theme } from '@mui/material';
 import { Skeleton } from '@sorbet-ui/react';
-import { useColorMode } from './ColorMode';
 import TemplateStage from './TemplateStage';
 
 // One lazy chunk per template.
@@ -37,7 +36,6 @@ export default function TemplateThumb({
   testId?: string;
   sx?: SxProps<Theme>;
 }) {
-  const { mode } = useColorMode();
   const box = React.useRef<HTMLDivElement>(null);
   const [scale, setScale] = React.useState<number | null>(null);
   const [near, setNear] = React.useState(false);
@@ -88,7 +86,7 @@ export default function TemplateThumb({
       {near && scale !== null && Live ? (
         <Box sx={{ width: view.width, height: view.height, transformOrigin: '0 0', transform: `scale(${scale})` }}>
           <React.Suspense fallback={placeholder}>
-            <TemplateStage mode={mode} scroll={false} sx={{ width: view.width, height: view.height }}>
+            <TemplateStage scroll={false} sx={{ width: view.width, height: view.height }}>
               <Live />
             </TemplateStage>
           </React.Suspense>

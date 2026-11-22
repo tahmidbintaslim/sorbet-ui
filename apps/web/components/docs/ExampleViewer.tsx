@@ -11,6 +11,7 @@ import CodeBlock from '@/components/CodeBlock';
 import { scoopAt } from '@/lib/scoops';
 import { ScoopDot } from '@/components/fun/Decor';
 import DocHeading from './DocHeading';
+import { schemeSx } from '@sorbet-ui/theme';
 
 // Collapsed, the panel shows the file header and the first lines of code. Only those
 // lines are rendered (not the whole file clipped by overflow), so nothing in the DOM
@@ -72,7 +73,7 @@ export default function ExampleViewer({
         ref={stageRef}
         data-testid={`stage-${id}`}
         {...(scrolls ? { tabIndex: 0, role: 'region', 'aria-label': `${title} example, scrolls sideways` } : {})}
-        sx={(t) => ({
+        sx={schemeSx((t) => ({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -90,7 +91,7 @@ export default function ExampleViewer({
           overflowX: 'auto',
           minWidth: 0,
           '&:focus-visible': { outline: `2px solid ${t.palette.primary.main}`, outlineOffset: -2 },
-        })}
+        }))}
       >
         {children}
       </Box>

@@ -75,47 +75,45 @@ test('dark-mode visitors get the dark background before hydration', async ({ bro
     });
   });
   await page.goto('/docs');
+  // The site's dark page background (backgrounds.dark.default), already in the static HTML.
   expect(await page.evaluate(() => (window as unknown as { firstBg: string }).firstBg)).toBe('rgb(15, 23, 42)');
   await ctx.close();
 });
 
-// The static HTML uses the light MUI theme, so before hydration a dark visitor would see
-// light components on the dark page. The content stays hidden until the dark theme is in.
-test('dark-mode visitors never see light components before hydration', async ({ browser }) => {
-  const ctx = await browser.newContext({ colorScheme: 'dark' });
-  const page = await ctx.newPage();
-  await page.addInitScript(() => {
-    document.addEventListener('DOMContentLoaded', () => {
-      const header = document.querySelector('header');
-      (window as unknown as { early: string }).early = header ? getComputedStyle(header).visibility : 'none';
-    });
+// The theme is CSS variables with both schemes, so the static HTML alone is right in
+// either scheme: with React's bundles blocked, a dark visitor gets the finished dark
+// page (header, inputs, cards), and a light visitor the light one. No hiding, no flip.
+for (const scheme of ['dark', 'light'] as const) {
+  test(`${scheme}-mode visitors get the finished ${scheme} page from the static HTML alone`, async ({ browser }) => {
+    const ctx = await browser.newContext({ colorScheme: scheme });
+    const page = await ctx.newPage();
+    await page.route('**/_next/static/chunks/**', (route) => route.abort());
+    await page.goto('/docs/components/button');
+    await expect(page.locator('html')).toHaveAttribute('data-mode', scheme);
+    await expect(page.locator('header')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Button' })).toBeVisible();
+    // MUI components are styled for the scheme: the search field and the playground's
+    // Sorbet Button read the theme's CSS variables / light-dark() colors.
+    const luminance = (rgb: string) => {
+      const [r, g, b] = rgb.match(/\d+(\.\d+)?/g)!.map(Number);
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const bodyBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const textColor = await page.evaluate(() => getComputedStyle(document.querySelector('main h1')!).color);
+    // The header is MUI-styled with a scheme-resolved color (schemeSx → light-dark()).
+    const headerBg = await page.evaluate(() => getComputedStyle(document.querySelector('header')!).backgroundColor);
+    if (scheme === 'dark') {
+      expect(luminance(bodyBg)).toBeLessThan(60);
+      expect(luminance(headerBg)).toBeLessThan(60);
+      expect(luminance(textColor)).toBeGreaterThan(180);
+    } else {
+      expect(luminance(bodyBg)).toBeGreaterThan(200);
+      expect(luminance(headerBg)).toBeGreaterThan(200);
+      expect(luminance(textColor)).toBeLessThan(80);
+    }
+    await ctx.close();
   });
-  await page.goto('/docs/components/button');
-  expect(await page.evaluate(() => (window as unknown as { early: string }).early)).toBe('hidden');
-  // After hydration the page is shown, in the dark theme.
-  await expect(page.locator('html')).toHaveAttribute('data-ready', '');
-  await expect(page.locator('header')).toBeVisible();
-  await expect(page.getByRole('heading', { level: 1, name: 'Button' })).toBeVisible();
-  await ctx.close();
-});
-
-test('if scripts fail to load, a dark-mode page is still revealed', async ({ browser }) => {
-  const ctx = await browser.newContext({ colorScheme: 'dark' });
-  const page = await ctx.newPage();
-  await page.route('**/_next/static/chunks/**', (route) => route.abort());
-  await page.goto('/docs');
-  await expect(page.locator('header')).toBeVisible({ timeout: 6000 });
-  await ctx.close();
-});
-
-test('light-mode visitors see the page straight away', async ({ browser }) => {
-  const ctx = await browser.newContext({ colorScheme: 'light' });
-  const page = await ctx.newPage();
-  await page.route('**/_next/static/chunks/**', (route) => route.abort());
-  await page.goto('/docs');
-  await expect(page.locator('header')).toBeVisible({ timeout: 1000 });
-  await ctx.close();
-});
+}
 
 test('unknown route gives the 404 page', async ({ page }) => {
   const res = await page.goto('/docs/components/nope');

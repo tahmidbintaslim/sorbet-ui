@@ -132,7 +132,7 @@ export default function TemplateViewer({
               <Box sx={{ width: 42 }} />
             </Stack>
             <TemplateStage
-              mode={mode}
+              mode={picked ?? undefined}
               scroll={layout === 'page'}
               role="region"
               aria-label={`${name} live preview`}

@@ -40,6 +40,7 @@ import {
   type PlanId,
   type Role,
 } from './data';
+import { schemeSx } from '@sorbet-ui/theme';
 
 const CQ = { sm: '@container (min-width: 600px)', md: '@container (min-width: 880px)' } as const;
 const TAP = { '@media (pointer: coarse)': { minHeight: 44, minWidth: 44 } } as const;
@@ -63,7 +64,7 @@ function Block({ title, sub, children, action, tone }: { title: string; sub?: st
     <Card variant="outlined" sx={{ p: 0, overflow: 'hidden', ...(tone && { borderColor: colorPalette.danger[400] }) }}>
       <Box sx={{ px: 2.5, pt: 2.5, pb: 2, display: 'flex', gap: 2, alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap' }}>
         <Box sx={{ minWidth: 0 }}>
-          <Typography component="h3" sx={{ fontWeight: 800, fontSize: 16, color: tone ? (t) => colorPalette.danger[t.palette.mode === 'dark' ? 300 : 700] : 'text.primary' }}>
+          <Typography component="h3" sx={schemeSx({ fontWeight: 800, fontSize: 16, color: tone ? (t) => colorPalette.danger[t.palette.mode === 'dark' ? 300 : 700] : 'text.primary' })}>
             {title}
           </Typography>
           {sub && <Typography sx={{ fontSize: 14, color: 'text.secondary', mt: 0.25 }}>{sub}</Typography>}
@@ -316,7 +317,7 @@ export default function Settings({ accent = 'info' }: { accent?: Accent }) {
                 <Box component="input" type="radio" name="settings-plan" value={x.id} checked={on} onChange={() => {}} aria-label={`${x.name}, $${x.price} per seat per month`} sx={{ position: 'absolute', opacity: 0, inset: 0, m: 0, cursor: 'pointer' }} />
                 <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
                   <Typography sx={{ fontWeight: 800 }}>{x.name}</Typography>
-                  {on && <CheckCircle fontSize="small" sx={{ color: (t) => colorPalette[accent][t.palette.mode === 'dark' ? 300 : 600] }} />}
+                  {on && <CheckCircle fontSize="small" sx={schemeSx({ color: (t) => colorPalette[accent][t.palette.mode === 'dark' ? 300 : 600] })} />}
                 </Stack>
                 <Typography sx={{ fontSize: 22, fontWeight: 800, mt: 0.5 }}>
                   ${x.price}
@@ -613,7 +614,7 @@ export default function Settings({ accent = 'info' }: { accent?: Accent }) {
             <Box role="region" aria-label="Unsaved changes" sx={{ position: 'sticky', bottom: 0, mx: 2, mb: 2, [CQ.md]: { mx: 4 }, maxWidth: 860 }}>
               <Stack
                 direction="row"
-                sx={{ alignItems: 'center', gap: 1.5, px: 2, py: 1.25, borderRadius: '14px', bgcolor: (t) => (t.palette.mode === 'dark' ? colorPalette.neutral[700] : colorPalette.neutral[900]), color: '#fff', boxShadow: '0 18px 40px -18px rgba(15,23,42,.6)', flexWrap: 'wrap' }}
+                sx={schemeSx({ alignItems: 'center', gap: 1.5, px: 2, py: 1.25, borderRadius: '14px', bgcolor: (t) => (t.palette.mode === 'dark' ? colorPalette.neutral[700] : colorPalette.neutral[900]), color: '#fff', boxShadow: '0 18px 40px -18px rgba(15,23,42,.6)', flexWrap: 'wrap' })}
               >
                 <Typography sx={{ flex: 1, fontSize: 14, fontWeight: 600, minWidth: 140 }}>You have unsaved changes</Typography>
                 <Button size="sm" variant="plain" color="neutral" onClick={cancel} sx={{ color: '#fff' }}>

@@ -1,17 +1,17 @@
 'use client';
 // The box a template runs in: preview frames, the full-screen route and the demo.
-// - Its own light or dark Sorbet theme, independent of the site's.
+// - The site theme, following the page's scheme or forcing its own (`mode`), all in
+//   CSS, so the static HTML is right before hydration (see scheme-scope.ts).
 // - It is the containing block for the template's dialogs, drawers and toasts
 //   (`transform` scopes position: fixed), so overlays stay inside the frame.
 // - Optional radius preset for the demo's theme control.
 import * as React from 'react';
-import { Box, ThemeProvider, createTheme, type SxProps, type Theme } from '@mui/material';
-import { darkTheme, lightTheme } from '@sorbet-ui/theme';
+import { Box, ThemeProvider, type SxProps, type Theme } from '@mui/material';
+import { radiusVarsSx, schemeAttr, scopedTheme } from './scheme-scope';
+import { useColorMode } from './ColorMode';
 
 export type StageMode = 'light' | 'dark';
 export type StageRadius = 'sharp' | 'soft' | 'round';
-
-const FONT = 'var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 
 // Sorbet components take their corners from tokens, so the presets restyle them by
 // class here. 'soft' is the library default and changes nothing.
@@ -40,7 +40,8 @@ export default function TemplateStage({
   sx,
   ...rest
 }: {
-  mode: StageMode;
+  /** Force a scheme; leave out to follow the page. */
+  mode?: StageMode;
   radius?: StageRadius;
   /** Page templates scroll inside the stage; app templates manage their own scrolling. */
   scroll?: boolean;
@@ -49,35 +50,28 @@ export default function TemplateStage({
 } & Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>) {
   // Dialogs and drawers mount here instead of <body>.
   const [host, setHost] = React.useState<HTMLDivElement | null>(null);
+  const site = useColorMode();
   const theme = React.useMemo(
-    () =>
-      createTheme(mode === 'dark' ? darkTheme : lightTheme, {
-        typography: { fontFamily: FONT },
-        ...(RADIUS[radius] && { shape: { borderRadius: RADIUS[radius]!.shape * 2 } }),
-        components: {
-          MuiButton: { styleOverrides: { root: { textTransform: 'none' } } },
-          MuiToggleButton: { styleOverrides: { root: { textTransform: 'none' } } },
-          MuiModal: { defaultProps: { container: host ?? undefined } },
-        },
-      }),
-    [mode, radius, host],
+    () => scopedTheme({ host, radius: RADIUS[radius] ? RADIUS[radius]!.shape * 2 : undefined, mode }),
+    [radius, host, mode],
   );
   return (
     <ThemeProvider theme={theme}>
       <Box
         {...rest}
-        data-stage-mode={mode}
+        {...schemeAttr(mode)}
+        // The effective mode, for tests and tooling; styling uses the scheme attribute.
+        data-stage-mode={mode ?? site.mode}
         sx={[
           {
             position: 'relative',
             overflow: 'hidden',
             transform: 'translateZ(0)',
-            colorScheme: mode,
             bgcolor: 'background.default',
             color: 'text.primary',
-            fontFamily: FONT,
           },
           radiusSx(radius),
+          radiusVarsSx(RADIUS[radius] ? RADIUS[radius]!.shape * 2 : undefined),
           ...(Array.isArray(sx) ? sx : [sx]),
         ]}
       >

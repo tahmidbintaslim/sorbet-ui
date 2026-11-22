@@ -11,6 +11,7 @@ import { Skeleton } from '@sorbet-ui/react';
 import { DARK, scoop, type Scoop } from '@/lib/scoops';
 import { touchRow } from '@/lib/touch';
 import { Stagger, StaggerItem } from '../motion';
+import { schemeSx } from '@sorbet-ui/theme';
 
 function Loading() {
   return (
@@ -45,7 +46,7 @@ function DemoCard({ d }: { d: (typeof DEMOS)[number] }) {
       component="article"
       aria-labelledby={`demo-${d.id}`}
       data-testid={`demo-${d.id}`}
-      sx={(t) => ({
+      sx={schemeSx((t) => ({
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
@@ -54,7 +55,7 @@ function DemoCard({ d }: { d: (typeof DEMOS)[number] }) {
         bgcolor: 'background.paper',
         border: `1px solid ${t.palette.divider}`,
         boxShadow: '0 1px 2px rgb(15 23 42 / 0.04), 0 20px 40px -28px rgb(15 23 42 / 0.3)',
-      })}
+      }))}
     >
       <Box
         ref={ref}

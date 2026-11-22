@@ -19,6 +19,7 @@ import { motion, MotionConfig, useDragControls, useReducedMotion } from 'motion/
 import { Avatar, Button, Checkbox, Chip, Dialog, Menu, MenuItem, Progress, Select, Snackbar, TextField, Tooltip } from '@sorbet-ui/react';
 import { colorPalette } from '@sorbet-ui/tokens';
 import { COLUMNS, LABEL_COLOR, PEOPLE, TASKS, daysLeft, initials, personById, shortDate, type Accent, type ColumnId, type LabelId, type Task } from './data';
+import { schemeSx } from '@sorbet-ui/theme';
 
 const CQ = { md: '@container (min-width: 760px)', lg: '@container (min-width: 1180px)' } as const;
 const TAP = { '@media (pointer: coarse)': { minHeight: 44, minWidth: 44 } } as const;
@@ -109,7 +110,7 @@ function Card({ task, accent, onOpen, onMove, onDrop, onHover, onDragState }: Ca
             </Typography>
             <DueChip due={task.due} done={task.column === 'done'} />
             {task.checklist.length > 0 && (
-              <Box component="span" aria-label={`Checklist ${done} of ${task.checklist.length}`} sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, fontSize: 12, color: (t) => (done < task.checklist.length ? t.palette.text.secondary : colorPalette.success[t.palette.mode === 'dark' ? 300 : 700]) }}>
+              <Box component="span" aria-label={`Checklist ${done} of ${task.checklist.length}`} sx={schemeSx({ display: 'inline-flex', alignItems: 'center', gap: 0.5, fontSize: 12, color: (t) => (done < task.checklist.length ? t.palette.text.secondary : colorPalette.success[t.palette.mode === 'dark' ? 300 : 700]) })}>
                 <CheckBoxOutlined sx={{ fontSize: 15 }} />
                 {done}/{task.checklist.length}
               </Box>

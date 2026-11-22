@@ -97,41 +97,37 @@ export default function Home() {
   );
 }`;
 
-const DARK_PROVIDERS = `import * as React from 'react';
-import { ThemeProvider, CssBaseline } from '@mui/material';
-import { lightTheme, darkTheme } from '@sorbet-ui/theme';
+const DARK_PROVIDERS = `import { ThemeProvider, CssBaseline } from '@mui/material';
+import { sorbetTheme } from '@sorbet-ui/theme';
 
-// useLayoutEffect warns on the server; it only matters in the browser.
-const useIsoLayoutEffect = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
-
+// One theme with both schemes as CSS variables. "system" follows the OS until the
+// visitor picks a mode with useColorScheme().setMode(); MUI remembers the pick.
 export default function Providers({ children }: { children: React.ReactNode }) {
-  // Server HTML and the first client render both use light, so hydration matches.
-  // Then switch to the system setting before the browser paints.
-  const [dark, setDark] = React.useState(false);
-  useIsoLayoutEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    setDark(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setDark(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-
   return (
-    <ThemeProvider theme={dark ? darkTheme : lightTheme}>
-      <CssBaseline />
+    <ThemeProvider theme={sorbetTheme} defaultMode="system" disableTransitionOnChange>
+      <CssBaseline enableColorScheme />
       {children}
     </ThemeProvider>
   );
 }`;
 
-const DARK_ROOT = `import { darkTheme } from '@sorbet-ui/theme';
+const DARK_ROOT = `import InitColorSchemeScript from '@mui/material/InitColorSchemeScript';
 
-// Paints the dark page background before React loads.
-const { background, text } = darkTheme.palette;
-const DARK_BODY = \`@media (prefers-color-scheme: dark){html body{background-color:\${background.default};color:\${text.primary}}}\`;
-
-// In Layout, after <Links />:
-<style dangerouslySetInnerHTML={{ __html: DARK_BODY }} />`;
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    // The script changes <html>'s class before React hydrates.
+    <html lang="en" suppressHydrationWarning>
+      <head>{/* ...as above */}</head>
+      <body>
+        {/* Before first paint: adds class="dark" from the saved choice or the OS. */}
+        <InitColorSchemeScript attribute="class" />
+        <Providers>{children}</Providers>
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  );
+}`;
 
 export default function ReactRouterGuide() {
   return (
@@ -191,16 +187,17 @@ export default function ReactRouterGuide() {
 
       <Section id="dark-mode" title="Dark mode">
         <p>
-          The same approach as Next.js works here, because both render on the server first. Replace{' '}
-          <code>app/providers.tsx</code> so the first render is light and a layout effect switches
-          to the system setting:
+          Use <code>sorbetTheme</code>, which holds both color schemes as CSS variables. The server
+          sends the same HTML to every visitor and it is already right in light and dark, so there
+          is no light flash and nothing to switch during hydration. Replace{' '}
+          <code>app/providers.tsx</code>:
         </p>
-        <CodeBlock code={DARK_PROVIDERS} title="app/providers.tsx" label="React Router: providers that follow the system theme" />
-        <p>Then paint the dark page background before React loads:</p>
-        <CodeBlock code={DARK_ROOT} title="app/root.tsx" label="React Router: dark background before hydration" />
+        <CodeBlock code={DARK_PROVIDERS} title="app/providers.tsx" label="React Router: providers with both color schemes" />
+        <p>Then mark <code>&lt;html&gt;</code> before the first paint, in <code>Layout</code>:</p>
+        <CodeBlock code={DARK_ROOT} title="app/root.tsx" label="React Router: pick the scheme before first paint" />
         <p>
-          The page background is right from the first frame. Components switch to dark when React
-          hydrates.
+          For a toggle and your own scheme-aware styles, see{' '}
+          <Link href="/docs/customization/dark-mode">Dark mode</Link>.
         </p>
       </Section>
 
@@ -218,6 +215,11 @@ export default function ReactRouterGuide() {
           <li>
             In <code>npm run dev</code> and in production, the page hydrates with no console errors
             or hydration warnings, in light and dark.
+          </li>
+          <li>
+            With the dark mode files above (React Router 8, Material UI 9): the server HTML is right
+            for a dark visitor before any JavaScript runs (the page, the inputs and a solid Button
+            in their dark colors), the toggle switches schemes, and there are no console errors.
           </li>
         </ul>
         <Alert variant="soft" color="neutral">

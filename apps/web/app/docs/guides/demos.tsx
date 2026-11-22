@@ -5,7 +5,7 @@ import * as React from 'react';
 import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AlertTitle, Box, FormHelperText, Link, Stack, ThemeProvider, Typography } from '@mui/material';
-import { createTheme, type Theme } from '@mui/material/styles';
+import { type Theme } from '@mui/material/styles';
 import { Alert, Breadcrumbs, Button, Checkbox, MenuItem, Select, Switch, TextField } from '@sorbet-ui/react';
 
 // ---------------------------------------------------------------------------
@@ -200,13 +200,16 @@ export function SignUpForm() {
 // ---------------------------------------------------------------------------
 
 // Every MUI Link (and so every Sorbet Breadcrumbs link) renders a Next link.
-const withRouterLinks = (outer: Theme) =>
-  createTheme(outer, {
-    components: {
-      MuiLink: { defaultProps: { component: NextLink } },
-      MuiButtonBase: { defaultProps: { LinkComponent: NextLink } },
-    },
-  });
+// A plain merge keeps the outer theme as it is (including its CSS variables); only
+// the link defaults change.
+const withRouterLinks = (outer: Theme): Theme => ({
+  ...outer,
+  components: {
+    ...outer.components,
+    MuiLink: { ...outer.components?.MuiLink, defaultProps: { ...outer.components?.MuiLink?.defaultProps, component: NextLink } },
+    MuiButtonBase: { ...outer.components?.MuiButtonBase, defaultProps: { ...outer.components?.MuiButtonBase?.defaultProps, LinkComponent: NextLink } },
+  },
+});
 
 const NAV = [
   { href: '/docs/guides/forms', label: 'Forms' },

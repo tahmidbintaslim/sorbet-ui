@@ -228,8 +228,9 @@ export default function Page() {
             The cache provider works the same: each page&apos;s HTML includes the styles it needs.
           </li>
           <li>
-            Per-visitor state (color mode, saved choices) does not exist at build time. Read it in the browser, as in{' '}
-            <A href="/docs/customization/dark-mode#no-flash">dark mode without a flash</A>.
+            Per-visitor state (saved choices) does not exist at build time; read it in the browser. Color mode is the
+            exception worth knowing: with the <A href="/docs/customization/dark-mode#css-variables">CSS variables
+            theme</A> the HTML holds both schemes, so it needs no per-visitor render at all.
           </li>
         </ul>
         <CodeBlock code={STATIC_PARAMS} title="app/docs/components/[slug]/page.tsx" label="Static params" />
@@ -258,9 +259,10 @@ export default function Page() {
             rendering; use <code>noSsr</code> in client-only apps.
           </li>
           <li>
-            <strong>Theme by color mode:</strong> start from the same theme on both sides, then switch. The{' '}
-            <A href="/docs/customization/dark-mode#how-this-site-does-it">dark mode guide</A> shows the inline-script
-            pattern this site uses.
+            <strong>Theme by color mode:</strong> use the CSS variables theme (<code>sorbetTheme</code>), which
+            renders the same HTML for every visitor and switches schemes in CSS. Swapping classic themes by mode in
+            React makes the server and client renders differ. See the{' '}
+            <A href="/docs/customization/dark-mode#css-variables">dark mode guide</A>.
           </li>
         </ul>
         <CodeBlock code={HYDRATION} title="LastVisit.tsx" label="Read browser state after hydration" />

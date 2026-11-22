@@ -3,28 +3,87 @@ import { pageMeta } from '@/lib/seo';
 import CodeBlock from '@/components/CodeBlock';
 import ExampleViewer from '@/components/docs/ExampleViewer';
 import GuidePage, { H3, Section, type TocItem } from '@/components/docs/GuidePage';
-import { Callout, NextLinks, Steps } from '../../_shared/parts';
+import { Callout, NextLinks } from '../../_shared/parts';
 import A from '../../_shared/A';
 import { DarkModePreview } from '../demos';
 import { COLOR_MODE_KEY } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
   title: 'Dark mode',
-  description: 'Follow the system setting, add a toggle, and avoid a flash of the wrong theme.',
+  description: 'One theme with both schemes as CSS variables: right from the first paint, a toggle that remembers, and no flash of the wrong theme.',
   path: '/docs/customization/dark-mode',
 });
 
 const toc: TocItem[] = [
-  { id: 'pick-a-theme', label: 'Pick a theme by mode', depth: 2 },
+  { id: 'css-variables', label: 'One theme for both schemes', depth: 2 },
+  { id: 'toggle', label: 'A toggle that remembers', depth: 3 },
+  { id: 'force-a-scheme', label: 'Force a scheme on part of a page', depth: 3 },
+  { id: 'own-styles', label: 'Your own styles in both schemes', depth: 2 },
+  { id: 'switch-in-one-step', label: 'Switch in one step', depth: 2 },
+  { id: 'classic', label: 'Classic themes', depth: 2 },
   { id: 'try-it', label: 'Try it', depth: 3 },
-  { id: 'follow-system', label: 'Follow the system setting', depth: 2 },
-  { id: 'toggle', label: 'A toggle that remembers', depth: 2 },
-  { id: 'switch-in-one-step', label: 'Switch in one step', depth: 3 },
-  { id: 'no-flash', label: 'Avoid a flash of the wrong theme', depth: 2 },
-  { id: 'how-this-site-does-it', label: 'How this site does it', depth: 3 },
+  { id: 'follow-system', label: 'Follow the system setting', depth: 3 },
+  { id: 'how-this-site-does-it', label: 'How this site does it', depth: 2 },
   { id: 'check-components', label: 'Check each component in dark mode', depth: 2 },
   { id: 'next', label: 'Where to go next', depth: 2 },
 ];
+
+const SETUP = `// app/layout.tsx (Next.js App Router; the same two pieces work in any React app)
+import InitColorSchemeScript from '@mui/material/InitColorSchemeScript';
+import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
+import Providers from './providers';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        {/* Before first paint: <html class="dark"> from the saved choice or the OS. */}
+        <InitColorSchemeScript attribute="class" />
+        <AppRouterCacheProvider>
+          <Providers>{children}</Providers>
+        </AppRouterCacheProvider>
+      </body>
+    </html>
+  );
+}
+
+// app/providers.tsx
+'use client';
+import { CssBaseline, ThemeProvider } from '@mui/material';
+import { sorbetTheme } from '@sorbet-ui/theme';
+
+export default function Providers({ children }: { children: React.ReactNode }) {
+  return (
+    <ThemeProvider theme={sorbetTheme} defaultMode="system" disableTransitionOnChange>
+      <CssBaseline enableColorScheme />
+      {children}
+    </ThemeProvider>
+  );
+}`;
+
+const VARS_TOGGLE = `'use client';
+import { useColorScheme } from '@mui/material';
+import { Button } from '@sorbet-ui/react';
+
+export function ThemeToggle() {
+  const { mode, systemMode, setMode } = useColorScheme();
+  const current = mode === 'system' ? systemMode : mode;
+  if (!current) return null; // not known until hydration
+  const next = current === 'dark' ? 'light' : 'dark';
+  return (
+    <Button variant="ghost" color="neutral" size="sm" onClick={() => setMode(next)} aria-label={\`Switch to \${next} theme\`}>
+      {next === 'dark' ? 'Dark' : 'Light'}
+    </Button>
+  );
+}`;
+
+const FORCE = `// sorbetTheme selects the dark scheme with the .dark class, on any element:
+<Box className="dark" sx={{ bgcolor: 'background.default', color: 'text.primary', p: 3 }}>
+  <Card>Always dark, whatever the page uses.</Card>
+</Box>
+
+// With createSorbetTheme({ colorSchemeSelector: 'data-mode' }) it is an attribute:
+<Box data-mode="light">...</Box>`;
 
 const PICK = `import { ThemeProvider } from '@mui/material';
 import { darkTheme, lightTheme } from '@sorbet-ui/theme';
@@ -162,76 +221,30 @@ export function switchTheme(update: () => void) {
   }
 }`;
 
-const TOGGLE_BUTTON = `'use client';
-import { Button } from '@sorbet-ui/react';
-import { useColorMode } from './providers';
+const SCHEME_COLOR = `import { useTheme } from '@mui/material/styles';
+import { schemeColor } from '@sorbet-ui/theme';
 
-export function ThemeToggle() {
-  const { mode, toggle } = useColorMode();
-  const next = mode === 'light' ? 'dark' : 'light';
-  return (
-    <Button variant="ghost" color="neutral" size="sm" onClick={toggle} aria-label={\`Switch to \${next} theme\`}>
-      {mode === 'light' ? 'Dark' : 'Light'}
-    </Button>
-  );
-}`;
-
-const INIT = `// app/layout.tsx (simplified from this site)
-const KEY = '${COLOR_MODE_KEY}';
-
-// Runs before first paint: saved choice, else the OS setting.
-const INIT_MODE = \`try{var m=localStorage.getItem('\${KEY}');
-if(m!=='light'&&m!=='dark')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-var d=document.documentElement;d.dataset.mode=m;d.style.colorScheme=m}catch(e){}\`;
-
-// Paints the dark page color until the theme takes over. The HTML was rendered with
-// the light theme, so its content stays hidden for dark visitors until the provider
-// marks <html data-ready>; if scripts never run, it is revealed after 3s anyway.
-const PRE_HYDRATION_CSS = \`html[data-mode="dark"] body{background-color:#0f172a;color:#f8fafc}
-html[data-mode="dark"]:not([data-ready]) body>*{visibility:hidden;animation:reveal 0s 3s forwards}
-@keyframes reveal{to{visibility:visible}}\`;
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: INIT_MODE }} />
-        <style dangerouslySetInnerHTML={{ __html: PRE_HYDRATION_CSS }} />
-      </head>
-      <body>{/* providers and children */}</body>
-    </html>
-  );
-}`;
-
-const ADOPT = `// components/ColorMode.tsx (excerpt)
-import { suppressTransitions } from './theme-switch';
-
-// useLayoutEffect runs after hydration but before the browser paints.
-const useIsoLayoutEffect = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
-
-const [mode, setMode] = React.useState<Mode>('light');
-const [ready, setReady] = React.useState(false);
-useIsoLayoutEffect(() => {
-  const marked = document.documentElement.dataset.mode; // set by the inline script
-  suppressTransitions(); // adopting the mode must not animate from light to dark
-  setMode(marked === 'dark' || marked === 'light' ? marked : (readStored() ?? 'light'));
-  setReady(true);
-}, []);
-useIsoLayoutEffect(() => {
-  document.documentElement.dataset.mode = mode;
-  if (ready) document.documentElement.dataset.ready = ''; // reveal the page
-}, [mode, ready]);`;
+// Outside sx (an SVG fill, a color passed as a prop): one CSS color for both schemes.
+const theme = useTheme();
+const line = schemeColor(theme, '#0284c7', '#38bdf8'); // light-dark(#0284c7, #38bdf8)
+<path d={d} fill="none" style={{ stroke: line }} />`;
 
 const OWN = `'use client';
 import { Box } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
+import { schemeSx } from '@sorbet-ui/theme';
 import { colorScaleForMode, textColorsForMode } from '@sorbet-ui/tokens';
 
+// schemeSx runs the callback for each color scheme, so this is right with
+// lightTheme / darkTheme and with the CSS-variables theme.
 export function Callout({ children }: { children: React.ReactNode }) {
-  const isDark = useTheme().palette.mode === 'dark';
-  const scale = colorScaleForMode('info', isDark);
   return (
-    <Box sx={{ bgcolor: isDark ? scale.alpha20 : scale.alpha12, color: textColorsForMode(isDark).primary }}>
+    <Box
+      sx={schemeSx((theme) => {
+        const isDark = theme.palette.mode === 'dark';
+        const scale = colorScaleForMode('info', isDark);
+        return { bgcolor: isDark ? scale.alpha20 : scale.alpha12, color: textColorsForMode(isDark).primary };
+      })}
+    >
       {children}
     </Box>
   );
@@ -241,103 +254,125 @@ export default function Page() {
   return (
     <GuidePage href="/docs/customization/dark-mode" toc={toc} doodle="jar" aside="after hours">
       <p>
-        Sorbet ships two themes, <code>lightTheme</code> and <code>darkTheme</code>. Dark mode is choosing the right
-        one: from the operating system, from a toggle the visitor used last time, and early enough that the page never
-        shows the wrong one first.
+        Sorbet gives you one theme with both color schemes, <code>sorbetTheme</code>, built on Material UI&apos;s CSS
+        theme variables. The server-rendered or static HTML is already right in light and dark, so the page never
+        shows the wrong scheme first, and switching is a class change instead of a re-render. The classic{' '}
+        <code>lightTheme</code> and <code>darkTheme</code> are still there for apps that pick a theme in React.
       </p>
 
-      <Section id="pick-a-theme" title="Pick a theme by mode">
+      <Section id="css-variables" title="One theme for both schemes">
+        <p>
+          Two pieces: <code>InitColorSchemeScript</code> marks <code>&lt;html&gt;</code> before the first paint (the
+          saved choice, else the OS setting), and the theme provider holds <code>sorbetTheme</code>.
+        </p>
+        <CodeBlock code={SETUP} title="app/layout.tsx and app/providers.tsx" label="CSS variables setup" />
+        <ul>
+          <li>
+            Every Sorbet component and every restyled stock MUI component is right in both schemes from the static
+            HTML: colors become <code>light-dark(light, dark)</code> in one CSS rule, which the browser resolves from
+            the element&apos;s <code>color-scheme</code>.
+          </li>
+          <li>
+            <code>defaultMode=&quot;system&quot;</code> follows the OS until the visitor picks a mode; MUI remembers the
+            pick in <code>localStorage</code> and keeps tabs in sync.
+          </li>
+          <li>
+            Pick another selector with{' '}
+            <code>createSorbetTheme(&#123; colorSchemeSelector: &apos;data-mode&apos; &#125;)</code> (then{' '}
+            <code>attribute=&quot;data-mode&quot;</code> on the script), or <code>&apos;media&apos;</code> to follow the OS
+            only, with no toggle.
+          </li>
+        </ul>
+
+        <H3 id="toggle">A toggle that remembers</H3>
+        <CodeBlock code={VARS_TOGGLE} title="ThemeToggle.tsx" label="Theme toggle with useColorScheme" />
+        <p>
+          The button says what it will do, so its accessible name changes with the mode. The mode is not known on the
+          server, so the button renders after hydration; if it must show before, draw both icons and hide one with CSS
+          (<code>.dark &amp; .sun &#123; display: none &#125;</code>), as this site&apos;s header does.
+        </p>
+
+        <H3 id="force-a-scheme">Force a scheme on part of a page</H3>
+        <p>
+          The scheme selector works on any element, so a preview, a code panel or a marketing band can be always dark
+          (or always light) with plain markup, before hydration too:
+        </p>
+        <CodeBlock code={FORCE} label="Force a scheme on a subtree" />
+        <Callout title="Menus and dialogs">
+          Overlays render at the end of <code>&lt;body&gt;</code>, outside the forced box. Pass{' '}
+          <code>container</code> (or <code>slotProps.popper.container</code>) pointing inside the box when they should
+          use its scheme.
+        </Callout>
+      </Section>
+
+      <Section id="own-styles" title="Your own styles in both schemes">
+        <p>
+          With CSS variables, <code>sx=&quot;text.secondary&quot;</code> and other theme paths follow the scheme on
+          their own. Code that computes a color from <code>theme.palette</code> or the mode in JavaScript runs once, so
+          wrap it in <code>schemeSx</code>: it runs the callback for each scheme and merges the two. It also works with
+          the classic themes, so components stay portable.
+        </p>
+        <CodeBlock code={OWN} title="Callout.tsx" label="A scheme-aware component" />
+        <CodeBlock code={SCHEME_COLOR} label="One color for both schemes outside sx" />
+        <p>
+          <code>schemeStyles</code> does the same for <code>styled()</code> and theme <code>styleOverrides</code>{' '}
+          callbacks.
+        </p>
+      </Section>
+
+      <Section id="switch-in-one-step" title="Switch in one step">
+        <p>
+          Material UI components animate their color, background and border for about 250ms, while the page background
+          changes at once. A plain switch therefore shows both schemes mixed for a few frames: dark text fading out on
+          an already-dark page. <code>disableTransitionOnChange</code> on the provider turns transitions off for the
+          switch. For a short crossfade as well, change the scheme inside a view transition:
+        </p>
+        <CodeBlock code={SWITCH} title="theme-switch.ts" label="Switch the theme without a half-way frame" />
+      </Section>
+
+      <Section id="classic" title="Classic themes">
+        <p>
+          <code>lightTheme</code> and <code>darkTheme</code> are one scheme each, with colors resolved in JavaScript.
+          They suit client-rendered apps (Vite) and existing code that swaps themes. Pick one by mode:
+        </p>
         <CodeBlock code={PICK} label="Pick a theme" />
         <p>
-          Sorbet components (see the exceptions <A href="#check-components">below</A>) read <code>theme.palette.mode</code> and switch to their dark color scales on their own;
-          you do not pass anything else.
+          Sorbet components (see the exceptions <A href="#check-components">below</A>) read{' '}
+          <code>theme.palette.mode</code> and switch to their dark color scales on their own.
         </p>
         <H3 id="try-it">Try it</H3>
         <ExampleViewer id="dark-mode-preview" title="Light and dark preview" description="The same components under lightTheme and darkTheme. Only this preview switches, not the page." source={PREVIEW_SOURCE} file="DarkModePreview.tsx">
           <DarkModePreview />
         </ExampleViewer>
-      </Section>
-
-      <Section id="follow-system" title="Follow the system setting">
+        <H3 id="follow-system">Follow the system setting</H3>
         <p>
-          The simplest dark mode: follow <code>prefers-color-scheme</code>. With <code>noSsr</code>, MUI&apos;s{' '}
-          <code>useMediaQuery</code> reads the setting on the first client render, so a client-rendered app (Vite)
-          starts in the right theme.
+          With <code>noSsr</code>, MUI&apos;s <code>useMediaQuery</code> reads <code>prefers-color-scheme</code> on the
+          first client render, so a client-rendered app starts in the right theme:
         </p>
         <CodeBlock code={SYSTEM} title="providers.tsx" label="Follow the system setting" />
         <p>
-          This is the same logic as the registry&apos;s <code>SorbetProvider</code> with <code>mode=&quot;system&quot;</code>{' '}
-          (<A href="/docs/guides/ai#registry">AI and the registry</A>). With server rendering, the server cannot know
-          the setting, so read on.
+          A toggle keeps the mode in state, saves the pick, and swaps the theme (wrap the swap in{' '}
+          <code>switchTheme</code> above). With server rendering this approach has a limit: the server cannot know the
+          visitor&apos;s mode, so the HTML is rendered light and a dark visitor sees it until hydration. Use the CSS
+          variables theme there.
         </p>
+        <CodeBlock code={TOGGLE} title="app/providers.tsx" label="Classic provider with a remembered toggle" />
       </Section>
 
-      <Section id="toggle" title="A toggle that remembers">
+      <Section id="how-this-site-does-it" title="How this site does it">
         <p>
-          Keep the mode in state, start from the saved choice or the OS setting, and save the choice when the visitor
-          toggles. Until they toggle, keep following the OS.
+          This site is a static export on the CSS variables theme. <code>app/layout.tsx</code> renders{' '}
+          <code>InitColorSchemeScript</code> with <code>attribute=&quot;data-mode&quot;</code> and the storage key{' '}
+          <code>{COLOR_MODE_KEY}</code>; <code>components/ColorMode.tsx</code> creates the theme with{' '}
+          <code>createSorbetTheme(&#123; colorSchemeSelector: &apos;data-mode&apos; &#125;)</code> and wraps MUI&apos;s{' '}
+          <code>useColorScheme</code> for the header toggle. Template previews force their scheme with{' '}
+          <code>data-mode</code> on the preview box and override the accent with CSS variables on it, so they are right
+          before hydration too.
         </p>
-        <CodeBlock code={TOGGLE} title="app/providers.tsx" label="Color mode provider with a remembered toggle" />
-        <CodeBlock code={TOGGLE_BUTTON} title="ThemeToggle.tsx" label="Theme toggle button" />
         <p>
-          The button says what it will do, so its accessible name changes with the mode. Every storage call is in a{' '}
-          <code>try</code>: storage can throw, and the toggle should still work for this visit.
+          The Playwright suite checks it with React&apos;s bundles blocked: a dark visitor gets the finished dark page
+          from the static HTML alone.
         </p>
-
-        <H3 id="switch-in-one-step">Switch in one step</H3>
-        <p>
-          Material UI components animate their color, background and border for about 250ms, while the page background
-          changes at once. A plain theme swap therefore shows both themes mixed for a few frames: dark text fading out
-          on an already-dark page. Turn transitions off for the frame the new theme lands in, and apply it in a single
-          render. Where the browser supports view transitions, the swap becomes a short crossfade; with reduced motion
-          it is instant.
-        </p>
-        <CodeBlock code={SWITCH} title="theme-switch.ts" label="Switch the theme without a half-way frame" />
-      </Section>
-
-      <Section id="no-flash" title="Avoid a flash of the wrong theme">
-        <p>
-          A server-rendered or static page is built without knowing the visitor&apos;s mode. If you pick the theme in
-          React, a dark-mode visitor sees the light page until JavaScript runs. Fix it in two parts:
-        </p>
-        <Steps>
-          <li>
-            <strong>Before first paint,</strong> a small inline script in <code>&lt;head&gt;</code> reads the saved choice
-            (or the OS setting) and marks <code>&lt;html&gt;</code>. A matching CSS rule paints the dark background.
-          </li>
-          <li>
-            <strong>During hydration,</strong> the provider renders light (to match the server HTML), then adopts the
-            marked mode in a layout effect, which runs before the browser paints the hydrated page. Until then the
-            HTML holds light-themed components, so for dark visitors the CSS keeps the content hidden and the provider
-            reveals it once the dark theme is in.
-          </li>
-        </Steps>
-
-        <H3 id="how-this-site-does-it">How this site does it</H3>
-        <p>
-          This site is a static export, so it uses exactly this. <code>app/layout.tsx</code> holds the script and the
-          CSS; <code>components/ColorMode.tsx</code> holds the provider. The storage key is{' '}
-          <code>{COLOR_MODE_KEY}</code> (<code>COLOR_MODE_KEY</code> in <code>lib/site.ts</code>), shared by both.
-        </p>
-        <CodeBlock code={INIT} title="app/layout.tsx" label="Inline color mode script" />
-        <CodeBlock code={ADOPT} title="components/ColorMode.tsx" label="Adopt the marked mode before paint" />
-        <ul>
-          <li>
-            <code>suppressHydrationWarning</code> on <code>&lt;html&gt;</code> is needed because the script changes its
-            attributes before React hydrates. It applies to that element only, not its children.
-          </li>
-          <li>
-            The script sets <code>color-scheme</code> too, so scrollbars and form controls match from the first frame.
-          </li>
-          <li>
-            The two dark colors in the CSS are the dark page and text tokens (<code>backgrounds.dark.default</code>,{' '}
-            <code>textColors.dark.primary</code>); the real layout imports them from <code>@sorbet-ui/tokens</code>.
-          </li>
-        </ul>
-        <Callout title="Using this in your app">
-          Keep the storage key and the values (<code>&apos;light&apos;</code> / <code>&apos;dark&apos;</code>) identical in
-          the script and the provider, and make the provider read the mark the script left on <code>&lt;html&gt;</code>.
-        </Callout>
       </Section>
 
       <Section id="check-components" title="Check each component in dark mode">
@@ -347,12 +382,15 @@ export default function Page() {
           are too dark to read on the dark page. (<code>Progress</code>, <code>Rating</code> and <code>Slider</code> use
           the same shades in both modes.) Do the same in your own components:
         </p>
-        <CodeBlock code={OWN} title="Callout.tsx" label="A mode-aware component" />
-        <p>Then check it in both modes:</p>
+        <p>
+          Wrap that in <code>schemeSx</code> (see <A href="#own-styles">above</A>) so it is right with both kinds of
+          theme. Then check it in both modes:
+        </p>
         <ul>
           <li>
-            <strong>Storybook:</strong> set the Backgrounds toolbar to dark and the story renders with{' '}
-            <code>darkTheme</code>.
+            <strong>Storybook:</strong> the Theme toolbar switches between the classic themes and the CSS variables
+            theme, and the Scheme toolbar between light and dark. CI runs every story with axe in all four
+            combinations.
           </li>
           <li>
             <strong>Unit tests:</strong> <code>packages/react/src/dark-mode.test.tsx</code> renders components in both

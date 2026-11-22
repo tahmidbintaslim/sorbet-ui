@@ -5,6 +5,7 @@ import { Box, Typography } from '@mui/material';
 import { Chip, Table, type TableColumn } from '@sorbet-ui/react';
 import type { Color } from '@/lib/site';
 import { touchTarget } from '@/lib/touch';
+import { schemeSx } from '@sorbet-ui/theme';
 
 type Row = { flavor: string; kind: 'Sorbet' | 'Gelato' | 'Froyo'; tubs: number; price: string };
 const ROWS: Row[] = [
@@ -35,7 +36,7 @@ export default function Filters() {
         ))}
         <Chip label="Low stock" size="sm" color="warning" variant={lowOnly ? 'solid' : 'outlined'} aria-pressed={lowOnly} onClick={() => setLowOnly((v) => !v)} sx={touchTarget} />
       </Box>
-      <Box sx={(t) => ({ flex: 1, minHeight: 0, overflow: 'hidden', borderRadius: '14px', bgcolor: 'background.paper', border: `1px solid ${t.palette.divider}` })}>
+      <Box sx={schemeSx((t) => ({ flex: 1, minHeight: 0, overflow: 'hidden', borderRadius: '14px', bgcolor: 'background.paper', border: `1px solid ${t.palette.divider}` }))}>
         <Table<Row>
           aria-label="Flavors in the freezer"
           size="sm"

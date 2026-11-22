@@ -20,6 +20,7 @@ import { motion, MotionConfig, useInView, useReducedMotion } from 'motion/react'
 import { Alert, Avatar, Button, Card, Chip, Drawer, Progress, Rating, Switch, TextField } from '@sorbet-ui/react';
 import { colorPalette } from '@sorbet-ui/tokens';
 import { FAQ, LOGOS, NAV, PLANS, TESTIMONIALS, type Accent } from './data';
+import { schemeSx } from '@sorbet-ui/theme';
 
 const CQ = { sm: '@container (min-width: 600px)', md: '@container (min-width: 900px)', lg: '@container (min-width: 1100px)' } as const;
 const TAP = { '@media (pointer: coarse)': { minHeight: 44, minWidth: 44 } } as const;
@@ -29,7 +30,7 @@ const initials = (n: string) => n.split(' ').map((p) => p[0]).join('');
 function SectionTitle({ id, kicker, title, sub, accent }: { id: string; kicker: string; title: string; sub?: string; accent: Accent }) {
   return (
     <Box sx={{ textAlign: 'center', maxWidth: 640, mx: 'auto', mb: 5 }}>
-      <Typography sx={{ fontSize: 13, fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', color: (t) => colorPalette[accent][t.palette.mode === 'dark' ? 300 : 700] }}>{kicker}</Typography>
+      <Typography sx={schemeSx({ fontSize: 13, fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', color: (t) => colorPalette[accent][t.palette.mode === 'dark' ? 300 : 700] })}>{kicker}</Typography>
       <Typography id={id} component="h2" sx={{ mt: 1, fontWeight: 800, fontSize: 30, lineHeight: 1.15, letterSpacing: '-0.03em', [CQ.md]: { fontSize: 40 } }}>
         {title}
       </Typography>
@@ -144,7 +145,7 @@ export default function SaasLanding({ accent = 'primary' }: { accent?: Accent })
     <MotionConfig reducedMotion="user">
       <Box ref={root} sx={{ containerType: 'inline-size', minHeight: '100%', bgcolor: 'background.default', color: 'text.primary', overflowX: 'clip' }}>
         {/* Nav */}
-        <Box component="header" sx={{ position: 'sticky', top: 0, zIndex: 5, backdropFilter: 'blur(12px)', bgcolor: (t) => (t.palette.mode === 'dark' ? 'rgba(15,23,42,.82)' : 'rgba(255,255,255,.85)'), borderBottom: 1, borderColor: 'divider' }}>
+        <Box component="header" sx={schemeSx({ position: 'sticky', top: 0, zIndex: 5, backdropFilter: 'blur(12px)', bgcolor: (t) => (t.palette.mode === 'dark' ? 'rgba(15,23,42,.82)' : 'rgba(255,255,255,.85)'), borderBottom: 1, borderColor: 'divider' })}>
           <Stack direction="row" sx={{ ...WRAP, alignItems: 'center', gap: 2, minHeight: 64 }}>
             <Box sx={{ flex: 1 }}>{brand}</Box>
             <Box component="nav" aria-label="Fernway" sx={{ display: 'none', [CQ.md]: { display: 'flex' }, gap: 0.5 }}>
@@ -195,13 +196,13 @@ export default function SaasLanding({ accent = 'primary' }: { accent?: Accent })
 
         {/* Hero */}
         <Box component="section" aria-labelledby="fw-hero" sx={{ position: 'relative' }}>
-          <Box aria-hidden sx={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: (t) => `radial-gradient(60% 50% at 20% 0%, ${t.palette.mode === 'dark' ? colorPalette[accent].alpha20 : colorPalette[accent][100]}, transparent 70%), radial-gradient(50% 40% at 90% 10%, ${t.palette.mode === 'dark' ? colorPalette.secondary.alpha20 : colorPalette.secondary[100]}, transparent 70%)` }} />
+          <Box aria-hidden sx={schemeSx({ position: 'absolute', inset: 0, pointerEvents: 'none', background: (t) => `radial-gradient(60% 50% at 20% 0%, ${t.palette.mode === 'dark' ? colorPalette[accent].alpha20 : colorPalette[accent][100]}, transparent 70%), radial-gradient(50% 40% at 90% 10%, ${t.palette.mode === 'dark' ? colorPalette.secondary.alpha20 : colorPalette.secondary[100]}, transparent 70%)` })} />
           <Box sx={{ ...WRAP, position: 'relative', pt: 7, pb: 8, display: 'grid', gap: 6, alignItems: 'center', [CQ.lg]: { gridTemplateColumns: '1fr 1.05fr', pt: 10, pb: 11 } }}>
             <Box>
               <Chip size="sm" variant="soft" color={accent} icon={<AutoAwesomeOutlined />} label="New: updates that write themselves" />
               <Typography id="fw-hero" component="h2" sx={{ mt: 2.5, fontWeight: 850, fontSize: 40, lineHeight: 1.05, letterSpacing: '-0.04em', [CQ.md]: { fontSize: 60 } }}>
                 The roadmap your team{' '}
-                <Box component="span" sx={{ color: ink(700) }}>
+                <Box component="span" sx={schemeSx({ color: ink(700) })}>
                   actually keeps
                 </Box>
               </Typography>
@@ -251,7 +252,7 @@ export default function SaasLanding({ accent = 'primary' }: { accent?: Accent })
             <SectionTitle id="fw-features-title" accent={accent} kicker="Features" title="Less status chasing, more shipping" sub="Everything you need to plan in the open, and nothing you need to babysit." />
             <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: '1fr', [CQ.sm]: { gridTemplateColumns: 'repeat(2, 1fr)' }, [CQ.lg]: { gridTemplateColumns: 'repeat(3, 1fr)' } }}>
               <Card variant="outlined" sx={{ p: 3, [CQ.lg]: { gridColumn: 'span 2' } }}>
-                <InsightsOutlined sx={{ color: ink(700) }} />
+                <InsightsOutlined sx={schemeSx({ color: ink(700) })} />
                 <Typography component="h3" sx={{ fontWeight: 800, fontSize: 18, mt: 1 }}>
                   Progress you can see
                 </Typography>
@@ -259,7 +260,7 @@ export default function SaasLanding({ accent = 'primary' }: { accent?: Accent })
                 <MiniChart accent={accent} />
               </Card>
               <Card variant="outlined" sx={{ p: 3 }}>
-                <AutoAwesomeOutlined sx={{ color: ink(700) }} />
+                <AutoAwesomeOutlined sx={schemeSx({ color: ink(700) })} />
                 <Typography component="h3" sx={{ fontWeight: 800, fontSize: 18, mt: 1 }}>
                   Updates that write themselves
                 </Typography>
@@ -270,7 +271,7 @@ export default function SaasLanding({ accent = 'primary' }: { accent?: Accent })
                 </Typography>
               </Card>
               <Card variant="outlined" sx={{ p: 3 }}>
-                <GroupsOutlined sx={{ color: ink(700) }} />
+                <GroupsOutlined sx={schemeSx({ color: ink(700) })} />
                 <Typography component="h3" sx={{ fontWeight: 800, fontSize: 18, mt: 1 }}>
                   Built for the whole team
                 </Typography>
@@ -284,7 +285,7 @@ export default function SaasLanding({ accent = 'primary' }: { accent?: Accent })
                 </Stack>
               </Card>
               <Card variant="outlined" sx={{ p: 3 }}>
-                <KeyboardOutlined sx={{ color: ink(700) }} />
+                <KeyboardOutlined sx={schemeSx({ color: ink(700) })} />
                 <Typography component="h3" sx={{ fontWeight: 800, fontSize: 18, mt: 1 }}>
                   Fast from the keyboard
                 </Typography>
@@ -298,7 +299,7 @@ export default function SaasLanding({ accent = 'primary' }: { accent?: Accent })
                 </Stack>
               </Card>
               <Card variant="outlined" sx={{ p: 3 }}>
-                <BoltOutlined sx={{ color: ink(700) }} />
+                <BoltOutlined sx={schemeSx({ color: ink(700) })} />
                 <Typography component="h3" sx={{ fontWeight: 800, fontSize: 18, mt: 1 }}>
                   Plays well with your tools
                 </Typography>
@@ -345,7 +346,7 @@ export default function SaasLanding({ accent = 'primary' }: { accent?: Accent })
                     <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, mt: 3, display: 'grid', gap: 1.25 }}>
                       {p.features.map((f) => (
                         <Box component="li" key={f} sx={{ display: 'flex', gap: 1, fontSize: 14 }}>
-                          <Check fontSize="small" sx={{ color: ink(700) }} />
+                          <Check fontSize="small" sx={schemeSx({ color: ink(700) })} />
                           {f}
                         </Box>
                       ))}
