@@ -5,7 +5,7 @@ import {
   SnackbarContentProps as MuiSnackbarContentProps,
   SnackbarProps as MuiSnackbarProps,
 } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import { animations, colors, colorScaleForMode, sizing, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 
@@ -91,7 +91,8 @@ interface StyledContentProps {
 }
 
 const StyledSnackbarContent = styled(MuiSnackbarContent, {
-  shouldForwardProp: (prop) => !['sorbetVariant', 'sorbetColor', 'sorbetSize'].includes(prop as string),
+  shouldForwardProp: (prop) =>
+    !['sorbetVariant', 'sorbetColor', 'sorbetSize'].includes(prop as string),
 })<StyledContentProps>(({ theme, sorbetVariant, sorbetColor, sorbetSize }) => {
   const colorScale = getColorScale(sorbetColor, theme.palette.mode === 'dark');
   const sizeStyles = sizeConfig[sorbetSize];

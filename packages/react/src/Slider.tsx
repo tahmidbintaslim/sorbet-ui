@@ -1,7 +1,8 @@
 import Box from '@mui/material/Box';
 import MuiSlider, { SliderProps as MuiSliderProps } from '@mui/material/Slider';
 import Typography from '@mui/material/Typography';
-import { styled, useTheme } from '@mui/material/styles';
+import { styled } from './internal/styled';
+import { schemeSx } from '@sorbet-ui/theme';
 import type { SorbetColor, SorbetSize, SorbetVariant } from '@sorbet-ui/core';
 import { colors, ColorScale, radius, textColorsForMode, transitions } from '@sorbet-ui/tokens';
 import * as React from 'react';
@@ -354,15 +355,14 @@ export const Slider = React.forwardRef<HTMLSpanElement, SliderProps>((props, ref
   const config = sizeConfig[size];
   // In the light theme these labels keep the inherited page color, as before; dark
   // mode sets the dark text colors so they do not stay near-black on the dark page.
-  const isDark = useTheme().palette.mode === 'dark';
-  const valueSx = {
+  const valueSx = schemeSx((theme) => ({
     fontSize: config.fontSize,
-    ...(isDark && { color: textColorsForMode(true).primary }),
-  };
-  const boundSx = {
+    ...(theme.palette.mode === 'dark' && { color: textColorsForMode(true).primary }),
+  }));
+  const boundSx = schemeSx((theme) => ({
     fontSize: config.fontSize,
-    ...(isDark && { color: textColorsForMode(true).secondary }),
-  };
+    ...(theme.palette.mode === 'dark' && { color: textColorsForMode(true).secondary }),
+  }));
 
   const slider = (
     <StyledSlider

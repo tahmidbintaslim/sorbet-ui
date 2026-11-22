@@ -1,5 +1,5 @@
 import { CircularProgress, Badge as MuiBadge, BadgeProps as MuiBadgeProps } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import { animations, colors, colorScaleForMode, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 
@@ -54,7 +54,9 @@ interface StyledProps {
 
 const StyledBadge = styled(MuiBadge, {
   shouldForwardProp: (prop) =>
-    !['sorbetVariant', 'sorbetColor', 'sorbetSize', '$pulse', '$disableAnimation'].includes(prop as string),
+    !['sorbetVariant', 'sorbetColor', 'sorbetSize', '$pulse', '$disableAnimation'].includes(
+      prop as string
+    ),
 })<StyledProps>(({ theme, sorbetVariant, sorbetColor, sorbetSize, $pulse, $disableAnimation }) => {
   const colorScale = getColorScale(sorbetColor, theme.palette.mode === 'dark');
   const sizeStyles = sizeConfig[sorbetSize];

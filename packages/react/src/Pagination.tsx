@@ -3,7 +3,7 @@ import {
   PaginationItem as MuiPaginationItem,
   PaginationProps as MuiPaginationProps,
 } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import { colors, colorScaleForMode, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 

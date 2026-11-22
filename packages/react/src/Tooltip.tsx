@@ -3,7 +3,8 @@ import {
   Tooltip as MuiTooltip,
   TooltipProps as MuiTooltipProps,
 } from '@mui/material';
-import { styled, useTheme } from '@mui/material/styles';
+import { styled } from './internal/styled';
+import { schemeSx } from '@sorbet-ui/theme';
 import {
   animations,
   colors,
@@ -171,8 +172,7 @@ export const Tooltip = React.forwardRef<HTMLDivElement, TooltipProps>(
             withTimeout(externalTransition(ownerState) as Record<string, unknown>)
         : withTimeout(externalTransition as Record<string, unknown> | undefined);
     const sizeStyles = sizeConfig[size];
-    const theme = useTheme();
-    const colorScale = colorScaleForMode(color, theme.palette.mode === 'dark');
+    // Colors resolve per color scheme inside the sx callbacks below.
     const darkColorScale = colorScaleForMode(color, true);
 
     // Render loading content if loading
@@ -204,7 +204,7 @@ export const Tooltip = React.forwardRef<HTMLDivElement, TooltipProps>(
           transition: transitionSlotProps as never,
           tooltip: {
             ...slotProps?.tooltip,
-            sx: {
+            sx: schemeSx((theme) => ({
               fontFamily: typography.fontFamily.sans,
               fontWeight: typography.fontWeight.medium,
               fontSize: sizeStyles.fontSize,
@@ -212,24 +212,32 @@ export const Tooltip = React.forwardRef<HTMLDivElement, TooltipProps>(
               borderRadius: sizeStyles.borderRadius,
               maxWidth: sizeStyles.maxWidth,
               transition: disableAnimation ? 'none' : animations.transitions.smooth,
-              ...getVariantStyles(variant, colorScale, false),
+              ...getVariantStyles(
+                variant,
+                colorScaleForMode(color, theme.palette.mode === 'dark'),
+                false
+              ),
               '[data-theme="dark"] &': getVariantStyles(variant, darkColorScale, true),
               ...(typeof slotProps?.tooltip === 'object' &&
               slotProps.tooltip &&
               'sx' in slotProps.tooltip
                 ? ((slotProps.tooltip as { sx?: object }).sx as object)
                 : {}),
-            },
+            })),
           },
           arrow: {
             ...slotProps?.arrow,
-            sx: {
-              ...getArrowStyles(variant, colorScale, false),
+            sx: schemeSx((theme) => ({
+              ...getArrowStyles(
+                variant,
+                colorScaleForMode(color, theme.palette.mode === 'dark'),
+                false
+              ),
               '[data-theme="dark"] &': getArrowStyles(variant, darkColorScale, true),
               ...(typeof slotProps?.arrow === 'object' && slotProps.arrow && 'sx' in slotProps.arrow
                 ? ((slotProps.arrow as { sx?: object }).sx as object)
                 : {}),
-            },
+            })),
           },
         }}
         {...rest}

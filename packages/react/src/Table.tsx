@@ -13,7 +13,8 @@ import {
   TableSortLabel,
   Typography,
 } from '@mui/material';
-import { keyframes, styled } from '@mui/material/styles';
+import { keyframes } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import { colors, colorScaleForMode, radius, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 
@@ -131,7 +132,9 @@ interface StyledProps {
 
 const StyledTableContainer = styled(MuiTableContainer, {
   shouldForwardProp: (prop) =>
-    !['$variant', '$color', '$size', '$striped', '$hoverable', '$loading', '$maxHeight'].includes(prop as string),
+    !['$variant', '$color', '$size', '$striped', '$hoverable', '$loading', '$maxHeight'].includes(
+      prop as string
+    ),
 })<StyledProps & { $maxHeight?: string | number }>(({ theme, $variant, $color, $maxHeight }) => {
   const colorScale = colorScaleForMode($color, theme.palette.mode === 'dark');
   const isDark = theme.palette.mode === 'dark';

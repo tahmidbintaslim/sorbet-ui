@@ -176,6 +176,49 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  # Every story with axe in the other theme setups: classic dark, and the CSS-variables
+  # theme (createSorbetTheme) in light and dark. See apps/docs/.storybook/preview.tsx.
+  storybook-theme-matrix:
+    name: Storybook Tests (${{ matrix.engine }}, ${{ matrix.scheme }})
+    runs-on: ubuntu-latest
+    needs: lint
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { engine: classic, scheme: dark }
+          - { engine: css-variables, scheme: light }
+          - { engine: css-variables, scheme: dark }
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+          cache: "pnpm"
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Packages
+        run: pnpm build:packages
+
+      - name: Install Playwright Browsers
+        run: pnpm exec playwright install chromium --with-deps
+
+      - name: Run Storybook Tests
+        run: pnpm test:storybook:ci
+        env:
+          STORYBOOK_THEME_ENGINE: ${{ matrix.engine }}
+          STORYBOOK_SCHEME: ${{ matrix.scheme }}
+
   visual-tests:
     name: Visual Tests (Chromatic)
     runs-on: ubuntu-latest

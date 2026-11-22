@@ -5,7 +5,7 @@ import {
   Switch as MuiSwitch,
   SwitchProps as MuiSwitchProps,
 } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import {
   animations,
   colors,
@@ -156,20 +156,18 @@ const StyledSwitch = styled(MuiSwitch, {
 
 const StyledLabel = styled(FormControlLabel, {
   shouldForwardProp: (prop) => prop !== 'sorbetSize',
-})<{ sorbetSize: SorbetSize }>(
-  ({ theme, sorbetSize }) => ({
-    margin: 0,
-    gap: sizing.spacing[2],
-    '& .MuiFormControlLabel-label': {
-      fontSize: sizeConfig[sorbetSize].label,
-      fontFamily: typography.fontFamily.sans,
-      color: textColorsForMode(theme.palette.mode === 'dark').primary,
-      '&.Mui-disabled': {
-        color: textColorsForMode(theme.palette.mode === 'dark').disabled,
-      },
+})<{ sorbetSize: SorbetSize }>(({ theme, sorbetSize }) => ({
+  margin: 0,
+  gap: sizing.spacing[2],
+  '& .MuiFormControlLabel-label': {
+    fontSize: sizeConfig[sorbetSize].label,
+    fontFamily: typography.fontFamily.sans,
+    color: textColorsForMode(theme.palette.mode === 'dark').primary,
+    '&.Mui-disabled': {
+      color: textColorsForMode(theme.palette.mode === 'dark').disabled,
     },
-  })
-);
+  },
+}));
 
 const LoadingOverlay = styled(Box)<{ sorbetSize: SorbetSize }>(({ sorbetSize: _sunSize }) => ({
   position: 'absolute',

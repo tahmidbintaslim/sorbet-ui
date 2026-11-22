@@ -5,7 +5,8 @@ import {
   Checkbox as MuiCheckbox,
   CheckboxProps as MuiCheckboxProps,
 } from '@mui/material';
-import { styled, useTheme } from '@mui/material/styles';
+import { styled } from './internal/styled';
+import { schemeSx } from '@sorbet-ui/theme';
 import {
   animations,
   colors,
@@ -63,12 +64,12 @@ const sizeConfig = {
 interface IconProps {
   size: number;
   variant: SorbetVariant;
-  colorScale: ReturnType<typeof getColorScale>;
+  color: SorbetColor;
   checked?: boolean;
   indeterminate?: boolean;
 }
 
-const CheckboxIcon = ({ size, variant, colorScale, checked, indeterminate }: IconProps) => {
+const CheckboxIcon = ({ size, variant, color, checked, indeterminate }: IconProps) => {
   const baseStyles: React.CSSProperties = {
     width: size,
     height: size,
@@ -79,7 +80,8 @@ const CheckboxIcon = ({ size, variant, colorScale, checked, indeterminate }: Ico
     transition: animations.transitions.button,
   };
 
-  const getVariantStyles = (): React.CSSProperties => {
+  // Resolved per color scheme, so it is right in light and dark with a CSS-variables theme.
+  const getVariantStyles = (colorScale: ReturnType<typeof getColorScale>): React.CSSProperties => {
     const isActive = checked || indeterminate;
 
     switch (variant) {
@@ -112,10 +114,16 @@ const CheckboxIcon = ({ size, variant, colorScale, checked, indeterminate }: Ico
     }
   };
 
-  const iconColor = variant === 'solid' && (checked || indeterminate) ? '#fff' : colorScale.main;
-
   return (
-    <Box sx={{ ...baseStyles, ...getVariantStyles() }}>
+    <Box
+      sx={schemeSx((theme) => {
+        const colorScale = getColorScale(color, theme.palette.mode === 'dark');
+        // The mark is drawn in currentColor.
+        const iconColor =
+          variant === 'solid' && (checked || indeterminate) ? '#fff' : colorScale.main;
+        return { ...baseStyles, ...getVariantStyles(colorScale), color: iconColor };
+      })}
+    >
       {(checked || indeterminate) && (
         <svg
           aria-hidden="true"
@@ -124,7 +132,7 @@ const CheckboxIcon = ({ size, variant, colorScale, checked, indeterminate }: Ico
           height={size * 0.6}
           viewBox="0 0 24 24"
           fill="none"
-          stroke={iconColor}
+          stroke="currentColor"
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -206,8 +214,6 @@ export const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
     ref
   ) => {
     const [isChecked, setIsChecked] = React.useState(checked ?? defaultChecked ?? false);
-    const theme = useTheme();
-    const colorScale = getColorScale(color, theme.palette.mode === 'dark');
     const sizeStyles = sizeConfig[size];
 
     React.useEffect(() => {
@@ -265,24 +271,14 @@ export const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
           loading ? (
             <CircularProgress size={sizeStyles.icon} color="inherit" aria-label="Loading" />
           ) : (
-            <CheckboxIcon size={sizeStyles.checkbox} variant={variant} colorScale={colorScale} />
+            <CheckboxIcon size={sizeStyles.checkbox} variant={variant} color={color} />
           )
         }
         checkedIcon={
-          <CheckboxIcon
-            size={sizeStyles.checkbox}
-            variant={variant}
-            colorScale={colorScale}
-            checked
-          />
+          <CheckboxIcon size={sizeStyles.checkbox} variant={variant} color={color} checked />
         }
         indeterminateIcon={
-          <CheckboxIcon
-            size={sizeStyles.checkbox}
-            variant={variant}
-            colorScale={colorScale}
-            indeterminate
-          />
+          <CheckboxIcon size={sizeStyles.checkbox} variant={variant} color={color} indeterminate />
         }
         {...rest}
       />

@@ -4,7 +4,7 @@ import MuiToggleButton, {
 import MuiToggleButtonGroup, {
   ToggleButtonGroupProps as MuiToggleButtonGroupProps,
 } from '@mui/material/ToggleButtonGroup';
-import { styled } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import type { SorbetColor, SorbetSize, SorbetVariant } from '@sorbet-ui/core';
 import {
   colors,

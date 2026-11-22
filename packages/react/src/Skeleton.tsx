@@ -1,5 +1,6 @@
 import { Skeleton as MuiSkeleton, SkeletonProps as MuiSkeletonProps } from '@mui/material';
-import { alpha, styled } from '@mui/material/styles';
+import { alpha } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import type { SorbetColor, SorbetSize, SorbetVariant } from '@sorbet-ui/core';
 import { colors, colorScaleForMode, radius } from '@sorbet-ui/tokens';
 import * as React from 'react';

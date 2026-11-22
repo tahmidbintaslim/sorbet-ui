@@ -1,7 +1,14 @@
 import { Menu as MuiMenu, MenuProps as MuiMenuProps } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import type { SorbetColor, SorbetSize, SorbetVariant } from '@sorbet-ui/core';
-import { colors, colorScaleForMode, radius, sizing, textColorsForMode, typography } from '@sorbet-ui/tokens';
+import {
+  colors,
+  colorScaleForMode,
+  radius,
+  sizing,
+  textColorsForMode,
+  typography,
+} from '@sorbet-ui/tokens';
 import * as React from 'react';
 
 // =============================================================================
@@ -82,7 +89,8 @@ const StyledMenu = styled(MuiMenu, {
   const lightTint = isDark ? scale.alpha12 : scale.alpha8;
 
   const item = '& .MuiMenuItem-root';
-  const active = '&:hover, &.Mui-focusVisible, &.Mui-selected, &.Mui-selected:hover, &.Mui-selected.Mui-focusVisible';
+  const active =
+    '&:hover, &.Mui-focusVisible, &.Mui-selected, &.Mui-selected:hover, &.Mui-selected.Mui-focusVisible';
   const hover = '&:hover, &.Mui-focusVisible';
   const selected = '&.Mui-selected, &.Mui-selected:hover, &.Mui-selected.Mui-focusVisible';
 
@@ -225,7 +233,8 @@ export const Menu = React.forwardRef<HTMLDivElement, MenuProps>(
   ) => {
     const isMuiVariant = !SORBET_VARIANTS.includes(variant);
     const sorbetVariant = (isMuiVariant ? 'plain' : variant) as MenuVariant;
-    const muiVariant = focusVariant ?? (isMuiVariant ? (variant as MuiMenuFocusVariant) : undefined);
+    const muiVariant =
+      focusVariant ?? (isMuiVariant ? (variant as MuiMenuFocusVariant) : undefined);
 
     const name: Record<string, string> = {};
     if (ariaLabel !== undefined) name['aria-label'] = ariaLabel;

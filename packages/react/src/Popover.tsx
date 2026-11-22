@@ -4,7 +4,7 @@ import {
   Popover as MuiPopover,
   PopoverProps as MuiPopoverProps,
 } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import { animations, colors, colorScaleForMode, sizing, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 
@@ -60,7 +60,14 @@ const StyledPopover = styled(MuiPopover, {
     !['sorbetVariant', 'sorbetColor', 'sorbetSize', '$loading', '$disableAnimation'].includes(
       prop as string
     ),
-})<StyledProps>(({ theme, sorbetVariant, sorbetColor, sorbetSize, $loading, $disableAnimation }) => {
+})<StyledProps>(({
+  theme,
+  sorbetVariant,
+  sorbetColor,
+  sorbetSize,
+  $loading,
+  $disableAnimation,
+}) => {
   const colorScale = getColorScale(sorbetColor, theme.palette.mode === 'dark');
   const sizeStyles = sizeConfig[sorbetSize];
   const isDark = theme.palette.mode === 'dark';

@@ -1,6 +1,14 @@
 import { Button as MuiButton, ButtonProps as MuiButtonProps } from '@mui/material';
-import { keyframes, styled } from '@mui/material/styles';
-import { colors, colorScaleForMode, componentSizes, radius, solidActiveShade, transitions } from '@sorbet-ui/tokens';
+import { keyframes } from '@mui/material/styles';
+import { styled } from './internal/styled';
+import {
+  colors,
+  colorScaleForMode,
+  componentSizes,
+  radius,
+  solidActiveShade,
+  transitions,
+} from '@sorbet-ui/tokens';
 import * as React from 'react';
 
 // =============================================================================
@@ -9,13 +17,7 @@ import * as React from 'react';
 
 export type SorbetVariant = 'solid' | 'soft' | 'outlined' | 'dash' | 'ghost' | 'plain' | 'link';
 export type SorbetColor =
-  | 'primary'
-  | 'secondary'
-  | 'success'
-  | 'warning'
-  | 'danger'
-  | 'info'
-  | 'neutral';
+  'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
 export type SorbetSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 export type SorbetShape = 'default' | 'wide' | 'block' | 'square' | 'circle';
 

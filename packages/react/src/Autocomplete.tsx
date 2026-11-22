@@ -4,10 +4,10 @@ import {
   Autocomplete as MuiAutocomplete,
   AutocompleteProps as MuiAutocompleteProps,
   Paper,
-  styled,
   TextField,
   TextFieldProps,
 } from '@mui/material';
+import { styled } from './internal/styled';
 import {
   animations,
   colors,
@@ -28,13 +28,7 @@ import { Chip, ChipProps } from './Chip';
 
 export type AutocompleteVariant = 'solid' | 'soft' | 'outlined' | 'ghost' | 'plain';
 export type AutocompleteColor =
-  | 'primary'
-  | 'secondary'
-  | 'success'
-  | 'warning'
-  | 'danger'
-  | 'info'
-  | 'neutral';
+  'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
 export type AutocompleteSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 interface StyledProps {
@@ -527,9 +521,7 @@ function AutocompleteInner<
             {opt.icon}
             <span>
               {opt.label}
-              {opt.description && (
-<OptionDescription>{opt.description}</OptionDescription>
-              )}
+              {opt.description && <OptionDescription>{opt.description}</OptionDescription>}
             </span>
           </span>
         </li>

@@ -1,5 +1,5 @@
 import { CircularProgress, Chip as MuiChip, ChipProps as MuiChipProps } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import { animations, colors, colorScaleForMode, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 
@@ -55,7 +55,14 @@ const StyledChip = styled(MuiChip, {
     !['sorbetVariant', 'sorbetColor', 'sorbetSize', '$loading', '$disableAnimation'].includes(
       prop as string
     ),
-})<StyledProps>(({ theme, sorbetVariant, sorbetColor, sorbetSize, $loading, $disableAnimation }) => {
+})<StyledProps>(({
+  theme,
+  sorbetVariant,
+  sorbetColor,
+  sorbetSize,
+  $loading,
+  $disableAnimation,
+}) => {
   const colorScale = getColorScale(sorbetColor, theme.palette.mode === 'dark');
   const sizeStyles = sizeConfig[sorbetSize];
   const isDark = theme.palette.mode === 'dark';
