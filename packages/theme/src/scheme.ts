@@ -133,11 +133,24 @@ function resolveThemeFns(styles: AnyStyles, theme: Theme): AnyStyles {
  * The same for `sx`: `sx={schemeSx((theme) => ({ ... }))}`, or an object whose
  * properties are theme functions: `sx={schemeSx({ bgcolor: (t) => ... })}`.
  */
+/** sx-style object whose values may be functions of the theme, at any depth. */
+export interface ThemedStyles {
+  [key: string]: ThemedValue;
+}
+type ThemedValue =
+  | string
+  | number
+  | boolean
+  | null
+  | undefined
+  | ThemedStyles
+  | ((theme: Theme) => string | number | undefined | null);
+
 export function schemeSx(
-  fn: ((theme: Theme) => CSSObject | AnyStyles) | AnyStyles
+  fn: ((theme: Theme) => CSSObject | AnyStyles) | ThemedStyles
 ): (theme: Theme) => CSSObject {
   const wrapped = schemeStyles(({ theme }: { theme: Theme }) =>
-    resolveThemeFns((typeof fn === 'function' ? fn(theme) : fn) as AnyStyles, theme)
+    resolveThemeFns((typeof fn === 'function' ? fn(theme) : fn) as unknown as AnyStyles, theme)
   );
   return (theme: Theme) => wrapped({ theme });
 }
