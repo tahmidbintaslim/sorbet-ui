@@ -1,6 +1,8 @@
 'use client';
 
-import { styled, TextFieldProps } from '@mui/material';
+import { TextFieldProps } from '@mui/material';
+import { styled } from './internal/styled';
+import { schemeSx } from '@sorbet-ui/theme';
 import {
   LocalizationProvider,
   DatePicker as MuiDatePicker,
@@ -17,13 +19,7 @@ import * as React from 'react';
 
 export type DatePickerVariant = 'solid' | 'soft' | 'outlined' | 'ghost' | 'plain';
 export type DatePickerColor =
-  | 'primary'
-  | 'secondary'
-  | 'success'
-  | 'warning'
-  | 'danger'
-  | 'info'
-  | 'neutral';
+  'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
 export type DatePickerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 interface StyledProps {
@@ -116,8 +112,12 @@ const getVariantStyles = (
           backgroundColor: scale.main,
           color: scale.contrastText,
           '& .MuiPickersOutlinedInput-notchedOutline': { borderColor: scale.main },
-          '&:hover .MuiPickersOutlinedInput-notchedOutline': { borderColor: solidActiveShade(scale) },
-          '&.Mui-focused .MuiPickersOutlinedInput-notchedOutline': { borderColor: solidActiveShade(scale) },
+          '&:hover .MuiPickersOutlinedInput-notchedOutline': {
+            borderColor: solidActiveShade(scale),
+          },
+          '&.Mui-focused .MuiPickersOutlinedInput-notchedOutline': {
+            borderColor: solidActiveShade(scale),
+          },
           '& .MuiSvgIcon-root, & .MuiIconButton-root': { color: scale.contrastText },
           '& input::placeholder': { color: scale.contrastText, opacity: 0.85 },
         },
@@ -173,7 +173,10 @@ const getVariantStyles = (
         '& .MuiPickersOutlinedInput-root': {
           '& .MuiPickersOutlinedInput-notchedOutline': { border: 'none' },
           '&:hover .MuiPickersOutlinedInput-notchedOutline': { border: 'none' },
-          '&.Mui-focused .MuiPickersOutlinedInput-notchedOutline': { border: 'none', boxShadow: `0 1px 0 0 ${scale.main}` },
+          '&.Mui-focused .MuiPickersOutlinedInput-notchedOutline': {
+            border: 'none',
+            boxShadow: `0 1px 0 0 ${scale.main}`,
+          },
         },
       };
 
@@ -298,7 +301,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, SorbetDatePickerProps
               ...inputProps,
             } as never,
             popper: {
-              sx: (theme) => {
+              sx: schemeSx((theme) => {
                 const scale = colorScaleForMode(color, theme.palette.mode === 'dark');
                 const selected = {
                   backgroundColor: scale.main,
@@ -321,7 +324,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, SorbetDatePickerProps
                     '&.Mui-selected': selected,
                   },
                 };
-              },
+              }),
             },
           }}
           {...rest}

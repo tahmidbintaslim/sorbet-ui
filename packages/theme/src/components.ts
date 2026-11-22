@@ -1,4 +1,5 @@
 import { alpha, type Components, type Theme } from '@mui/material/styles';
+import { schemeStyles } from './scheme';
 
 /**
  * Component overrides that give unchanged `@mui/material` code the Sorbet look.
@@ -9,7 +10,7 @@ import { alpha, type Components, type Theme } from '@mui/material/styles';
  * mode and keeps the contrast the palette guarantees. Uses only APIs that exist in
  * both MUI v7 and v9.
  */
-export const sorbetComponents: Components<Omit<Theme, 'components'>> = {
+const components: Components<Omit<Theme, 'components'>> = {
   MuiCssBaseline: {
     styleOverrides: {
       body: { WebkitFontSmoothing: 'antialiased', MozOsxFontSmoothing: 'grayscale' },
@@ -28,9 +29,12 @@ export const sorbetComponents: Components<Omit<Theme, 'components'>> = {
         fontWeight: 600,
         borderRadius: theme.shape.borderRadius,
         paddingInline: theme.spacing(2),
-        transition: theme.transitions.create(['background-color', 'border-color', 'box-shadow', 'color'], {
-          duration: theme.transitions.duration.short,
-        }),
+        transition: theme.transitions.create(
+          ['background-color', 'border-color', 'box-shadow', 'color'],
+          {
+            duration: theme.transitions.duration.short,
+          }
+        ),
         '&.Mui-focusVisible': {
           boxShadow: `0 0 0 3px ${alpha(theme.palette.primary.main, 0.35)}`,
         },
@@ -105,7 +109,10 @@ export const sorbetComponents: Components<Omit<Theme, 'components'>> = {
   },
   MuiCardContent: {
     styleOverrides: {
-      root: ({ theme }) => ({ padding: theme.spacing(3), '&:last-child': { paddingBottom: theme.spacing(3) } }),
+      root: ({ theme }) => ({
+        padding: theme.spacing(3),
+        '&:last-child': { paddingBottom: theme.spacing(3) },
+      }),
     },
   },
   MuiAppBar: {
@@ -132,7 +139,9 @@ export const sorbetComponents: Components<Omit<Theme, 'components'>> = {
       paper: ({ theme }) => ({
         border: `1px solid ${theme.palette.divider}`,
         boxShadow:
-          theme.palette.mode === 'dark' ? '0 8px 24px rgba(0, 0, 0, 0.5)' : '0 8px 24px rgba(15, 23, 42, 0.12)',
+          theme.palette.mode === 'dark'
+            ? '0 8px 24px rgba(0, 0, 0, 0.5)'
+            : '0 8px 24px rgba(15, 23, 42, 0.12)',
       }),
     },
   },
@@ -207,3 +216,30 @@ export const sorbetComponents: Components<Omit<Theme, 'components'>> = {
     },
   },
 };
+
+// Every callback override is made scheme-aware: unchanged with a classic light or dark
+// theme, right in both schemes with a CSS-variables theme (see scheme.ts).
+function withSchemes(
+  defs: Components<Omit<Theme, 'components'>>
+): Components<Omit<Theme, 'components'>> {
+  const out: Record<string, unknown> = {};
+  for (const [name, def] of Object.entries(
+    defs as Record<string, { styleOverrides?: Record<string, unknown> }>
+  )) {
+    if (!def?.styleOverrides) {
+      out[name] = def;
+      continue;
+    }
+    const overrides: Record<string, unknown> = {};
+    for (const [slot, style] of Object.entries(def.styleOverrides)) {
+      overrides[slot] =
+        typeof style === 'function'
+          ? schemeStyles(style as Parameters<typeof schemeStyles>[0])
+          : style;
+    }
+    out[name] = { ...def, styleOverrides: overrides };
+  }
+  return out as Components<Omit<Theme, 'components'>>;
+}
+
+export const sorbetComponents = withSchemes(components);

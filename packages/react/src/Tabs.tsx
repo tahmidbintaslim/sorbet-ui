@@ -1,5 +1,5 @@
 import { Box, Tab as MuiTab, Tabs as MuiTabs, TabsProps as MuiTabsProps } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import { colors, colorScaleForMode, radius, transitions, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 

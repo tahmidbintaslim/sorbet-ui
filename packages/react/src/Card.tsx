@@ -7,7 +7,7 @@ import {
   Card as MuiCard,
   CardProps as MuiCardProps,
 } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import { animations, colors, colorScaleForMode, sizing } from '@sorbet-ui/tokens';
 import * as React from 'react';
 
@@ -63,9 +63,14 @@ interface StyledProps {
 
 const StyledCard = styled(MuiCard, {
   shouldForwardProp: (prop) =>
-    !['sorbetVariant', 'sorbetColor', 'sorbetSize', '$clickable', '$loading', '$disableAnimation'].includes(
-      prop as string
-    ),
+    ![
+      'sorbetVariant',
+      'sorbetColor',
+      'sorbetSize',
+      '$clickable',
+      '$loading',
+      '$disableAnimation',
+    ].includes(prop as string),
 })<StyledProps>(({
   theme,
   sorbetVariant,

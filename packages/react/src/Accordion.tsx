@@ -6,7 +6,7 @@ import {
   AccordionSummary as MuiAccordionSummary,
   AccordionSummaryProps as MuiAccordionSummaryProps,
 } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import type { SorbetColor, SorbetSize, SorbetVariant } from '@sorbet-ui/core';
 import {
   borderColors,

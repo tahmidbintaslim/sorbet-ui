@@ -6,7 +6,8 @@ import MuiLinearProgress, {
   LinearProgressProps as MuiLinearProgressProps,
 } from '@mui/material/LinearProgress';
 import Typography from '@mui/material/Typography';
-import { styled, type SxProps, type Theme } from '@mui/material/styles';
+import { type SxProps, type Theme } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import type { SorbetColor, SorbetSize, SorbetVariant } from '@sorbet-ui/core';
 import { calculateProgressState, clampProgress, getProgressAriaProps } from '@sorbet-ui/core';
 import { colors, ColorScale, radius, transitions } from '@sorbet-ui/tokens';
@@ -52,7 +53,10 @@ interface BaseProgressProps {
  * Every progressbar needs an accessible name (WCAG 4.1.2). Use the caller's
  * aria-label / aria-labelledby when given, otherwise a generic one.
  */
-function defaultName(props: { 'aria-label'?: string; 'aria-labelledby'?: string }, indeterminate: boolean) {
+function defaultName(
+  props: { 'aria-label'?: string; 'aria-labelledby'?: string },
+  indeterminate: boolean
+) {
   if (props['aria-label'] || props['aria-labelledby']) return {};
   return { 'aria-label': indeterminate ? 'Loading' : 'Progress' };
 }

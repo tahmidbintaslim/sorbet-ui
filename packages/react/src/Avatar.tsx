@@ -3,7 +3,7 @@ import {
   Avatar as MuiAvatar,
   AvatarProps as MuiAvatarProps,
 } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import { animations, colors, colorScaleForMode, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 

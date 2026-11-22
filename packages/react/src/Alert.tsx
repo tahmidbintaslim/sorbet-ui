@@ -5,7 +5,7 @@ import {
   Alert as MuiAlert,
   AlertProps as MuiAlertProps,
 } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import { animations, colorScaleForMode, sizing, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 import CheckCircleOutlined from '@mui/icons-material/CheckCircleOutlined';
@@ -92,7 +92,14 @@ const StyledAlert = styled(MuiAlert, {
     !['sorbetVariant', 'sorbetColor', 'sorbetSize', '$loading', '$disableAnimation'].includes(
       prop as string
     ),
-})<StyledProps>(({ theme, sorbetVariant, sorbetColor, sorbetSize, $loading, $disableAnimation }) => {
+})<StyledProps>(({
+  theme,
+  sorbetVariant,
+  sorbetColor,
+  sorbetSize,
+  $loading,
+  $disableAnimation,
+}) => {
   const colorScale = getColorScale(sorbetColor, theme.palette.mode === 'dark');
   const sizeStyles = sizeConfig[sorbetSize];
   const isDark = theme.palette.mode === 'dark';
@@ -191,7 +198,10 @@ const LoadingWrapper = styled('span')({
 
 // Default icon per color. Sorbet never passes MUI a `severity`, so without this MUI
 // falls back to its own default (success) and every alert showed a check mark.
-const DEFAULT_ICON: Record<NonNullable<AlertProps['color']>, React.ComponentType<{ fontSize?: 'inherit' }>> = {
+const DEFAULT_ICON: Record<
+  NonNullable<AlertProps['color']>,
+  React.ComponentType<{ fontSize?: 'inherit' }>
+> = {
   primary: InfoOutlined,
   secondary: InfoOutlined,
   neutral: InfoOutlined,
@@ -222,11 +232,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
       if (loading) {
         return (
           <LoadingWrapper>
-            <CircularProgress
-              size={sizeStyles.iconSize - 4}
-              color="inherit"
-              aria-label="Loading"
-            />
+            <CircularProgress size={sizeStyles.iconSize - 4} color="inherit" aria-label="Loading" />
           </LoadingWrapper>
         );
       }

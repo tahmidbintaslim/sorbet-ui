@@ -5,7 +5,8 @@ import {
   Radio as MuiRadio,
   RadioProps as MuiRadioProps,
 } from '@mui/material';
-import { styled, useTheme } from '@mui/material/styles';
+import { styled } from './internal/styled';
+import { schemeSx } from '@sorbet-ui/theme';
 import {
   animations,
   colors,
@@ -64,11 +65,11 @@ interface IconProps {
   size: number;
   dotSize: number;
   variant: SorbetVariant;
-  colorScale: ReturnType<typeof getColorScale>;
+  color: SorbetColor;
   checked?: boolean;
 }
 
-const RadioIcon = ({ size, dotSize, variant, colorScale, checked }: IconProps) => {
+const RadioIcon = ({ size, dotSize, variant, color, checked }: IconProps) => {
   const baseStyles: React.CSSProperties = {
     width: size,
     height: size,
@@ -79,7 +80,8 @@ const RadioIcon = ({ size, dotSize, variant, colorScale, checked }: IconProps) =
     transition: animations.transitions.button,
   };
 
-  const getVariantStyles = (): React.CSSProperties => {
+  // Resolved per color scheme, so it is right in light and dark with a CSS-variables theme.
+  const getVariantStyles = (colorScale: ReturnType<typeof getColorScale>): React.CSSProperties => {
     switch (variant) {
       case 'solid':
         return {
@@ -110,17 +112,22 @@ const RadioIcon = ({ size, dotSize, variant, colorScale, checked }: IconProps) =
     }
   };
 
-  const dotColor = variant === 'solid' && checked ? '#fff' : colorScale.main;
-
   return (
-    <Box sx={{ ...baseStyles, ...getVariantStyles() }}>
+    <Box
+      sx={schemeSx((theme) => {
+        const colorScale = getColorScale(color, theme.palette.mode === 'dark');
+        // The dot is painted in currentColor.
+        const dotColor = variant === 'solid' && checked ? '#fff' : colorScale.main;
+        return { ...baseStyles, ...getVariantStyles(colorScale), color: dotColor };
+      })}
+    >
       {checked && (
         <Box
           sx={{
             width: dotSize,
             height: dotSize,
             borderRadius: '50%',
-            backgroundColor: dotColor,
+            backgroundColor: 'currentColor',
             transition: animations.transitions.scale,
           }}
         />
@@ -191,7 +198,6 @@ export const Radio = React.forwardRef<HTMLButtonElement, RadioProps>(
     },
     ref
   ) => {
-    const theme = useTheme();
     // Naming attributes belong on the <input>, not MUI's wrapper span, so a radio
     // without a visible label can still be named.
     const [legacyInputProps, rest] = takeLegacyInputProps(restProps);
@@ -204,7 +210,6 @@ export const Radio = React.forwardRef<HTMLButtonElement, RadioProps>(
       legacyInputProps,
       slotProps?.input as Parameters<typeof mergeInputSlotProps>[2]
     );
-    const colorScale = getColorScale(color, theme.palette.mode === 'dark');
     const sizeStyles = sizeConfig[size];
 
     const radioElement = (
@@ -223,7 +228,7 @@ export const Radio = React.forwardRef<HTMLButtonElement, RadioProps>(
               size={sizeStyles.radio}
               dotSize={sizeStyles.dot}
               variant={variant}
-              colorScale={colorScale}
+              color={color}
             />
           )
         }
@@ -232,7 +237,7 @@ export const Radio = React.forwardRef<HTMLButtonElement, RadioProps>(
             size={sizeStyles.radio}
             dotSize={sizeStyles.dot}
             variant={variant}
-            colorScale={colorScale}
+            color={color}
             checked
           />
         }

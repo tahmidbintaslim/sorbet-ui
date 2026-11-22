@@ -3,7 +3,7 @@ import StarBorderIcon from '@mui/icons-material/StarBorder';
 import Box from '@mui/material/Box';
 import MuiRating, { RatingProps as MuiRatingProps } from '@mui/material/Rating';
 import Typography from '@mui/material/Typography';
-import { styled } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import type { SorbetColor, SorbetSize, SorbetVariant } from '@sorbet-ui/core';
 import { getDefaultRatingLabel } from '@sorbet-ui/core';
 import { colors, ColorScale, transitions } from '@sorbet-ui/tokens';

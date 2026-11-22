@@ -6,10 +6,16 @@ import {
   Stepper as MuiStepper,
   StepperProps as MuiStepperProps,
 } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { styled } from './internal/styled';
 import type { SorbetColor, SorbetSize, SorbetVariant } from '@sorbet-ui/core';
 import { srOnly } from '@sorbet-ui/core';
-import { colors, colorScaleForMode, textColorsForMode, transitions, typography } from '@sorbet-ui/tokens';
+import {
+  colors,
+  colorScaleForMode,
+  textColorsForMode,
+  transitions,
+  typography,
+} from '@sorbet-ui/tokens';
 import * as React from 'react';
 
 // =============================================================================
@@ -151,7 +157,11 @@ const StyledStepper = styled(MuiStepper, {
 
   // Every text/fill pair below is covered by packages/tokens/src/contrast.test.ts.
   const accentText = isDark ? scale.light : scale.dark;
-  const filled = { backgroundColor: scale.main, color: scale.contrastText, borderColor: scale.main };
+  const filled = {
+    backgroundColor: scale.main,
+    color: scale.contrastText,
+    borderColor: scale.main,
+  };
   const tinted = {
     backgroundColor: isDark ? scale.alpha20 : scale.alpha12,
     color: accentText,
@@ -168,7 +178,11 @@ const StyledStepper = styled(MuiStepper, {
     color: isDark ? neutral[200] : neutral[600],
     borderColor: 'transparent',
   };
-  const errorFilled = { backgroundColor: danger.main, color: danger.contrastText, borderColor: danger.main };
+  const errorFilled = {
+    backgroundColor: danger.main,
+    color: danger.contrastText,
+    borderColor: danger.main,
+  };
 
   const indicator: Record<StepperVariant, Record<IndicatorState, Record<string, string>>> = {
     solid: { active: filled, completed: filled, upcoming: neutralFill, error: errorFilled },
