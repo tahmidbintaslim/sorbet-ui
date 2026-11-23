@@ -19,8 +19,8 @@ Nothing has been published to npm yet. This is the first planned release. Before
 - `@sorbet-ui/tokens`: color scales, spacing, radius, shadows, z-index, breakpoints, typography and animation tokens.
 - `textColorsForMode` in `@sorbet-ui/tokens`: returns `textColors.light` or `textColors.dark` for the current mode.
 - `@sorbet-ui/core`: shared types, variant presets, accessibility helpers and headless state helpers.
-- Storybook with 425 stories, deployed at https://sorbet-ui.vercel.app.
-- 817 unit tests (including WCAG AA checks for every token, theme palette and variant preset pair) and 427 Storybook tests, each run through axe.
+- Storybook with 425 stories, deployed at https://sorbet-ui.vercel.app, and a website with docs, blocks and templates at https://sorbetui.tahmid.space.
+- 913 unit tests (including WCAG AA checks for every token, theme palette and variant preset pair) and 427 Storybook tests, each run through axe.
 
 ### Changed
 

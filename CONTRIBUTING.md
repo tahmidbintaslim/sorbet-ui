@@ -1,6 +1,6 @@
 # 🌞 Contributing to Sorbet UI
 
-Thank you for helping with Sorbet UI, a set of React components built on Material UI v7. Bug reports, tests, docs and new components are all welcome.
+Thank you for helping with Sorbet UI, a set of React components built on Material UI v7 or v9. Bug reports, tests, docs and new components are all welcome.
 
 This document explains how to set up the repo, make a change and open a pull request.
 

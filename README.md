@@ -3,12 +3,16 @@
 React components built on Material UI v7 or v9, with one `variant`, `color` and `size` API across 30 components, plus design tokens and light and dark themes.
 
 [![CI](https://github.com/tahmidbintaslim/sorbet-ui/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/tahmidbintaslim/sorbet-ui/actions/workflows/test.yml)
+[![Website](https://img.shields.io/badge/docs-sorbetui.tahmid.space-ec4899)](https://sorbetui.tahmid.space)
 [![Storybook](https://img.shields.io/badge/Storybook-live-FF4785?logo=storybook&logoColor=white)](https://sorbet-ui.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Live demo: [Storybook](https://sorbet-ui.vercel.app)**. Every component with live controls, 425 stories in all, deployed from `main` on Vercel.
+**Website: [sorbetui.tahmid.space](https://sorbetui.tahmid.space)**. Docs, live playgrounds, 54 copy-paste blocks, free templates and a demo app.
+**Storybook: [sorbet-ui.vercel.app](https://sorbet-ui.vercel.app)**. Every component with live controls, 425 stories in all.
 
-**Status: in development.** Nothing has been published to npm. The packages were numbered 1.0.0 on `main` before any release; the readiness pass lowered every package to 0.1.0, which is still unreleased. To try it today, run it from source (see [Getting started](#getting-started)).
+Both deploy from `main` on Vercel.
+
+**Status: 0.1.0 is ready to release but not on npm yet.** To try it today, copy a block or the theme from the [website](https://sorbetui.tahmid.space) or run it from source (see [Getting started](#getting-started)).
 
 ![Button in all 7 colors and 7 variants, light theme on the left and dark theme on the right](docs/images/buttons-light-dark.png)
 
@@ -52,10 +56,11 @@ Sorbet UI is a good fit if you already use Material UI and MUI X and want soft, 
 
 - 30 components, from Button and TextField to Table, DatePicker and Autocomplete, each with the variant, color and size props above.
 - `@sorbet-ui/tokens`: 7 color scales with alpha steps, spacing, radius, shadows, z-index, breakpoints, typography and animations, as plain TypeScript objects.
-- `@sorbet-ui/theme`: `lightTheme` and `darkTheme`, built with MUI `createTheme` from those tokens.
-- Dark mode: 28 of the 30 components read the MUI palette mode and switch to lighter shades under `darkTheme`. Progress and Rating use the same shades in both modes.
+- `@sorbet-ui/theme`: `lightTheme` and `darkTheme`, built with MUI `createTheme` from those tokens, and `createSorbetTheme()`, one theme with both color schemes as CSS variables.
+- Dark mode with no flash: with `createSorbetTheme()`, server-rendered HTML is right in light and dark from the first paint, and switching changes an attribute instead of re-rendering. Every component resolves its colors per scheme.
+- Stock MUI restyled: the theme also styles plain `@mui/material` components, so an existing app changes look without code changes.
 - ESM and CommonJS builds with TypeScript types for every published package; `@sorbet-ui/react` starts with a `"use client"` directive.
-- 817 unit tests (Vitest, Testing Library, jest-axe in eight files) and 427 Storybook tests that run as browser tests in Chromium, each checked with axe.
+- 913 unit tests (Vitest, Testing Library, jest-axe) and 427 Storybook tests that run as browser tests in Chromium, each checked with axe, in light and dark and with both theme engines.
 
 ## Screenshots
 
@@ -73,12 +78,12 @@ The Button image at the top comes from the [Button colors story](https://sorbet-
 
 ## Packages
 
-The npm packages use the `@sorbet-ui` scope. The npm org `sorbet-ui` exists; publishing needs an `NPM_TOKEN` from one of its members.
+The npm packages use the `@sorbet-ui` scope.
 
-| Package           | Contents                                                                                                       |
-| ----------------- | -------------------------------------------------------------------------------------------------------------- |
+| Package             | Contents                                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `@sorbet-ui/react`  | The 30 components                                                                                              |
-| `@sorbet-ui/theme`  | `lightTheme` and `darkTheme` (MUI `createTheme`) built from the tokens                                         |
+| `@sorbet-ui/theme`  | `lightTheme`, `darkTheme` and `createSorbetTheme()` (CSS variables, both schemes), built from the tokens       |
 | `@sorbet-ui/tokens` | Colors (7 scales with alpha steps), spacing, radius, shadows, z-index, breakpoints, typography and animations  |
 | `@sorbet-ui/core`   | Shared types, variant presets, accessibility helpers and headless state helpers (Progress and Rating use them) |
 
@@ -92,6 +97,12 @@ Once 0.1.0 is published:
 npm install @sorbet-ui/react @sorbet-ui/theme \
   @mui/material @mui/icons-material @mui/x-date-pickers \
   @emotion/react @emotion/styled dayjs
+```
+
+Or add a `SorbetProvider` (the theme in light, dark or system mode) to an existing project with the shadcn CLI. It installs `@sorbet-ui/theme`, so it also needs 0.1.0 on npm:
+
+```bash
+npx shadcn@latest add https://sorbetui.tahmid.space/r/theme.json
 ```
 
 Material UI, MUI X Date Pickers, Emotion and dayjs are peer dependencies, so your app keeps a single copy of each. `@sorbet-ui/react` needs React 19 and either Material UI 7 with MUI X Date Pickers 8, or Material UI 9 with MUI X Date Pickers 9 (CI tests both). `@sorbet-ui/theme` works with React 18 or 19.
@@ -123,7 +134,20 @@ export function App() {
 }
 ```
 
-Use `darkTheme` for dark mode. More examples are in [DOCUMENTATION.md](DOCUMENTATION.md) and in the [Storybook](https://sorbet-ui.vercel.app).
+Use `darkTheme` for dark mode. For both schemes in one theme, with no flash on load, use CSS variables:
+
+```tsx
+import { ThemeProvider } from '@mui/material/styles';
+import { createSorbetTheme } from '@sorbet-ui/theme';
+
+const theme = createSorbetTheme({ colorSchemeSelector: 'data-mode' });
+
+<ThemeProvider theme={theme} defaultMode="system">
+  {/* app */}
+</ThemeProvider>;
+```
+
+Add MUI's `InitColorSchemeScript` (same `attribute`) to the page so the saved mode applies before paint. Guides for Next.js, React Router, dark mode and theming are on the [website](https://sorbetui.tahmid.space/docs/theming); more examples are in [DOCUMENTATION.md](DOCUMENTATION.md) and the [Storybook](https://sorbet-ui.vercel.app).
 
 ### Next.js App Router
 
@@ -196,15 +220,15 @@ All components take the 5 sizes and the 7 colors above. Drawer uses `color` as a
 
 ## Tech stack
 
-| Area          | Tools                                                                                         |
-| ------------- | --------------------------------------------------------------------------------------------- |
-| Components    | React 19, Material UI 7 or 9, MUI X Date Pickers 8 or 9, Emotion, dayjs                       |
-| Language      | TypeScript 5.9                                                                                |
-| Build         | tsup (ESM, CommonJS and `.d.ts`), Turborepo 2, pnpm 10 workspaces                             |
-| Docs and demo | Storybook 10 (React + Vite) with the a11y, docs, themes and Vitest addons                     |
-| Tests         | Vitest 4 (jsdom and browser mode), Testing Library, jest-axe, Playwright Chromium             |
-| Quality       | ESLint 9 with typescript-eslint, Prettier                                                     |
-| Delivery      | GitHub Actions, Vercel (Storybook hosting), Chromatic (visual review), Changesets, Dependabot |
+| Area          | Tools                                                                                             |
+| ------------- | ------------------------------------------------------------------------------------------------- |
+| Components    | React 19, Material UI 7 or 9, MUI X Date Pickers 8 or 9, Emotion, dayjs                           |
+| Language      | TypeScript 5.9                                                                                    |
+| Build         | tsup (ESM, CommonJS and `.d.ts`), Turborepo 2, pnpm 10 workspaces                                 |
+| Docs and demo | Storybook 10 (React + Vite) with the a11y, docs, themes and Vitest addons                         |
+| Tests         | Vitest 4 (jsdom and browser mode), Testing Library, jest-axe, Playwright Chromium                 |
+| Quality       | ESLint 9 with typescript-eslint, Prettier                                                         |
+| Delivery      | GitHub Actions, Vercel (website and Storybook), Chromatic (visual review), Changesets, Dependabot |
 
 ## Architecture
 
@@ -250,29 +274,29 @@ pnpm install --frozen-lockfile
 
 pnpm build:packages      # build tokens, theme, core and react (tsup)
 pnpm storybook:dev       # Storybook on http://localhost:6006
-pnpm web:dev             # demo page on http://localhost:3000
+pnpm web:dev             # website on http://localhost:3000
 
 pnpm lint
 pnpm type-check
-pnpm test:ci             # 505 unit tests
+pnpm test:ci             # 913 unit tests
 pnpm test:storybook:ci   # 427 Storybook tests in headless Chromium
-pnpm build               # packages, Storybook and the web demo
+pnpm build               # packages, Storybook and the website
 ```
 
-Workspace packages resolve to their `dist/` folders, so run `pnpm build:packages` before the tests, Storybook or the demo page.
+Workspace packages resolve to their `dist/` folders, so run `pnpm build:packages` before the tests, Storybook or the website.
 
 No environment variables are needed to install, build or test. The optional ones:
 
 | Variable                  | Used by                                | Purpose                                                                        |
 | ------------------------- | -------------------------------------- | ------------------------------------------------------------------------------ |
 | `SB_URL`                  | `apps/docs/vitest.config.ts`           | Storybook URL used in links in the story test output. Default `localhost:6006` |
-| `STORYBOOK_URL`           | `scripts/check-deployed-storybook.mjs` | URL the deploy check tests. Default `https://sorbet-ui.vercel.app`          |
+| `STORYBOOK_URL`           | `scripts/check-deployed-storybook.mjs` | URL the deploy check tests. Default `https://sorbet-ui.vercel.app`             |
 | `CHROMATIC_PROJECT_TOKEN` | `test.yml` (repository secret)         | Publishes Storybook to Chromatic. Without it the step fails but CI passes      |
 | `NPM_TOKEN`               | `publish.yml` (repository secret)      | Publishes the packages to npm on a GitHub release                              |
 
 ## Tests
 
-- 817 unit tests in 35 files (Vitest, Testing Library, jsdom), including the component tests, light/dark rendering of components and the core variant helpers, a CommonJS `require()` check of the built bundle (skipped until `pnpm build:packages` has run), and 212 contrast checks for the tokens.
+- 913 unit tests in 36 files (Vitest, Testing Library, jsdom), including the component tests, light/dark rendering of components and the core variant helpers, a CommonJS `require()` check of the built bundle (skipped until `pnpm build:packages` has run), and 212 contrast checks for the tokens.
 - 427 Storybook tests, each run in headless Chromium through Vitest browser mode with axe (any WCAG A/AA violation fails), including 144 interaction (`play`) functions.
 - The docs site (`apps/web`) has a Playwright suite that runs axe on every page in light and dark.
 - The CI workflow (`.github/workflows/test.yml`) runs lint, type-check, both test suites and a full build on every push and pull request to `main`. See [TESTING_GUIDE.md](TESTING_GUIDE.md) for the other workflows.
@@ -280,7 +304,7 @@ No environment variables are needed to install, build or test. The optional ones
 ## Deployment
 
 - **Storybook**: Vercel's GitHub integration builds every push with the settings in `vercel.json` (`turbo run build --filter=docs`, output `apps/docs/storybook-static`). `main` deploys to production at https://sorbet-ui.vercel.app; pull requests get preview deployments, which sit behind Vercel Authentication. After each production deployment, `.github/workflows/storybook-deploy-check.yml` checks that the public URL serves every component.
-- **Website**: the `sorbet-ui-web` Vercel project builds `apps/web` (settings in `apps/web/vercel.json`: a Next.js static export served with clean URLs) and deploys `main` to https://sorbet-ui-web.vercel.app.
+- **Website**: the `sorbet-ui-web` Vercel project builds `apps/web` (settings in `apps/web/vercel.json`: a Next.js static export served with clean URLs) and deploys `main` to https://sorbetui.tahmid.space (also reachable at sorbet-ui-web.vercel.app).
 - Both projects skip a build when `turbo-ignore` finds that neither the app nor its workspace dependencies changed.
 - **Visual review**: the CI workflow publishes Storybook to Chromatic on pushes to `main` and on pull requests from this repo, using the `CHROMATIC_PROJECT_TOKEN` secret.
 - **npm**: `.github/workflows/publish.yml` publishes the public packages when the maintainer publishes a GitHub release tagged `v<version>`. It has not run yet; see [TESTING_GUIDE.md](TESTING_GUIDE.md#releasing).
@@ -296,17 +320,16 @@ sorbet-ui/
 │   ├── react/       Components, unit tests and stories
 │   ├── theme/       MUI light and dark themes
 │   ├── tokens/      Design tokens and the contrast test
-│   ├── core/        Shared types and helpers
-│   └── icons/       Empty placeholder
-├── scripts/         Deployed Storybook check
+│   └── core/        Shared types and helpers
+├── scripts/         Deployed Storybook check and Vercel build skip
 ├── docs/images/     README screenshots
 └── .github/         CI, release and Dependabot config
 ```
 
 ## Known gaps and next steps
 
-- Not published to npm yet. The first release needs the `NPM_TOKEN` secret (the `sorbet-ui` npm org exists).
-- No screen reader testing yet (see [Accessibility](#accessibility)).
+- Not published to npm yet. The first release runs from a GitHub release tagged `v0.1.0` and needs an `NPM_TOKEN` secret with publish rights for the `@sorbet-ui` scope.
+- No testing with a real screen reader yet (see [Accessibility](#accessibility)).
 
 ## Contributing
 

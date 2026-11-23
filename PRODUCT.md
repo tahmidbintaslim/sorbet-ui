@@ -7,17 +7,17 @@
 web
 
 ## Users
-Primary: product teams maintaining existing MUI (Material UI v7) apps — dashboards, admin panels, internal tools. Their app works but looks dated or "default Material", and a rewrite to Tailwind/shadcn is not on the table. They evaluate by installing the theme, swapping a few components, and checking nothing breaks.
+Primary: product teams maintaining existing MUI (Material UI v7 or v9) apps — dashboards, admin panels, internal tools. Their app works but looks dated or "default Material", and a rewrite to Tailwind/shadcn is not on the table. They evaluate by installing the theme, swapping a few components, and checking nothing breaks.
 
 ## Product Purpose
-Sorbet UI is a free, open-source design layer for MUI v7: tokens, a theme, and restyled components (`@sorbet-ui/tokens`, `@sorbet-ui/theme`, `@sorbet-ui/react`) with extra variants (solid, soft, outlined, ghost, plain; Button also has dash and link), sizes (xs–xl), and accessible dark mode. Success over the next three months is open-source growth: npm installs, GitHub stars, outside contributors. Paid Pro templates may follow after traction; nothing is sold today, and the site marks Pro as "coming soon".
+Sorbet UI is a free, open-source design layer for MUI v7 and v9: tokens, a theme, and restyled components (`@sorbet-ui/tokens`, `@sorbet-ui/theme`, `@sorbet-ui/react`) with extra variants (solid, soft, outlined, ghost, plain; Button also has dash and link), sizes (xs–xl), and accessible dark mode. Success over the next three months is open-source growth: npm installs, GitHub stars, outside contributors. Paid Pro templates may follow after traction; nothing is sold today, and the site marks Pro as "coming soon".
 
 ## Positioning
 A drop-in modern skin for MUI, not a new component library. Teams keep MUI's API, accessibility, and ecosystem (DataGrid, DatePickers) and get a softer, current look. MUI's own Joy UI is in maintenance; Sorbet fills that gap on top of Material UI itself.
 
 ## Operating Context
 - pnpm + Turborepo monorepo; packages `@sorbet-ui/{tokens,core,theme,react}` (icons is private).
-- Consumers use Vite or Next.js with Emotion; MUI v7 is a peer dependency.
+- Consumers use Vite or Next.js with Emotion; MUI v7 or v9 is a peer dependency.
 - Two Vercel projects: `sorbet-ui` serves Storybook (`apps/docs`, sorbet-ui.vercel.app); `sorbet-ui-web` serves the website (`apps/web`, a Next.js static export: landing, docs, blocks, templates, demo).
 - Storybook exposes an MCP server (`@storybook/addon-mcp`) for coding agents; Chromatic runs visual and accessibility checks in CI.
 - npm org `sorbet-ui` exists; first publish (0.1.0) waits on the owner's explicit go-ahead.
