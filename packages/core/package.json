@@ -2,7 +2,7 @@
   "name": "@sorbet-ui/core",
   "version": "0.1.0",
   "description": "Shared types, variant presets, accessibility helpers and headless state helpers for Sorbet UI.",
-  "homepage": "https://github.com/tahmidbintaslim/sorbet-ui#readme",
+  "homepage": "https://sorbetui.tahmid.space",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tahmidbintaslim/sorbet-ui.git",

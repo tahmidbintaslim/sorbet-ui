@@ -2,7 +2,7 @@
   "name": "@sorbet-ui/theme",
   "version": "0.1.0",
   "description": "Light and dark Material UI themes built from the Sorbet UI tokens.",
-  "homepage": "https://github.com/tahmidbintaslim/sorbet-ui#readme",
+  "homepage": "https://sorbetui.tahmid.space",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tahmidbintaslim/sorbet-ui.git",
