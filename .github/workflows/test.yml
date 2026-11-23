@@ -256,6 +256,8 @@ jobs:
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           storybookBuildDir: ./apps/docs/storybook-static
+          storybookBaseDir: apps/docs
+          storybookConfigDir: apps/docs/.storybook
           onlyChanged: true
           exitZeroOnChanges: true
           exitOnceUploaded: true
