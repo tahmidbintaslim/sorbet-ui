@@ -63,7 +63,10 @@
     "storybook:build": "pnpm --filter=docs storybook:build",
     "storybook:dev": "pnpm --filter=docs storybook",
     "clean": "turbo run clean && rm -rf node_modules pnpm-lock.yaml",
-    "web:e2e": "pnpm --filter=web test:e2e"
+    "web:e2e": "pnpm --filter=web test:e2e",
+    "changeset": "changeset",
+    "version-packages": "changeset version && pnpm install --lockfile-only",
+    "release": "pnpm build:packages && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.8",
