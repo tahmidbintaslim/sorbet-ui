@@ -16,7 +16,7 @@ Sorbet UI is a free, open-source design layer for MUI v7 and v9: tokens, a theme
 A drop-in modern skin for MUI, not a new component library. Teams keep MUI's API, accessibility, and ecosystem (DataGrid, DatePickers) and get a softer, current look. MUI's own Joy UI is in maintenance; Sorbet fills that gap on top of Material UI itself.
 
 ## Operating Context
-- pnpm + Turborepo monorepo; packages `@sorbet-ui/{tokens,core,theme,react}` (icons is private).
+- pnpm + Turborepo monorepo; packages `@sorbet-ui/{tokens,core,theme,react}`.
 - Consumers use Vite or Next.js with Emotion; MUI v7 or v9 is a peer dependency.
 - Two Vercel projects: `sorbet-ui` serves Storybook (`apps/docs`, sorbet-ui.vercel.app); `sorbet-ui-web` serves the website (`apps/web`, a Next.js static export: landing, docs, blocks, templates, demo).
 - Storybook exposes an MCP server (`@storybook/addon-mcp`) for coding agents; Chromatic runs visual and accessibility checks in CI.
@@ -24,7 +24,7 @@ A drop-in modern skin for MUI, not a new component library. Teams keep MUI's API
 
 ## Capabilities and Constraints
 - 30 components: Accordion, Alert, Autocomplete, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, Chip, DatePicker, Dialog, Drawer, Menu, Pagination, Popover, Progress, Radio, Rating, Select, Skeleton, Slider, Snackbar, Stepper, Switch, Table, Tabs, TextField, ToggleButtonGroup, Tooltip — each with stories and tests.
-- 54 copy-paste blocks across 16 categories, 6 free page templates, and a working admin demo on the website.
+- 54 copy-paste blocks across 18 categories, 8 free page templates, and a working admin demo on the website.
 - Must stay API-compatible with MUI props where it wraps them.
 - Undecided: further v1 gap components (e.g. app shell). Accordion, Menu, Stepper and Skeleton were added on the owner's approval.
 
