@@ -112,7 +112,8 @@ describe('Accordion', () => {
         unmount();
       }
     }
-  });
+    // 25 full renders: ~2.6s alone, past the 5s default when the whole suite runs in parallel.
+  }, 15_000);
 
   it('disables the summary button', () => {
     render(<Item disabled />);
