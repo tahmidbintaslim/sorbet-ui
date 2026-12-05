@@ -87,11 +87,11 @@ When `SB_URL` is set, failure messages link to that deployed Storybook instead o
 | ---------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------- |
 | `test.yml`                   | Push and pull request to `main`                      | lint and type-check, unit tests, Storybook tests, build, Chromatic (optional) |
 | `storybook-deploy-check.yml` | Successful Production deployment, weekly, or by hand | Checks that the public Storybook serves every component                       |
-| `publish.yml`                | A published GitHub release                           | Build, type-check, unit tests, then `pnpm publish` of the public packages     |
+| `release.yml`                | Push to `main`, or run by hand                       | Opens the Version Packages PR, or publishes unreleased versions to npm        |
 
 Vercel builds and deploys the Storybook from `vercel.json`; no workflow deploys it. `storybook-deploy-check.yml` runs `node scripts/check-deployed-storybook.mjs`, which you can also run locally. Dependabot (`.github/dependabot.yml`) opens grouped npm and GitHub Actions updates every Monday, 14 days after a release at the earliest; it does not propose npm major versions.
 
-Every `test.yml` and `publish.yml` job installs with `pnpm install --frozen-lockfile` on Node 22, and builds the packages before it runs tests. The Chromatic step does not fail the run when the `CHROMATIC_PROJECT_TOKEN` secret is not set.
+Every `test.yml` and `release.yml` job installs with `pnpm install --frozen-lockfile` on Node 22, and builds the packages before it runs tests. The Chromatic job builds Storybook with `--stats-json` so TurboSnap tests only the stories a change affects; it needs the `CHROMATIC_PROJECT_TOKEN` secret and is skipped on forks and Dependabot pull requests.
 
 To run the same checks locally:
 
@@ -107,16 +107,13 @@ pnpm build
 
 ## Releasing
 
-Only the maintainer releases, and a push never publishes anything.
+Releases use [Changesets](https://github.com/changesets/changesets), like most open-source UI libraries.
 
-1. Each change that should ship adds a changeset (`pnpm changeset`).
-2. The maintainer runs `pnpm changeset version`, which bumps the package versions and writes their changelogs, and merges that to `main`.
-3. The maintainer publishes a GitHub release whose tag is `v<version>` (for example `v0.1.0`).
-4. `publish.yml` checks that the tag matches every public package version, builds and tests, then publishes to npm with the `NPM_TOKEN` repository secret. It stops before publishing if the secret is missing.
+1. Each pull request that changes a published package adds a changeset (`pnpm changeset`): which packages, patch / minor / major, and a line for the changelog.
+2. On every push to `main`, `release.yml` opens or updates a **Version Packages** pull request that bumps the versions and writes each package's `CHANGELOG.md`.
+3. Merging that pull request runs `release.yml` again. It builds, type-checks and tests, then `changeset publish` publishes every package whose version is not on npm yet, with npm provenance, tags the commit (`@sorbet-ui/react@0.2.0`) and creates a GitHub release per package.
 
-The public packages were numbered 1.0.0 before anything was published; the readiness pass lowered them to 0.1.0. So the first release skips steps 1 and 2: publish a release tagged `v0.1.0`.
-
-Before the first publish, add an `NPM_TOKEN` from a member of the `sorbet-ui` npm org (the `@sorbet-ui` scope).
+Secrets: `NPM_TOKEN` (publish rights for the `@sorbet-ui` scope) and, optionally, `PAT`, so the Version Packages pull request also runs CI.
 
 Private packages (`docs`, `web`) are never versioned or published.
 

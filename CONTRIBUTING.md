@@ -379,7 +379,7 @@ git commit -m "test(select): add dropdown interaction tests"
 
 ### After Merge
 
-Your changes ship in the next release. The maintainer versions the packages with Changesets and publishes them to npm by creating a GitHub release; a merge or push never publishes on its own.
+Your changes ship in the next release. Add a changeset (`pnpm changeset`) to any pull request that changes a published package. The release workflow collects changesets into a Version Packages pull request, and merging it publishes to npm.
 
 ---
 

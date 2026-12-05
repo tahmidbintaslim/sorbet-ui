@@ -6,7 +6,7 @@
 # - @sorbet-ui/react type check and unit tests against MUI v7 (the lockfile pins v9)
 # - Storybook component tests (Vitest browser mode, Chromium)
 # - Build of every package and app
-# - Visual review on Chromatic (does not fail the run when CHROMATIC_PROJECT_TOKEN is not set)
+# - Visual review on Chromatic (needs the CHROMATIC_PROJECT_TOKEN secret)
 #
 # pnpm/action-setup reads the pnpm version from "packageManager" in package.json.
 # Workspace packages resolve to their dist/ builds, so every job that imports them
@@ -223,8 +223,8 @@ jobs:
     name: Visual Tests (Chromatic)
     runs-on: ubuntu-latest
     needs: [unit-tests, storybook-tests]
-    # Only run on main branch or PRs (skip forks for security)
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    # Skip forks and Dependabot: neither gets repository secrets.
+    if: github.actor != 'dependabot[bot]' && (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository))
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -244,18 +244,23 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
+      # Build the packages, then Storybook with a stats file: Chromatic's TurboSnap
+      # (onlyChanged) needs preview-stats.json to test only the stories a change affects.
       - name: Build Storybook
-        run: pnpm turbo run build --filter=docs
+        run: |
+          pnpm build:packages
+          pnpm --filter=docs exec storybook build --stats-json
 
       - name: Publish to Chromatic
         uses: chromaui/action@f305ef908327aee3b80b0e6b3bbb60a742eaa049 # v18.13.6
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           storybookBuildDir: ./apps/docs/storybook-static
+          storybookBaseDir: apps/docs
+          storybookConfigDir: apps/docs/.storybook
           onlyChanged: true
           exitZeroOnChanges: true
           exitOnceUploaded: true
-        continue-on-error: true # Don't fail CI if Chromatic is not configured
 
   site-e2e:
     name: Site E2E

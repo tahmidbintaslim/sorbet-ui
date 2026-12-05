@@ -9,6 +9,7 @@ React components built on Material UI v7 or v9, with one `variant`, `color` and 
 
 **Website: [sorbetui.tahmid.space](https://sorbetui.tahmid.space)**. Docs, live playgrounds, 54 copy-paste blocks, free templates and a demo app.
 **Storybook: [sorbet-ui.vercel.app](https://sorbet-ui.vercel.app)**. Every component with live controls, 425 stories in all.
+**Figma: [Sorbet UI design system](https://www.figma.com/design/JdYLF3RT16hzJxiSuRr6Ql/Sorbet-UI-%E2%80%94-Design-System)**. Tokens, variants and components to match the code.
 
 Both deploy from `main` on Vercel.
 
@@ -291,8 +292,8 @@ No environment variables are needed to install, build or test. The optional ones
 | ------------------------- | -------------------------------------- | ------------------------------------------------------------------------------ |
 | `SB_URL`                  | `apps/docs/vitest.config.ts`           | Storybook URL used in links in the story test output. Default `localhost:6006` |
 | `STORYBOOK_URL`           | `scripts/check-deployed-storybook.mjs` | URL the deploy check tests. Default `https://sorbet-ui.vercel.app`             |
-| `CHROMATIC_PROJECT_TOKEN` | `test.yml` (repository secret)         | Publishes Storybook to Chromatic. Without it the step fails but CI passes      |
-| `NPM_TOKEN`               | `publish.yml` (repository secret)      | Publishes the packages to npm on a GitHub release                              |
+| `CHROMATIC_PROJECT_TOKEN` | `test.yml` (repository secret)         | Publishes Storybook to Chromatic for visual review                             |
+| `NPM_TOKEN`               | `release.yml` (repository secret)      | Publishes the packages to npm                                                  |
 
 ## Tests
 
@@ -307,7 +308,7 @@ No environment variables are needed to install, build or test. The optional ones
 - **Website**: the `sorbet-ui-web` Vercel project builds `apps/web` (settings in `apps/web/vercel.json`: a Next.js static export served with clean URLs) and deploys `main` to https://sorbetui.tahmid.space (also reachable at sorbet-ui-web.vercel.app).
 - Both projects skip a build when `turbo-ignore` finds that neither the app nor its workspace dependencies changed.
 - **Visual review**: the CI workflow publishes Storybook to Chromatic on pushes to `main` and on pull requests from this repo, using the `CHROMATIC_PROJECT_TOKEN` secret.
-- **npm**: `.github/workflows/publish.yml` publishes the public packages when the maintainer publishes a GitHub release tagged `v<version>`. It has not run yet; see [TESTING_GUIDE.md](TESTING_GUIDE.md#releasing).
+- **npm**: Changesets. `.github/workflows/release.yml` opens a Version Packages pull request from the pending changesets; merging it publishes the new versions with provenance and creates GitHub releases. See [TESTING_GUIDE.md](TESTING_GUIDE.md#releasing).
 
 ## Project structure
 
