@@ -62,10 +62,10 @@
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@mui/material": "^9.5.0",
-    "@storybook/addon-docs": "^10.6.3",
-    "@storybook/addon-links": "^10.6.3",
+    "@storybook/addon-docs": "^10.6.8",
+    "@storybook/addon-links": "^10.6.8",
     "@types/react": "^19.2.7",
-    "eslint-plugin-storybook": "^10.6.3",
+    "eslint-plugin-storybook": "^10.6.8",
     "typescript": "^5.9.3"
   }
 }
