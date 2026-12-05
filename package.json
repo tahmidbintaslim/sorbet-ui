@@ -88,7 +88,7 @@
     "jsdom": "^27.4.0",
     "playwright": "^1.57.0",
     "prettier": "^3.8.1",
-    "storybook": "^10.6.3",
+    "storybook": "^10.6.8",
     "tsup": "^8.5.1",
     "turbo": "^2.7.5",
     "typescript": "^5.9.3",
