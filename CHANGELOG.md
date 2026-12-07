@@ -4,9 +4,9 @@ All notable changes to Sorbet UI are recorded here. The format follows [Keep a C
 
 Once releases start, Changesets also writes a `CHANGELOG.md` inside each published package.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-07
 
-Nothing has been published to npm yet. This is the first planned release. Before it, every package was numbered 1.0.0 without ever being published; this version lowers them all to 0.1.0.
+The first release on npm: `@sorbet-ui/react`, `@sorbet-ui/theme`, `@sorbet-ui/tokens` and `@sorbet-ui/core`. Before it, every package was numbered 1.0.0 without ever being published; this version lowers them all to 0.1.0.
 
 ### Added
 

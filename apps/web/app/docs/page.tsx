@@ -158,17 +158,16 @@ export default function Introduction() {
         <p>Pick something else when:</p>
         <ul>
           <li>You do not use MUI. A library built for your stack will serve you better.</li>
-          <li>You need a stable, published release today. See the status below.</li>
+          <li>You need a long-stable 1.0 API today. See the status below.</li>
           <li>You need a Material Design look. Stock MUI already does that well.</li>
         </ul>
       </Section>
 
       <Section id="status" title="Project status">
-        <Alert variant="soft" color="warning" data-testid="intro-status">
-          <AlertTitle>Pre-release</AlertTitle>
-          Version 0.1.0 is not on npm yet. To try Sorbet UI today, build the packages from source and
-          install the tarballs, as shown in <Link href="/docs/installation" color="inherit" sx={{ fontWeight: 600 }}>Installation</Link>. APIs can
-          still change before the first release.
+        <Alert variant="soft" color="info" data-testid="intro-status">
+          <AlertTitle>Version 0.1.0</AlertTitle>
+          The first release is on npm; see <Link href="/docs/installation" color="inherit" sx={{ fontWeight: 600 }}>Installation</Link>. While the version is 0.x,
+          minor releases can change APIs; the changelog says what changed and how to update.
         </Alert>
       </Section>
     </GuidePage>
