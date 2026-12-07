@@ -9,6 +9,13 @@ export const SITE = {
   npm: 'https://www.npmjs.com/package/@sorbet-ui/react',
 } as const;
 
+// GitHub issue forms on the default branch in .github/ISSUE_TEMPLATE.
+export const ISSUE_FORM_LINKS = {
+  bug: `${SITE.github}/issues/new?template=bug_report.yml`,
+  feature: `${SITE.github}/issues/new?template=feature_request.yml`,
+  question: `${SITE.github}/issues/new?template=question.yml`,
+} as const;
+
 // localStorage key for the visitor's color mode (read before paint in app/layout.tsx).
 export const COLOR_MODE_KEY = 'sorbet-color-mode';
 /** The <html> attribute that selects the color scheme (CSS variables theme). */

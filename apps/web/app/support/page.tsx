@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Box, Container, Link, Typography } from '@mui/material';
 import CheckCircle from '@mui/icons-material/CheckCircleOutlineOutlined';
 import { pageMeta } from '@/lib/seo';
-import { SITE } from '@/lib/site';
+import { ISSUE_FORM_LINKS, SITE } from '@/lib/site';
 import { scoop, type Scoop } from '@/lib/scoops';
 import { SECTION_FLAVOR } from '@/lib/sections';
 import PageHeader from '@/components/fun/PageHeader';
@@ -20,11 +20,7 @@ export const metadata: Metadata = pageMeta({
 
 const GH = SITE.github;
 
-// Issue templates in .github/ISSUE_TEMPLATE; `?template=` opens the right one.
 const SUPPORT_LINKS = {
-  bug: `${GH}/issues/new?template=bug_report.md`,
-  feature: `${GH}/issues/new?template=feature_request.md`,
-  question: `${GH}/issues/new?labels=question`,
   security: `${GH}/security/advisories/new`,
   securityPolicy: `${GH}/blob/main/SECURITY.md`,
   issues: `${GH}/issues?q=is%3Aissue`,
@@ -33,9 +29,9 @@ const SUPPORT_LINKS = {
 const CARDS: { href: string; title: string; description: string; flavor: Scoop; icon: HelpIcon; testId: string }[] = [
   { href: '/docs', title: 'Read the docs', description: 'Install, theme and customize, step by step.', flavor: 'success', icon: 'docs', testId: 'help-docs' },
   { href: '/docs/faq', title: 'FAQ', description: 'Short answers about npm, versions, SSR, theming and the license.', flavor: 'info', icon: 'faq', testId: 'help-faq' },
-  { href: SUPPORT_LINKS.bug, title: 'Report a bug', description: 'Open the bug report template on GitHub.', flavor: 'danger', icon: 'bug', testId: 'help-bug' },
-  { href: SUPPORT_LINKS.feature, title: 'Request a feature', description: 'Suggest a component, prop or improvement.', flavor: 'warning', icon: 'idea', testId: 'help-feature' },
-  { href: SUPPORT_LINKS.question, title: 'Ask a question', description: 'Open a GitHub issue with your question.', flavor: 'primary', icon: 'question', testId: 'help-question' },
+  { href: ISSUE_FORM_LINKS.bug, title: 'Report a bug', description: 'Open the bug report template on GitHub.', flavor: 'danger', icon: 'bug', testId: 'help-bug' },
+  { href: ISSUE_FORM_LINKS.feature, title: 'Request a feature', description: 'Suggest a component, prop or improvement.', flavor: 'warning', icon: 'idea', testId: 'help-feature' },
+  { href: ISSUE_FORM_LINKS.question, title: 'Ask a question', description: 'Open the question form on GitHub.', flavor: 'primary', icon: 'question', testId: 'help-question' },
   { href: SUPPORT_LINKS.securityPolicy, title: 'Security', description: 'Report a vulnerability privately, never in an issue.', flavor: 'secondary', icon: 'security', testId: 'help-security' },
   { href: '/docs/contributing', title: 'Contributing', description: 'Set up the repo and send your first pull request.', flavor: 'success', icon: 'contribute', testId: 'help-contributing' },
   { href: '/docs/changelog', title: 'Changelog', description: 'What changed, and what is coming in 0.1.0.', flavor: 'info', icon: 'changelog', testId: 'help-changelog' },
