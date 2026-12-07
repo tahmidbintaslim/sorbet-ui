@@ -16,7 +16,7 @@ export function GET() {
     '',
     `> ${SITE.description}`,
     '',
-    'Packages: `@sorbet-ui/react` (30 components), `@sorbet-ui/theme` (`lightTheme`, `darkTheme`), `@sorbet-ui/tokens` and `@sorbet-ui/core`. Version 0.1.0 is a pre-release and is not on npm yet; the installation page shows how to install from source.',
+    'Packages: `@sorbet-ui/react` (30 components), `@sorbet-ui/theme` (`lightTheme`, `darkTheme`), `@sorbet-ui/tokens` and `@sorbet-ui/core`. Version 0.1.0 is on npm: `npm install @sorbet-ui/react @sorbet-ui/theme` plus the Material UI, MUI X, Emotion and dayjs peers.',
     '',
     'Every component takes the same props: `variant` (solid, soft, outlined, ghost, plain; Button also dash and link), `color` (primary, secondary, success, warning, danger, info, neutral) and `size` (xs, sm, md, lg, xl). Peer dependencies: Material UI v7 or v9, MUI X Date Pickers v8 or v9, Emotion, dayjs and React 19.',
     '',

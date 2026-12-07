@@ -53,7 +53,7 @@ const CHECKLIST: ReactNode[] = [
     Check the <Link href="/docs">docs</Link> and the <Link href="/docs/faq">FAQ</Link>.
   </>,
   <>
-    Try the latest <code>main</code>. Sorbet UI is not on npm yet, so say which commit you built from.
+    Try the latest version, and say which <code>@sorbet-ui/*</code> versions you use (<code>npm ls @sorbet-ui/react</code>).
   </>,
   <>
     See if it happens in{' '}

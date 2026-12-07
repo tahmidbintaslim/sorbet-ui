@@ -690,11 +690,12 @@ test('demo: the view is in the URL hash and back/forward work', async ({ page })
   await expect(app.getByRole('heading', { level: 2, name: 'Orders' })).toBeVisible();
 });
 
-test('docs: installation says 0.1.0 is not on npm yet and shows the source install', async ({ page }) => {
+test('docs: installation installs 0.1.0 from npm and still shows the source install', async ({ page }) => {
   await page.goto('/docs/installation');
-  const notice = page.getByTestId('prerelease-notice');
+  const notice = page.getByTestId('release-notice');
   await expect(notice).toBeVisible();
-  await expect(notice).toContainText('not published to npm yet');
+  await expect(notice).toContainText('0.1.0 is on npm');
+  await expect(page.locator('pre[aria-label="Install command for Vite"]')).toContainText('npm install @sorbet-ui/react @sorbet-ui/theme');
   await expect(page.locator('pre[aria-label="Build Sorbet UI from source"]')).toContainText('pnpm build:packages');
   // Framework tabs are keyboard operable.
   const vite = page.getByRole('tab', { name: 'Vite' });
