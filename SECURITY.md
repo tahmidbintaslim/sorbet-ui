@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Sorbet UI has not been published to npm yet. Security fixes land on the `main` branch. After the first release, fixes go into the latest published minor version.
+Security fixes land on the `main` branch and ship in the next release of the latest published minor version (currently 0.1.x).
 
 ## Reporting a vulnerability
 

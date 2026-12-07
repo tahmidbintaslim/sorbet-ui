@@ -5,7 +5,7 @@ import { Link } from '@mui/material';
 import { pageMeta } from '@/lib/seo';
 import CodeBlock from '@/components/CodeBlock';
 import GuidePage, { H3, Section, type TocItem } from '@/components/docs/GuidePage';
-import { Callout, DocTable, NextLinks, Steps } from '../../_shared/parts';
+import { DocTable, NextLinks, Steps } from '../../_shared/parts';
 import A from '../../_shared/A';
 import { BLOCKS } from '@/lib/blocks-meta';
 import { REGISTRY_URL, addCommand, registryName } from '@/lib/registry';
@@ -159,10 +159,6 @@ export default function Page() {
             <A href="/docs/installation">installation page</A> has one for MUI apps.
           </li>
         </ul>
-        <Callout tone="warning" title="Not on npm yet">
-          The <code>@sorbet-ui/*</code> packages a block depends on are not published yet; install them from source as
-          the installation page shows.
-        </Callout>
       </Section>
 
       <Section id="llms-txt" title="llms.txt">
