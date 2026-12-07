@@ -17,7 +17,6 @@ export const metadata: Metadata = pageMeta({ title: meta.title, description: met
 
 const TOC = [
   { id: 'prerequisites', label: 'Prerequisites', depth: 2 },
-  { id: 'build', label: 'Build the packages', depth: 2 },
   { id: 'setup', label: 'Set up your app', depth: 2 },
   { id: 'framework-guides', label: 'Framework guides', depth: 2 },
   { id: 'dark-mode', label: 'Dark mode', depth: 2 },
@@ -28,24 +27,26 @@ const TOC = [
   { id: 'missing-module', label: 'Cannot find module', depth: 3 },
   { id: 'server-functions', label: 'Functions cannot be passed', depth: 3 },
   { id: 'styles-wrong', label: 'Styles missing or stale', depth: 3 },
+  { id: 'build', label: 'Build from source', depth: 2 },
   { id: 'next-steps', label: 'Next steps', depth: 2 },
 ] as const;
 
-// Every command below was run end to end in a clean folder: clone, build, pack,
-// install the tarballs into a new Vite app and a new Next.js app, and build both.
+// For trying unreleased changes from main: clone, build, pack, install the tarballs.
 const BUILD_FROM_SOURCE = `git clone ${SITE.github}.git
 cd sorbet-ui
 pnpm install && pnpm build:packages
 # Packs tokens, core, theme and react into sorbet-ui/tarballs/
 pnpm --filter "./packages/*" pack --pack-destination "$PWD/tarballs"`;
 
-// The one install command. Run it in your app, next to the sorbet-ui folder.
-// @sorbet-ui/react depends on core and tokens, so all four tarballs are needed.
+// The install command. @sorbet-ui/react brings @sorbet-ui/core and @sorbet-ui/tokens
+// with it; Material UI, MUI X, Emotion, dayjs and React are peers your app owns.
 const PEERS = '@mui/material @mui/icons-material @mui/x-date-pickers @emotion/react @emotion/styled dayjs react react-dom';
-const INSTALL = `npm install ../sorbet-ui/tarballs/sorbet-ui-*.tgz \\
+const INSTALL = `npm install @sorbet-ui/react @sorbet-ui/theme \\
   ${PEERS}`;
-const INSTALL_NEXT = `npm install ../sorbet-ui/tarballs/sorbet-ui-*.tgz \\
+const INSTALL_NEXT = `npm install @sorbet-ui/react @sorbet-ui/theme \\
   ${PEERS} @mui/material-nextjs`;
+const INSTALL_FROM_SOURCE = `npm install ../sorbet-ui/tarballs/sorbet-ui-*.tgz \\
+  ${PEERS}`;
 
 const VITE = `// src/main.tsx
 import { StrictMode } from 'react';
@@ -176,7 +177,7 @@ function SeeResult({ where }: { where: string }) {
         <li>No default browser margin around the page. That is <code>CssBaseline</code> at work.</li>
         <li>
           If the button looks like a plain grey browser button, the theme provider is missing or the
-          tarballs did not install. Check the terminal for errors.
+          packages did not install. Check the terminal for errors.
         </li>
       </ul>
     </Step>
@@ -193,18 +194,17 @@ const FRAMEWORKS = [
 export default function Installation() {
   return (
     <GuidePage href={HREF} toc={[...TOC]} doodle="cone" aside="first scoop">
-      <Alert color="info" variant="soft" data-testid="prerelease-notice">
-        <AlertTitle>Pre-release: not on npm yet</AlertTitle>
-        Version 0.1.0 of the <code>@sorbet-ui/*</code> packages is not published to npm yet, so{' '}
-        <code>npm install @sorbet-ui/react</code> fails with a 404 today. Until it is, build the
-        packages from source and install the tarballs, as shown below.
+      <Alert color="info" variant="soft" data-testid="release-notice">
+        <AlertTitle>Version 0.1.0 is on npm</AlertTitle>
+        Install <code>@sorbet-ui/react</code> and <code>@sorbet-ui/theme</code> with npm, pnpm, Yarn
+        or Bun. This is the first release, so APIs may still change in 0.x minor versions; the{' '}
+        <Link href="/docs/changelog" color="inherit" sx={{ fontWeight: 600 }}>changelog</Link> lists every change.
       </Alert>
 
       <Section id="prerequisites" title="Prerequisites">
         <ul>
           <li>
-            <strong>Node.js 20.19 or newer</strong> (current Vite and Next.js need it) and{' '}
-            <strong>pnpm 10</strong> to build from source (<code>corepack enable</code> provides it).
+            <strong>Node.js 20.19 or newer</strong> (current Vite and Next.js need it).
           </li>
           <li>
             <strong>React 19</strong> for the components (<code>@sorbet-ui/react</code>). The theme
@@ -218,23 +218,9 @@ export default function Installation() {
         </ul>
       </Section>
 
-      <Section id="build" title="Build the packages">
-        <p>
-          Clone the repository next to your app, build it, and pack the four packages into tarballs
-          (macOS, Linux, or WSL / Git Bash on Windows):
-        </p>
-        <CodeBlock code={BUILD_FROM_SOURCE} title="Terminal" label="Build Sorbet UI from source" />
-        <p>
-          <code>@sorbet-ui/react</code> depends on <code>@sorbet-ui/core</code> and{' '}
-          <code>@sorbet-ui/tokens</code>, so install all four tarballs. Installing only theme and
-          react fails with <code>404 &apos;@sorbet-ui/core@0.1.0&apos; is not in this registry</code>.
-        </p>
-      </Section>
-
       <Section id="setup" title="Set up your app">
         <p>
           Three steps: install, wrap your app in the theme, render a component. Pick your framework.
-          The commands assume your app folder sits next to <code>sorbet-ui</code>.
         </p>
         <Tabs
           variant="soft"
@@ -330,15 +316,6 @@ export default function Installation() {
       </Section>
 
       <Section id="cli" title="Add blocks with the shadcn CLI">
-        <Alert color="warning" variant="soft" sx={{ my: 2 }}>
-          Until 0.1.0 is on npm, the CLI cannot install a block&apos;s <code>@sorbet-ui/*</code>{' '}
-          dependencies, so these commands fail. For now, install the tarballs as above and copy a
-          block&apos;s source from the Code tab on the{' '}
-          <Link href="/blocks" color="inherit" sx={{ fontWeight: 600 }}>
-            blocks page
-          </Link>
-          .
-        </Alert>
         <p>
           This site publishes a <Link href="https://ui.shadcn.com/docs/registry" rel="noopener">shadcn registry</Link>.
           It has one item per block plus a <code>theme</code> item. When you add a block, the CLI:
@@ -376,9 +353,7 @@ export default function Installation() {
           A peer does not match. The usual causes: React 18 with <code>@sorbet-ui/react</code> (it
           needs React 19), Material UI older than 7.3.5, or <code>@mui/material</code> and{' '}
           <code>@mui/icons-material</code> on different majors. Upgrade the packages npm names in the
-          error rather than passing <code>--legacy-peer-deps</code>, which only hides the mismatch. A{' '}
-          <code>404</code> for <code>@sorbet-ui/core</code> or <code>@sorbet-ui/tokens</code> means
-          not all four tarballs were installed.
+          error rather than passing <code>--legacy-peer-deps</code>, which only hides the mismatch.
         </p>
         <H3 id="missing-module">Cannot find module &apos;@mui/x-date-pickers&apos;</H3>
         <p>
@@ -397,6 +372,20 @@ export default function Installation() {
           ). In Next.js, check that <code>AppRouterCacheProvider</code> wraps your providers, so
           Emotion collects the styles into the document head in order.
         </p>
+      </Section>
+
+      <Section id="build" title="Build from source">
+        <p>
+          To try unreleased changes from <code>main</code>, clone the repository next to your app,
+          build it, and pack the four packages into tarballs (macOS, Linux, or WSL / Git Bash on
+          Windows). You need <strong>pnpm 10</strong> (<code>corepack enable</code> provides it):
+        </p>
+        <CodeBlock code={BUILD_FROM_SOURCE} title="Terminal" label="Build Sorbet UI from source" />
+        <p>
+          Then install all four tarballs (<code>@sorbet-ui/react</code> depends on{' '}
+          <code>@sorbet-ui/core</code> and <code>@sorbet-ui/tokens</code>) with the same peers:
+        </p>
+        <CodeBlock code={INSTALL_FROM_SOURCE} title="Terminal" label="Install the built tarballs" />
       </Section>
 
       <Section id="next-steps" title="Next steps">

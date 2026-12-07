@@ -32,7 +32,7 @@ const TOC = [
 const CREATE = 'npx create-next-app@latest my-app --ts --app --no-tailwind --no-eslint --no-src-dir --import-alias "@/*" --use-npm --yes';
 
 const INSTALL = `cd my-app
-npm install ../sorbet-ui/tarballs/sorbet-ui-*.tgz \\
+npm install @sorbet-ui/react @sorbet-ui/theme \\
   @mui/material @mui/icons-material @mui/x-date-pickers \\
   @emotion/react @emotion/styled dayjs react react-dom \\
   @mui/material-nextjs`;
@@ -171,9 +171,7 @@ export default function NextjsGuide() {
     <GuidePage href={HREF} toc={[...TOC]} doodle="cone" aside="app router">
       <Section id="before-you-start" title="Before you start">
         <p>
-          You need Node.js 20.19 or newer and the Sorbet UI tarballs. Sorbet UI is not on npm yet, so
-          follow <Link href="/docs/installation#build">Build the packages</Link> first. The commands
-          below assume a <code>sorbet-ui</code> folder next to your app.
+          You need Node.js 20.19 or newer. The Sorbet UI packages install from npm.
         </p>
         <p>
           This guide was run end to end on a new App Router app: <code>next build</code> prerenders
@@ -194,7 +192,7 @@ export default function NextjsGuide() {
           </Step>
           <Step id="install" title="Install">
             <p>
-              The four Sorbet tarballs, their peers, and <code>@mui/material-nextjs</code>, which
+              The Sorbet packages, their peers, and <code>@mui/material-nextjs</code>, which
               collects Emotion styles into the server HTML.
             </p>
             <CodeBlock code={INSTALL} title="Terminal" label="Install Sorbet UI in Next.js" />

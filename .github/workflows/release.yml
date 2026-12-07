@@ -1,0 +1,77 @@
+# Sorbet UI - Release (Changesets)
+#
+# The same flow most open-source UI libraries use (Radix, Chakra, Mantine...):
+# 1. A pull request that changes a package adds a changeset (`pnpm changeset`).
+# 2. On main, this workflow opens or updates a "Version Packages" pull request that
+#    bumps versions and writes each package's CHANGELOG.md.
+# 3. Merging that pull request runs this workflow again: it publishes every package
+#    whose version is not on npm yet, with provenance, then tags the commit and
+#    creates a GitHub release per package.
+#
+# Secrets: NPM_TOKEN (publish rights for the @sorbet-ui scope). PAT is optional:
+# with it, the Version Packages pull request also runs CI.
+
+name: Release
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write # tags and GitHub releases
+  pull-requests: write # the Version Packages pull request
+  id-token: write # npm provenance
+
+jobs:
+  release:
+    name: Version or publish
+    runs-on: ubuntu-latest
+    if: github.repository == 'tahmidbintaslim/sorbet-ui'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+          # No dependency cache in the job that publishes: a cache written by another
+          # workflow must never end up inside a released package.
+          registry-url: https://registry.npmjs.org
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Packages
+        run: pnpm build:packages
+
+      - name: Type Check
+        run: pnpm type-check
+
+      - name: Unit Tests
+        run: pnpm test:ci
+
+      - name: Version Packages pull request, or publish to npm
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          version: pnpm version-packages
+          publish: pnpm release
+          title: 'chore(release): version packages'
+          commit: 'chore(release): version packages'
+          createGithubReleases: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.PAT || secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # npm only signs provenance for public repositories.
+          NPM_CONFIG_PROVENANCE: ${{ github.event.repository.private && 'false' || 'true' }}

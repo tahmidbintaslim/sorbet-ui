@@ -64,12 +64,6 @@ export const SEARCH_INDEX: SearchEntry[] = [
     "hint": "Installation"
   },
   {
-    "title": "Build the packages",
-    "href": "/docs/installation#build",
-    "group": "Guides",
-    "hint": "Installation"
-  },
-  {
     "title": "Set up your app",
     "href": "/docs/installation#setup",
     "group": "Guides",
@@ -102,6 +96,12 @@ export const SEARCH_INDEX: SearchEntry[] = [
   {
     "title": "Troubleshooting",
     "href": "/docs/installation#troubleshooting",
+    "group": "Guides",
+    "hint": "Installation"
+  },
+  {
+    "title": "Build from source",
+    "href": "/docs/installation#build",
     "group": "Guides",
     "hint": "Installation"
   },
