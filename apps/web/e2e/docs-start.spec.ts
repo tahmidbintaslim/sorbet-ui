@@ -68,11 +68,11 @@ test('start docs: copying a code block puts the code on the clipboard', async ({
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain('pnpm build:packages');
 });
 
-test('start docs: installation shows the pre-release notice and numbered steps per framework', async ({ page }) => {
+test('start docs: installation shows the release notice and numbered steps per framework', async ({ page }) => {
   await page.goto('/docs/installation');
-  const notice = page.getByTestId('prerelease-notice');
+  const notice = page.getByTestId('release-notice');
   await expect(notice).toBeVisible();
-  await expect(notice).toContainText('not published to npm yet');
+  await expect(notice).toContainText('0.1.0 is on npm');
   // Three steps plus "Check the result" in the default (Vite) tab.
   const panel = page.getByRole('tabpanel');
   await expect(panel.getByRole('heading', { level: 3 })).toHaveText([

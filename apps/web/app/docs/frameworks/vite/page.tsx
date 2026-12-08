@@ -29,7 +29,7 @@ const CREATE = `npm create vite@latest my-app -- --template react-ts
 cd my-app
 npm install`;
 
-const INSTALL = `npm install ../sorbet-ui/tarballs/sorbet-ui-*.tgz \\
+const INSTALL = `npm install @sorbet-ui/react @sorbet-ui/theme \\
   @mui/material @mui/icons-material @mui/x-date-pickers \\
   @emotion/react @emotion/styled dayjs react react-dom`;
 
@@ -113,9 +113,7 @@ export default function ViteGuide() {
     <GuidePage href={HREF} toc={[...TOC]} doodle="cone" aside="quick scoop">
       <Section id="before-you-start" title="Before you start">
         <p>
-          You need Node.js 20.19 or newer and the Sorbet UI tarballs. Sorbet UI is not on npm yet, so
-          follow <Link href="/docs/installation#build">Build the packages</Link> first. The commands
-          below assume a <code>sorbet-ui</code> folder next to your app.
+          You need Node.js 20.19 or newer. The Sorbet UI packages install from npm.
         </p>
         <p>
           Vite renders in the browser only, so there is no server setup: one provider in{' '}
@@ -191,7 +189,7 @@ export default function ViteGuide() {
         <CodeBlock code={CHUNKS} title="vite.config.ts" label="Vite: raise the chunk size warning limit" />
         <H3 id="unstyled">Buttons look like plain grey browser buttons</H3>
         <p>
-          The theme provider is missing, or the tarballs did not install. Check that{' '}
+          The theme provider is missing, or the packages did not install. Check that{' '}
           <code>ThemeProvider</code> wraps <code>&lt;App /&gt;</code> and that{' '}
           <code>npm ls @sorbet-ui/react</code> lists the package. For peer dependency errors, see{' '}
           <Link href="/docs/installation#troubleshooting">Installation troubleshooting</Link>.
