@@ -13,7 +13,7 @@ Sorbet UI is a pnpm + Turborepo monorepo: React components on Material UI v7 or 
 
 ## Use the Storybook MCP server first
 
-Start Storybook (`pnpm storybook:dev`, port 6006). The MCP server is at `http://localhost:6006/mcp` and is registered for Claude Code in `.mcp.json` (or run `claude mcp add --transport http storybook http://localhost:6006/mcp`).
+Start Storybook (`pnpm storybook:dev`, port 6006). The MCP server is at `http://localhost:6006/mcp` and is registered for Claude Code in `.mcp.json` (or run `claude mcp add --transport http storybook http://localhost:6006/mcp`). Without a local server, `storybook-hosted` in `.mcp.json` serves the same docs tools for the Storybook published from `main` on Chromatic (`https://main--692eb51bd3f80909e37f0399.chromatic.com/mcp`); run `test-run` against the local server.
 
 When working on UI:
 
