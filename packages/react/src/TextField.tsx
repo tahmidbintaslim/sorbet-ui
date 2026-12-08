@@ -108,6 +108,13 @@ const StyledTextField = styled(MuiTextField, {
       fontSize: sizeStyles.labelSize,
       fontWeight: typography.fontWeight.medium,
       color: isDark ? colors.semantic.neutral[400] : colors.semantic.neutral[600],
+      // The unshrunk label sits over the lighter neutral[700] hover surface.
+      ...(isDark &&
+        sorbetVariant === 'soft' && {
+          '&[data-shrink="false"]:not(.Mui-focused):not(.Mui-error):not(.Mui-disabled)': {
+            color: colors.semantic.neutral[300],
+          },
+        }),
       '&.Mui-focused': {
         color: colorScale.main,
       },
