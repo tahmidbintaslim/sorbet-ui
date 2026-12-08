@@ -106,7 +106,7 @@ describe('schemeSx and schemeColor', () => {
   it('schemeSx works as an sx callback', () => {
     const sx = schemeSx((t) => ({ borderColor: t.palette.divider }));
     expect(sx(lightTheme)).toEqual({ borderColor: lightTheme.palette.divider });
-    expect(String(sx(sorbetTheme).borderColor)).toMatch(/^light-dark\(/);
+    expect(String((sx(sorbetTheme) as { borderColor?: unknown }).borderColor)).toMatch(/^light-dark\(/);
   });
   it('schemeSx resolves theme functions on single properties, per scheme', () => {
     const subtle = (t: typeof lightTheme) => (t.palette.mode === 'dark' ? '#1e293b' : '#f8fafc');
