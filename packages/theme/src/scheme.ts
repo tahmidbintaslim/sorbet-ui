@@ -12,7 +12,7 @@
 //   One rule, same specificity, so a user's `sx` still overrides it;
 // - anything else is written for light, with the dark value under MUI's scheme
 //   selector (`*:where([data-mode="dark"]) &`, zero added specificity).
-import type { CSSObject } from '@mui/material/styles';
+import type { CSSObject, SxProps } from '@mui/material/styles';
 import type { Theme } from '@mui/material/styles';
 
 type Mode = 'light' | 'dark';
@@ -146,13 +146,16 @@ type ThemedValue =
   | ThemedStyles
   | ((theme: Theme) => string | number | undefined | null);
 
-export function schemeSx(
-  fn: ((theme: Theme) => CSSObject | AnyStyles) | ThemedStyles
-): (theme: Theme) => CSSObject {
+/** The function form of MUI's `sx` prop, so a schemeSx result fits any `sx`. */
+export type SchemeSx = Extract<SxProps<Theme>, (theme: Theme) => unknown>;
+
+export function schemeSx(fn: ((theme: Theme) => CSSObject | AnyStyles) | ThemedStyles): SchemeSx {
   const wrapped = schemeStyles(({ theme }: { theme: Theme }) =>
     resolveThemeFns((typeof fn === 'function' ? fn(theme) : fn) as unknown as AnyStyles, theme)
   );
-  return (theme: Theme) => wrapped({ theme });
+  // Emotion's CSSObject and MUI's sx object type differ only in csstype details
+  // (readonly arrays); the runtime value is the same style object.
+  return ((theme: Theme) => wrapped({ theme })) as unknown as SchemeSx;
 }
 
 /**

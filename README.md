@@ -2,6 +2,8 @@
 
 React components built on Material UI v7 or v9, with one `variant`, `color` and `size` API across 30 components, plus design tokens and light and dark themes.
 
+[![npm](https://img.shields.io/npm/v/@sorbet-ui/react?label=%40sorbet-ui%2Freact&color=cb3837&logo=npm)](https://www.npmjs.com/package/@sorbet-ui/react)
+[![npm downloads](https://img.shields.io/npm/dm/@sorbet-ui/react?color=cb3837)](https://www.npmjs.com/package/@sorbet-ui/react)
 [![CI](https://github.com/tahmidbintaslim/sorbet-ui/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/tahmidbintaslim/sorbet-ui/actions/workflows/test.yml)
 [![Website](https://img.shields.io/badge/docs-sorbetui.tahmid.space-ec4899)](https://sorbetui.tahmid.space)
 [![Storybook](https://img.shields.io/badge/Storybook-live-FF4785?logo=storybook&logoColor=white)](https://sorbet-ui.vercel.app)
@@ -13,7 +15,7 @@ React components built on Material UI v7 or v9, with one `variant`, `color` and 
 
 Both deploy from `main` on Vercel.
 
-**Status: 0.1.0 is ready to release but not on npm yet.** To try it today, copy a block or the theme from the [website](https://sorbetui.tahmid.space) or run it from source (see [Getting started](#getting-started)).
+**Status: 0.1.0 is on npm.** It is the first release, so APIs may still change in 0.x minor versions; [CHANGELOG.md](CHANGELOG.md) lists every change.
 
 ![Button in all 7 colors and 7 variants, light theme on the left and dark theme on the right](docs/images/buttons-light-dark.png)
 
@@ -92,15 +94,13 @@ Each published package ships ESM and CommonJS builds with TypeScript types, and 
 
 ## Install
 
-Once 0.1.0 is published:
-
 ```bash
 npm install @sorbet-ui/react @sorbet-ui/theme \
   @mui/material @mui/icons-material @mui/x-date-pickers \
   @emotion/react @emotion/styled dayjs
 ```
 
-Or add a `SorbetProvider` (the theme in light, dark or system mode) to an existing project with the shadcn CLI. It installs `@sorbet-ui/theme`, so it also needs 0.1.0 on npm:
+Or add a `SorbetProvider` (the theme in light, dark or system mode) to an existing project with the shadcn CLI:
 
 ```bash
 npx shadcn@latest add https://sorbetui.tahmid.space/r/theme.json
@@ -308,7 +308,7 @@ No environment variables are needed to install, build or test. The optional ones
 - **Website**: the `sorbet-ui-web` Vercel project builds `apps/web` (settings in `apps/web/vercel.json`: a Next.js static export served with clean URLs) and deploys `main` to https://sorbetui.tahmid.space (also reachable at sorbet-ui-web.vercel.app).
 - Both projects skip a build when `turbo-ignore` finds that neither the app nor its workspace dependencies changed.
 - **Visual review**: the CI workflow publishes Storybook to Chromatic on pushes to `main` and on pull requests from this repo, using the `CHROMATIC_PROJECT_TOKEN` secret.
-- **npm**: Changesets. `.github/workflows/release.yml` opens a Version Packages pull request from the pending changesets; merging it publishes new versions and creates GitHub releases. npm provenance is enabled only when the source repository is public. See [TESTING_GUIDE.md](TESTING_GUIDE.md#releasing).
+- **npm**: Changesets. `.github/workflows/release.yml` opens a Version Packages pull request from the pending changesets; merging it publishes new versions and creates GitHub releases. npm provenance is enabled only when the source repository is public. To check the packed artifacts without publishing, run `pnpm build:packages && node scripts/check-npm-pack.mjs`. See [TESTING_GUIDE.md](TESTING_GUIDE.md#releasing).
 
 ## Project structure
 
@@ -329,7 +329,6 @@ sorbet-ui/
 
 ## Known gaps and next steps
 
-- Not published to npm yet. The Changesets release workflow on `main` needs publish rights for the `@sorbet-ui` scope. If npm returns E404 on the publish request, have the scope owner verify the namespace and the authorized publisher in npm before rerunning. E404 alone does not establish which prerequisite is missing. For a no-publish packaging check, run `pnpm build:packages && node scripts/check-npm-pack.mjs`.
 - No testing with a real screen reader yet (see [Accessibility](#accessibility)).
 
 ## Contributing

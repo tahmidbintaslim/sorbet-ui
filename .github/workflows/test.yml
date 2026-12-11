@@ -19,6 +19,8 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+    # `labeled` lets adding the `visual` label start Chromatic on an open PR.
+    types: [opened, synchronize, reopened, labeled]
 
 # Cancel previous runs if a new commit is pushed to the same PR
 concurrency:
@@ -227,7 +229,14 @@ jobs:
     runs-on: ubuntu-latest
     needs: [unit-tests, storybook-tests]
     # Skip forks and Dependabot: neither gets repository secrets.
-    if: github.actor != 'dependabot[bot]' && (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository))
+    # Snapshots count against Chromatic's free monthly quota, so PRs run visual
+    # tests only when labelled `visual`; every push to main still runs them.
+    if: >-
+      github.actor != 'dependabot[bot]' && (
+        (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+        (github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          contains(github.event.pull_request.labels.*.name, 'visual')))
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -255,7 +264,7 @@ jobs:
           pnpm --filter=docs exec storybook build --stats-json
 
       - name: Publish to Chromatic
-        uses: chromaui/action@f305ef908327aee3b80b0e6b3bbb60a742eaa049 # v18.13.6
+        uses: chromaui/action@9cb4d65a86fe1c4c67a76a8d90f35a51a118e55f # v18.15.1
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           storybookBuildDir: ./apps/docs/storybook-static

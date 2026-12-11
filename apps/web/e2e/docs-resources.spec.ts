@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 
@@ -17,7 +18,7 @@ test('faq: a question opens and closes from the keyboard', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(q).toHaveAttribute('aria-expanded', 'true');
   const panel = page.locator(`#${await q.getAttribute('aria-controls')}`);
-  await expect(panel).toContainText('Not yet');
+  await expect(panel).toContainText('Version 0.1.0 is on npm');
   await page.keyboard.press('Space');
   await expect(q).toHaveAttribute('aria-expanded', 'false');
 });
@@ -33,20 +34,73 @@ test('faq: a #hash link opens that question, and FAQPage JSON-LD lists every que
   expect(faq.mainEntity.length).toBeGreaterThanOrEqual(12);
 });
 
-test('changelog: lists every version from CHANGELOG.md', async ({ page }) => {
-  const md = readFileSync(fileURLToPath(new URL('../../../CHANGELOG.md', import.meta.url)), 'utf8');
-  const versions = [...md.matchAll(/^##\s+\[?([^\]\s]+)\]?/gm)].map((m) => m[1]);
-  expect(versions.length).toBeGreaterThan(0);
+test('changelog: lists root and package releases with distinct links', async ({ page }) => {
+  const repo = fileURLToPath(new URL('../../../', import.meta.url));
+  const rootMd = readFileSync(join(repo, 'CHANGELOG.md'), 'utf8');
+  const versions = (md: string) => [...md.matchAll(/^##\s+\[?([^\]\s]+)\]?/gm)].map((m) => m[1]);
+  const rootVersions = versions(rootMd);
+  expect(rootVersions.length).toBeGreaterThan(0);
+
+  const packages = readdirSync(join(repo, 'packages'), { withFileTypes: true }).flatMap((entry) => {
+    if (!entry.isDirectory()) return [];
+    const dir = join(repo, 'packages', entry.name);
+    const file = join(dir, 'CHANGELOG.md');
+    if (!existsSync(file)) return [];
+    const { name } = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as { name: string };
+    return [{ name, versions: versions(readFileSync(file, 'utf8')) }];
+  });
+  const histories = [{ name: '', versions: rootVersions }, ...packages];
+  const expectedCount = histories.reduce((total, history) => total + history.versions.length, 0);
+
   await page.goto('/docs/changelog');
-  const releases = page.getByTestId('release');
-  await expect(releases).toHaveCount(versions.length);
-  for (const v of versions) {
-    await expect(page.getByRole('heading', { level: 2, name: `Version ${v}` })).toBeVisible();
-    await expect(page.locator(`[data-testid="release"][data-version="${v}"]`)).toBeVisible();
+  const body = page.getByTestId('guide-body');
+  await expect(body.getByTestId('release')).toHaveCount(expectedCount);
+  const compactToc = page.getByTestId('toc-disclosure');
+  const onCompact = await compactToc.isVisible();
+  const toc = onCompact ? compactToc : page.getByTestId('toc');
+  const summary = compactToc.locator('summary');
+  const usedAnchors = new Set<string>();
+
+  for (const history of histories) {
+    for (const [index, version] of history.versions.entries()) {
+      const title = history.name ? `${history.name} ${version}` : `Version ${version}`;
+      const label = `Copy link to ${title}`;
+      const headingLink = page.getByRole('link', { name: label, exact: true });
+      const section = body.getByRole('region').filter({ has: headingLink });
+      const heading = section.getByRole('heading', { level: 2 });
+      await expect(heading).toBeVisible();
+      await expect(section.getByTestId('release')).toHaveAttribute('data-version', version);
+
+      const id = await heading.getAttribute('id');
+      expect(id, title).toBeTruthy();
+      const href = `#${id}`;
+      expect(usedAnchors.has(href), title).toBe(false);
+      usedAnchors.add(href);
+
+      if (onCompact && (await compactToc.getAttribute('open')) === null) {
+        await summary.click();
+      }
+      const tocLink = toc.getByRole('link', {
+        name: history.name ? title : version,
+        exact: true,
+      });
+      await expect(tocLink).toHaveAttribute('href', href);
+      if (index === 0) {
+        await tocLink.click();
+        await expect(page).toHaveURL((url) => url.hash === href);
+        await expect(heading).toBeInViewport();
+        if (onCompact) await expect(compactToc).not.toHaveAttribute('open');
+      }
+    }
   }
-  // Categories become headings.
-  for (const c of [...md.matchAll(/^###\s+(.+)$/gm)].map((m) => m[1]).slice(0, 3)) {
-    await expect(page.getByRole('heading', { level: 3, name: c }).first()).toBeVisible();
+
+  // Root changelog categories still appear as headings.
+  const rootSections = body.getByRole('region').filter({
+    has: page.getByRole('link', { name: /^Copy link to Version / }),
+  });
+  const categories = new Set([...rootMd.matchAll(/^###\s+(.+)$/gm)].map((m) => m[1]));
+  for (const c of categories) {
+    await expect(rootSections.getByRole('heading', { level: 3, name: c }).first()).toBeVisible();
   }
 });
 
