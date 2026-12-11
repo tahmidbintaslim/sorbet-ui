@@ -12,7 +12,7 @@ import Close from '@mui/icons-material/Close';
 import { useColorMode } from './ColorMode';
 import Logo from './Logo';
 import GitHubStars from './GitHubStars';
-import { SITE } from '@/lib/site';
+import { ISSUE_FORM_LINKS, SITE } from '@/lib/site';
 import { TOUCH, touchRow, touchTarget } from '@/lib/touch';
 import { NO_MOTION, SCOOPS, scoop, scoopAt, scoopVars, type Scoop } from '@/lib/scoops';
 import { SECTION_FLAVOR, flavorOf } from '@/lib/sections';
@@ -63,7 +63,7 @@ const FOOTER: { title: string; links: { href: string; label: string }[] }[] = [
     links: [
       { href: '/support', label: 'Support' },
       { href: SITE.github, label: 'GitHub' },
-      { href: `${SITE.github}/issues/new?template=bug_report.md`, label: 'Report a bug' },
+      { href: ISSUE_FORM_LINKS.bug, label: 'Report a bug' },
       { href: '/docs/contributing', label: 'Contributing' },
       { href: `${SITE.github}/security/advisories/new`, label: 'Security' },
     ],

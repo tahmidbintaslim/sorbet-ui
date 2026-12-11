@@ -394,7 +394,7 @@ Your changes ship in the next release. Add a changeset (`pnpm changeset`) to any
 
 ### Report a Bug
 
-[Create bug report →](https://github.com/tahmidbintaslim/sorbet-ui/issues/new?template=bug_report.md)
+[Create bug report →](https://github.com/tahmidbintaslim/sorbet-ui/issues/new?template=bug_report.yml)
 
 **Include:**
 
@@ -419,7 +419,7 @@ Your changes ship in the next release. Add a changeset (`pnpm changeset`) to any
 
 ### Request a Feature
 
-[Open a feature request →](https://github.com/tahmidbintaslim/sorbet-ui/issues/new?template=feature_request.md)
+[Open a feature request →](https://github.com/tahmidbintaslim/sorbet-ui/issues/new?template=feature_request.yml)
 
 **Describe:**
 
@@ -548,7 +548,7 @@ export const Loading: Story = {
 
 ## Questions?
 
-- **[GitHub Issues](https://github.com/tahmidbintaslim/sorbet-ui/issues)**: questions, bugs and ideas
+- **[Ask a question](https://github.com/tahmidbintaslim/sorbet-ui/issues/new?template=question.yml)**: use the GitHub form after checking the FAQ and existing issues
 - **Security problems**: see [SECURITY.md](SECURITY.md) (private reporting, not issues)
 
 ---

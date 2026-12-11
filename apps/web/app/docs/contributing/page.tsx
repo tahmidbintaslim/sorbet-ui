@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Box, Link } from '@mui/material';
 import { pageMeta } from '@/lib/seo';
-import { SITE } from '@/lib/site';
+import { ISSUE_FORM_LINKS, SITE } from '@/lib/site';
 import { scoop } from '@/lib/scoops';
 import GuidePage, { H3, Section } from '@/components/docs/GuidePage';
 import DocLinkCard from '@/components/docs/DocLinkCard';
@@ -123,8 +123,8 @@ export default function Page() {
 
       <Section id="ways-to-help" title="Ways to help">
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2, mt: 2 }}>
-          <DocLinkCard href={`${GH}/issues/new?template=bug_report.md`} title="Report a bug" note="Steps, expected and actual behavior, and a minimal example." />
-          <DocLinkCard href={`${GH}/issues/new?template=feature_request.md`} title="Request a feature" note="The problem it solves and how you would use it." />
+          <DocLinkCard href={ISSUE_FORM_LINKS.bug} title="Report a bug" note="Steps, expected and actual behavior, and a minimal example." />
+          <DocLinkCard href={ISSUE_FORM_LINKS.feature} title="Request a feature" note="The problem it solves and how you would use it." />
           <DocLinkCard href={`${GH}/labels/good%20first%20issue`} title="Pick a good first issue" note="Small, well-scoped tasks labeled for newcomers." />
           <DocLinkCard href="/docs" title="Improve the docs" note='Every docs page has an "Edit this page on GitHub" link.' />
         </Box>

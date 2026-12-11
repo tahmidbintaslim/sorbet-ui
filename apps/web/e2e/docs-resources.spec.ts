@@ -1,10 +1,20 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 
 // Help, support and resources: FAQ, changelog, support cards, footer and /llms.txt.
 const GH = 'https://github.com/tahmidbintaslim/sorbet-ui';
+
+async function expectIssueForm(link: Locator, name: string) {
+  await expect(link).toHaveAttribute('href', /^https:\/\/github\.com\//);
+  const url = new URL((await link.getAttribute('href'))!);
+  expect(`${url.origin}${url.pathname}`).toBe(`${GH}/issues/new`);
+  const filename = url.searchParams.get('template') ?? '';
+  expect(filename).toMatch(/^[\w-]+\.yml$/);
+  const form = readFileSync(new URL(`../../../.github/ISSUE_TEMPLATE/${filename}`, import.meta.url), 'utf8');
+  expect(form.split(/\r?\n/)).toContain(`name: ${name}`);
+}
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://api.github.com/**', (r) => r.fulfill({ json: { stargazers_count: 42 } }));
@@ -109,14 +119,14 @@ test('support: cards link to the right places on GitHub and the site', async ({ 
   const expected: Record<string, string> = {
     'help-docs': '/docs',
     'help-faq': '/docs/faq',
-    'help-bug': `${GH}/issues/new?template=bug_report.md`,
-    'help-feature': `${GH}/issues/new?template=feature_request.md`,
-    'help-question': `${GH}/issues/new?labels=question`,
     'help-security': `${GH}/blob/main/SECURITY.md`,
     'help-contributing': '/docs/contributing',
     'help-changelog': '/docs/changelog',
   };
   for (const [id, href] of Object.entries(expected)) await expect(page.getByTestId(id), id).toHaveAttribute('href', href);
+  await expectIssueForm(page.getByTestId('help-bug'), 'Bug report');
+  await expectIssueForm(page.getByTestId('help-feature'), 'Feature request');
+  await expectIssueForm(page.getByTestId('help-question'), 'Question');
   // Discussions are off for the repo, so the page never sends people there.
   await expect(page.locator('a[href*="/discussions"]')).toHaveCount(0);
   await expect(page.getByTestId('security-callout').getByRole('link', { name: 'Report a vulnerability' })).toHaveAttribute('href', `${GH}/security/advisories/new`);
@@ -126,6 +136,19 @@ test('support: cards link to the right places on GitHub and the site', async ({ 
   await q.focus();
   await page.keyboard.press('Enter');
   await expect(q).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('contributing, footer and FAQ: help leads to GitHub issue forms', async ({ page }) => {
+  await page.goto('/docs/contributing');
+  const guide = page.getByTestId('guide-body');
+  await expectIssueForm(guide.getByRole('link', { name: 'Report a bug' }), 'Bug report');
+  await expectIssueForm(guide.getByRole('link', { name: 'Request a feature' }), 'Feature request');
+  await expectIssueForm(page.getByRole('contentinfo').getByRole('link', { name: 'Report a bug' }), 'Bug report');
+  await page.goto('/docs/faq#get-help');
+  const help = page.getByRole('button', { name: 'Where do I ask a question or report a bug?' });
+  const answer = page.locator(`#${await help.getAttribute('aria-controls')}`);
+  await expect(answer).toContainText(/GitHub form for a question/);
+  await expect(answer.getByRole('link', { name: 'Support' })).toHaveAttribute('href', '/support');
 });
 
 test('support: the search button opens the docs search', async ({ page }) => {

@@ -151,7 +151,7 @@ export const FAQ: FaqGroup[] = [
       {
         id: 'get-help',
         q: 'Where do I ask a question or report a bug?',
-        a: 'Open a GitHub issue. There are templates for bug reports and feature requests; for a question, open a blank issue. The support page links straight to each one.',
+        a: 'Use the support page to open a GitHub form for a question, bug report, or feature request.',
         links: [{ href: '/support', label: 'Support' }],
       },
       {
