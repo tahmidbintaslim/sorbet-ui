@@ -11,6 +11,9 @@ import Forum from '@mui/icons-material/ForumOutlined';
 import Shield from '@mui/icons-material/ShieldOutlined';
 import Handshake from '@mui/icons-material/HandshakeOutlined';
 import History from '@mui/icons-material/History';
+import StarBorder from '@mui/icons-material/StarBorder';
+import IosShare from '@mui/icons-material/IosShare';
+import FavoriteBorder from '@mui/icons-material/FavoriteBorder';
 import NorthEast from '@mui/icons-material/NorthEast';
 import { scoop, type Scoop } from '@/lib/scoops';
 
@@ -23,6 +26,9 @@ const ICONS = {
   security: Shield,
   contribute: Handshake,
   changelog: History,
+  star: StarBorder,
+  share: IosShare,
+  heart: FavoriteBorder,
 };
 export type HelpIcon = keyof typeof ICONS;
 

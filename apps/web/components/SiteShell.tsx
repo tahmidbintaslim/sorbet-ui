@@ -62,6 +62,7 @@ const FOOTER: { title: string; links: { href: string; label: string }[] }[] = [
     title: 'Community',
     links: [
       { href: '/support', label: 'Support' },
+      { href: '/sponsor', label: 'Sponsor' },
       { href: SITE.github, label: 'GitHub' },
       { href: ISSUE_FORM_LINKS.bug, label: 'Report a bug' },
       { href: '/docs/contributing', label: 'Contributing' },

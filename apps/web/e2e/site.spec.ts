@@ -13,7 +13,7 @@ const TEMPLATE_ROUTES = TEMPLATES.map((t) => `/templates/${t.slug}`);
 const BLOCK_ROUTES = categoriesWithBlocks().map((c) => `/blocks/${c.id}`);
 
 // Every written docs page (lib/docs-nav.ts) and the help center.
-const DOC_ROUTES = [...DOC_PAGES.map((p) => p.href), '/support'];
+const DOC_ROUTES = [...DOC_PAGES.map((p) => p.href), '/support', '/sponsor'];
 
 const ROUTES = [
   '/',

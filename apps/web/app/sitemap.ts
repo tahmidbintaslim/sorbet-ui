@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/',
     ...DOC_PAGES.map((p) => p.href),
     '/support',
+    '/sponsor',
     '/docs/components',
     ...CATALOG.map((c) => `/docs/components/${c.slug}`),
     '/blocks',
