@@ -54,6 +54,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <SiteShell>{children}</SiteShell>
           </ColorModeProvider>
         </AppRouterCacheProvider>
+        {/* Cloudflare Web Analytics: cookie-free page views and Core Web Vitals. The token is public. */}
+        <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fbfeffffe24941469bd140814f0dc753"}' />
       </body>
     </html>
   );

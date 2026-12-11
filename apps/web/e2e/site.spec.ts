@@ -28,9 +28,12 @@ const ROUTES = [
 ];
 
 // The star widgets call the GitHub API; stub it so tests are offline-safe and
-// never hit rate limits.
-const stubGitHub = (target: Page | import('@playwright/test').BrowserContext) =>
-  target.route('https://api.github.com/**', (r) => r.fulfill({ json: { stargazers_count: 42 } }));
+// never hit rate limits. The Cloudflare analytics beacon is stubbed too: test runs
+// send no page views, and its CORS check on localhost logs no console errors.
+const stubGitHub = async (target: Page | import('@playwright/test').BrowserContext) => {
+  await target.route('https://api.github.com/**', (r) => r.fulfill({ json: { stargazers_count: 42 } }));
+  await target.route('https://static.cloudflareinsights.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));
+};
 
 test.beforeEach(async ({ page }) => {
   await stubGitHub(page);
