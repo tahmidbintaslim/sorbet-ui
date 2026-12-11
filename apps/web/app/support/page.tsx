@@ -34,7 +34,7 @@ const CARDS: { href: string; title: string; description: string; flavor: Scoop; 
   { href: ISSUE_FORM_LINKS.question, title: 'Ask a question', description: 'Open the question form on GitHub.', flavor: 'primary', icon: 'question', testId: 'help-question' },
   { href: SUPPORT_LINKS.securityPolicy, title: 'Security', description: 'Report a vulnerability privately, never in an issue.', flavor: 'secondary', icon: 'security', testId: 'help-security' },
   { href: '/docs/contributing', title: 'Contributing', description: 'Set up the repo and send your first pull request.', flavor: 'success', icon: 'contribute', testId: 'help-contributing' },
-  { href: '/docs/changelog', title: 'Changelog', description: 'What changed, and what is coming in 0.1.0.', flavor: 'info', icon: 'changelog', testId: 'help-changelog' },
+  { href: '/docs/changelog', title: 'Changelog', description: 'Every release, newest first.', flavor: 'info', icon: 'changelog', testId: 'help-changelog' },
 ];
 
 const CHECKLIST: ReactNode[] = [
