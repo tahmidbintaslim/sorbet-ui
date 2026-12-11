@@ -9,3 +9,4 @@ export {
   mergeSchemes,
   mergeColorValue,
 } from './scheme';
+export type { SchemeSx } from './scheme';

@@ -3,6 +3,10 @@
     "storybook": {
       "type": "http",
       "url": "http://localhost:6006/mcp"
+    },
+    "storybook-hosted": {
+      "type": "http",
+      "url": "https://main--692eb51bd3f80909e37f0399.chromatic.com/mcp"
     }
   }
 }

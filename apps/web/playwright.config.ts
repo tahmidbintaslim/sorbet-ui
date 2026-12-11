@@ -7,13 +7,18 @@ const preinstalled = '/opt/pw-browsers/chromium';
 const executablePath =
   process.env.PW_CHROMIUM_PATH ?? (existsSync(preinstalled) ? preinstalled : undefined);
 
+// The static server (e2e/serve.mjs) reads PORT too, so `PORT=4310 pnpm test:e2e` works
+// when 3100 is taken.
+const port = Number(process.env.PORT ?? 3100);
+const baseURL = `http://localhost:${port}`;
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
   reporter: [['list']],
   use: {
-    baseURL: 'http://localhost:3100',
+    baseURL,
     launchOptions: { executablePath, args: ['--no-sandbox'] },
   },
   projects: [
@@ -28,5 +33,5 @@ export default defineConfig({
     },
   ],
   // Serves the static export; run `pnpm build` first.
-  webServer: { command: 'node e2e/serve.mjs', url: 'http://localhost:3100', reuseExistingServer: !process.env.CI },
+  webServer: { command: 'node e2e/serve.mjs', url: baseURL, reuseExistingServer: !process.env.CI },
 });

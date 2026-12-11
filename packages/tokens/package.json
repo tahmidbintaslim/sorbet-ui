@@ -52,9 +52,9 @@
     "clean": "rm -rf dist"
   },
   "devDependencies": {
-    "@storybook/addon-docs": "^10.6.3",
-    "@storybook/addon-links": "^10.6.3",
-    "eslint-plugin-storybook": "^10.6.3",
+    "@storybook/addon-docs": "^10.6.8",
+    "@storybook/addon-links": "^10.6.8",
+    "eslint-plugin-storybook": "^10.6.8",
     "typescript": "^5.9.3"
   }
 }
