@@ -308,7 +308,7 @@ No environment variables are needed to install, build or test. The optional ones
 - **Website**: the `sorbet-ui-web` Vercel project builds `apps/web` (settings in `apps/web/vercel.json`: a Next.js static export served with clean URLs) and deploys `main` to https://sorbetui.tahmid.space (also reachable at sorbet-ui-web.vercel.app).
 - Both projects skip a build when `turbo-ignore` finds that neither the app nor its workspace dependencies changed.
 - **Visual review**: the CI workflow publishes Storybook to Chromatic on pushes to `main` and on pull requests from this repo, using the `CHROMATIC_PROJECT_TOKEN` secret.
-- **npm**: Changesets. `.github/workflows/release.yml` opens a Version Packages pull request from the pending changesets; merging it publishes the new versions with provenance and creates GitHub releases. See [TESTING_GUIDE.md](TESTING_GUIDE.md#releasing).
+- **npm**: Changesets. `.github/workflows/release.yml` opens a Version Packages pull request from the pending changesets; merging it publishes new versions and creates GitHub releases. npm provenance is enabled only when the source repository is public. To check the packed artifacts without publishing, run `pnpm build:packages && node scripts/check-npm-pack.mjs`. See [TESTING_GUIDE.md](TESTING_GUIDE.md#releasing).
 
 ## Project structure
 
