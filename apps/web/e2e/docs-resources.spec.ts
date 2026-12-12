@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Locator } from '@playwright/test';
+import { SITE, SPONSOR_LINKS } from '../lib/site';
 
 // Help, support and resources: FAQ, changelog, support cards, footer and /llms.txt.
 const GH = 'https://github.com/tahmidbintaslim/sorbet-ui';
@@ -179,4 +180,16 @@ test('llms.txt: responds with links to every docs page', async ({ request }) => 
   expect(body).toContain('/docs/installation)');
   expect(body).toContain('/docs/components/button)');
   expect(body).toMatch(/^## Getting started$/m);
+});
+
+test('sponsor: lists the free ways to help, and payment buttons only for configured links', async ({ page }) => {
+  await page.goto('/sponsor');
+  await expect(page.getByRole('heading', { level: 1, name: 'Sponsor Sorbet UI' })).toBeVisible();
+  await expect(page.getByTestId('sponsor-star')).toHaveAttribute('href', SITE.github);
+  await expect(page.getByTestId('sponsor-contribute')).toHaveAttribute('href', '/docs/contributing');
+  const configured = [SPONSOR_LINKS.monthly, SPONSOR_LINKS.oneTime].filter(Boolean);
+  await expect(page.getByTestId('sponsor-fund')).toHaveCount(configured.length > 0 ? 1 : 0);
+  if (SPONSOR_LINKS.monthly) await expect(page.getByTestId('sponsor-monthly')).toHaveAttribute('href', SPONSOR_LINKS.monthly);
+  if (SPONSOR_LINKS.oneTime) await expect(page.getByTestId('sponsor-once')).toHaveAttribute('href', SPONSOR_LINKS.oneTime);
+  await expect(page.locator('footer').getByRole('link', { name: 'Sponsor' })).toHaveAttribute('href', '/sponsor');
 });

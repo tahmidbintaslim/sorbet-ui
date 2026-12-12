@@ -16,6 +16,13 @@ export const ISSUE_FORM_LINKS = {
   question: `${SITE.github}/issues/new?template=question.yml`,
 } as const;
 
+// Stripe Payment Links for funding the project (stripe.com Payment Links, no code on our side).
+// Leave a link empty to hide its button: /sponsor then shows only the free ways to help.
+export const SPONSOR_LINKS: { oneTime: string; monthly: string } = {
+  oneTime: '',
+  monthly: '',
+};
+
 // localStorage key for the visitor's color mode (read before paint in app/layout.tsx).
 export const COLOR_MODE_KEY = 'sorbet-color-mode';
 /** The <html> attribute that selects the color scheme (CSS variables theme). */
