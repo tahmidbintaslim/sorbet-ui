@@ -72,7 +72,7 @@ test('start docs: installation shows the release notice and numbered steps per f
   await page.goto('/docs/installation');
   const notice = page.getByTestId('release-notice');
   await expect(notice).toBeVisible();
-  await expect(notice).toContainText('0.1.0 is on npm');
+  await expect(notice).toContainText('0.1.1 is on npm');
   // Three steps plus "Check the result" in the default (Vite) tab.
   const panel = page.getByRole('tabpanel');
   await expect(panel.getByRole('heading', { level: 3 })).toHaveText([

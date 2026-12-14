@@ -186,7 +186,7 @@ export function Hero() {
               </Box>
             </Stack>
             <Typography color="text.secondary" sx={{ mt: 2, fontSize: 14 }}>
-              Version 0.1.0 on npm.{' '}
+              Version 0.1.1 on npm.{' '}
               <Box component={NextLink} href="/docs/installation" sx={{ color: scoop('primary', 'ink'), fontWeight: 600 }}>
                 Installation guide
               </Box>

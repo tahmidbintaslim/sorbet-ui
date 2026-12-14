@@ -207,7 +207,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               component="a"
               href="/docs/changelog"
               clickable
-              label="v0.1.0"
+              label="v0.1.1"
               size="small"
               variant="outlined"
               sx={{ display: { xs: 'none', lg: 'inline-flex' }, fontWeight: 600, mr: 0.5 }}
