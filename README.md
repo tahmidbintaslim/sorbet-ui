@@ -34,6 +34,7 @@ Both deploy from `main` on Vercel.
 - [Tech stack](#tech-stack)
 - [Architecture](#architecture)
 - [Getting started](#getting-started)
+- [Use with AI tools](#use-with-ai-tools)
 - [Tests](#tests)
 - [Deployment](#deployment)
 - [Project structure](#project-structure)
@@ -294,6 +295,15 @@ No environment variables are needed to install, build or test. The optional ones
 | `STORYBOOK_URL`           | `scripts/check-deployed-storybook.mjs` | URL the deploy check tests. Default `https://sorbet-ui.vercel.app`             |
 | `CHROMATIC_PROJECT_TOKEN` | `test.yml` (repository secret)         | Publishes Storybook to Chromatic for visual review                             |
 | `NPM_TOKEN`               | `release.yml` (repository secret)      | Publishes the packages to npm                                                  |
+
+## Use with AI tools
+
+Storybook serves an MCP server (`@storybook/addon-mcp`) that lets an AI agent look up components, props and stories instead of guessing them. `.mcp.json` registers two servers for Claude Code:
+
+- `storybook`: `http://localhost:6006/mcp`, available while `pnpm storybook:dev` runs. It also has the `test-run` tool for story tests and accessibility checks.
+- `storybook-hosted`: the Storybook published from `main` on Chromatic, for docs lookups without a local server.
+
+[AGENTS.md](AGENTS.md) lists the rules an agent follows in this repo.
 
 ## Tests
 
