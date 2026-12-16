@@ -261,6 +261,10 @@ flowchart LR
 
 More detail on the prop API and the variant system is in [API_ARCHITECTURE.md](API_ARCHITECTURE.md).
 
+The overview below adds the docs site's runtime: Vercel, the `/r/*.json` block registry, and the browser-side Sentry, Clarity and Cloudflare Web Analytics. Source: [`docs/architecture.excalidraw`](docs/architecture.excalidraw) (open it at [excalidraw.com](https://excalidraw.com)).
+
+![Sorbet UI architecture: packages, apps and the docs site at runtime](docs/architecture.svg)
+
 ## Getting started
 
 Prerequisites:
@@ -316,6 +320,7 @@ Storybook serves an MCP server (`@storybook/addon-mcp`) that lets an AI agent lo
 
 - **Storybook**: Vercel's GitHub integration builds every push with the settings in `vercel.json` (`turbo run build --filter=docs`, output `apps/docs/storybook-static`). `main` deploys to production at https://sorbet-ui.vercel.app; pull requests get preview deployments, which sit behind Vercel Authentication. After each production deployment, `.github/workflows/storybook-deploy-check.yml` checks that the public URL serves every component.
 - **Website**: the `sorbet-ui-web` Vercel project builds `apps/web` (settings in `apps/web/vercel.json`: a Next.js static export served with clean URLs) and deploys `main` to https://sorbetui.tahmid.space (also reachable at sorbet-ui-web.vercel.app).
+- **Website monitoring** (optional, build-time env vars on the `sorbet-ui-web` project, see `apps/web/.env.example`): `NEXT_PUBLIC_SENTRY_DSN` turns on Sentry error monitoring and 10% tracing; `NEXT_PUBLIC_CLARITY_PROJECT_ID` turns on Microsoft Clarity in production builds. Unset, neither loads.
 - Both projects skip a build when `turbo-ignore` finds that neither the app nor its workspace dependencies changed.
 - **Visual review**: the CI workflow publishes Storybook to Chromatic on pushes to `main` and on pull requests from this repo, using the `CHROMATIC_PROJECT_TOKEN` secret.
 - **npm**: Changesets. `.github/workflows/release.yml` opens a Version Packages pull request from the pending changesets; merging it publishes new versions and creates GitHub releases. npm provenance is enabled only when the source repository is public. To check the packed artifacts without publishing, run `pnpm build:packages && node scripts/check-npm-pack.mjs`. See [TESTING_GUIDE.md](TESTING_GUIDE.md#releasing).
