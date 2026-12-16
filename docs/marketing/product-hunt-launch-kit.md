@@ -24,23 +24,23 @@ Nothing here has been posted or sent. Every post below is a draft for you to edi
 ### Saturday, Dec 19
 
 - **2:45 PM:** be at your computer. Have the posts open and ready to paste.
-- **3:01 PM, live:** Check both Sorbet UI and Tapas UI on Product Hunt. Verify the maker comments and links, then paste each product's own live link into its drafts.
-- **3:05 PM:** Post Sorbet UI on LinkedIn and X first; give Tapas UI its own slot at 3:20 PM. Send Sorbet-specific personal messages only where relevant.
-- **3:30 PM to 6 PM:** Sweep Product Hunt comments for both launches together.
-- **8 PM to 9 PM:** Post the Sorbet X follow-up, then do one shared comment sweep for Sorbet and Tapas. Keep optional community posts separate and product-specific.
-- **Before signing off:** Check both Product Hunt pages for unanswered comments.
+- **3:01 PM, live:** Open Sorbet UI on Product Hunt, verify the maker comment and product links, then paste the live link into the drafts.
+- **3:05 PM:** Post Sorbet UI on LinkedIn and X. Send Sorbet-specific personal messages only where relevant.
+- **3:30 PM to 6 PM:** Check Sorbet UI’s Product Hunt page and answer comments.
+- **8 PM to 9 PM:** Post the Sorbet X follow-up and check for new comments.
+- **Before signing off:** Check Sorbet UI’s Product Hunt page for unanswered comments.
 
 ### Sunday, Dec 20
 
 - **7 AM to 9 AM (US evening):** catch up on comments.
 - **2:59 PM:** Product Hunt day ends.
-- **Evening:** Post the Sorbet thank-you after the Product Hunt day closes. Tapas UI launched alongside Sorbet on Saturday; UML Studio goes live Sunday at 3:01 PM.
+- **Evening:** Post the Sorbet thank-you after its Product Hunt day closes. UML Studio goes live Sunday at 3:01 PM.
 
 ### The week after
 
 - Add the Product Hunt badge to the README and website (Product Hunt gives you the embed code on the page).
 - Publish the DEV article (outline below) on Dec 24 or 25, or later if the holiday timing is inconvenient.
-- Dec 19 is launch day; leave the shared r/webdev Showoff Saturday slot to Tapas UI if using it. Consider a separate Sorbet post later.
+- Optional: use r/webdev Showoff Saturday for Sorbet UI on Dec 19 only if its rules allow. Tapas UI launches separately on Wednesday, Dec 23.
 - Turn useful comments into GitHub issues and reply on Product Hunt when they ship.
 
 ### Product Hunt etiquette
@@ -108,7 +108,7 @@ Body: My MUI dashboards looked dated, and the usual advice was to move to Tailwi
 
 Sorbet UI's Product Hunt day is done. Thank you to everyone who tried it, left a comment or opened an issue. \[One thing you learned from the feedback.\] I'm working through the requests now.
 
-Tapas UI launched alongside Sorbet UI on Saturday. If you build with Next.js and shadcn/ui, I'd love to hear what you think of its launch-page sections too.
+
 
 ### Replies you may need on Product Hunt
 
