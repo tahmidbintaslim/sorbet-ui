@@ -12,7 +12,9 @@
         "^build"
       ],
       "env": [
-        "NODE_ENV"
+        "NODE_ENV",
+        "NEXT_PUBLIC_SENTRY_DSN",
+        "NEXT_PUBLIC_CLARITY_PROJECT_ID"
       ]
     },
     "dev": {
