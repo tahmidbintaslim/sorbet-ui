@@ -15,7 +15,7 @@ React components built on Material UI v7 or v9, with one `variant`, `color` and 
 
 Both deploy from `main` on Vercel.
 
-**Status: 0.1.0 is on npm.** It is the first release, so APIs may still change in 0.x minor versions; [CHANGELOG.md](CHANGELOG.md) lists every change.
+**Status: 0.1.x is on npm.** It is an early release, so APIs may still change in 0.x minor versions; [CHANGELOG.md](CHANGELOG.md) lists every change.
 
 ![Button in all 7 colors and 7 variants, light theme on the left and dark theme on the right](docs/images/buttons-light-dark.png)
 
