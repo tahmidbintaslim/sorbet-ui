@@ -23,7 +23,7 @@
     "@mui/icons-material": "^9.5.0",
     "@mui/material": "^9.5.0",
     "@mui/material-nextjs": "^9.5.0",
-    "@sentry/nextjs": "^11.27.0",
+    "@sentry/react": "^11.27.0",
     "@sorbet-ui/core": "workspace:*",
     "@sorbet-ui/react": "workspace:*",
     "@sorbet-ui/theme": "workspace:*",
