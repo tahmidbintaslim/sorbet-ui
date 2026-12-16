@@ -2,7 +2,7 @@
 
 > Product Hunt launch kit: plan, social posts and marketing copy. Copied on Dec 15, 2026 from the working doc (https://claude.ai/artifact/Ez53TeqQkcNo24CmSAyk8J), which may be newer. Drafts only: nothing here has been posted.
 
-Schedule verified Dec 16, 2026 · Product Hunt launch: Saturday, Dec 19 at 3:01 PM Bangkok (8:01 AM UTC / 12:01 AM Pacific). The Product Hunt day ends Sunday, Dec 20 at 2:59 PM Bangkok.
+Schedule verified Dec 16, 2026 · Product Hunt launch: Monday, Dec 21 at 3:01 PM Bangkok (8:01 AM UTC / 12:01 AM Pacific). The Product Hunt day ends Tuesday, Dec 22 at 2:59 PM Bangkok.
 
 Nothing here has been posted or sent. Every post below is a draft for you to edit and post yourself, or for me to post once you say yes.
 
@@ -10,37 +10,37 @@ Nothing here has been posted or sent. Every post below is a draft for you to edi
 
 - **Website version:** the homepage at sorbetui.tahmid.space still says "Version 0.1.0 on npm". The Product Hunt description, maker comment and npm all say 0.1.1. Fixed in sorbet-ui pull request 88 (Dec 14), which waits for you to merge.
 - **X:** The Product Hunt maker profile lists `@tahmidspace`.
-- **Video (optional):** The [16-second export](images/sorbet-launch-video-1080x1080.mp4) still says Dec 15 on its end card. Don't post it as-is. Use the date-free hero/carousel below, or re-export the video with Dec 19 before uploading it.
+- **Video (optional):** The [16-second export](images/sorbet-launch-video-1080x1080.mp4) still says Dec 15 on its end card. Don't post it as-is. Use the date-free hero/carousel below, or re-export the video with Dec 21 before uploading it.
 
 ## Launch-day plan (Bangkok time)
 
-### Friday, Dec 18
+### Sunday, Dec 20
 
 - Fix the website version line above.
-- Post the LinkedIn teaser (below) in the evening.
+- Post the LinkedIn teaser (below) in the evening, after UML Studio's 3:05 PM launch posts.
 - Write a list of 15 to 25 people to message personally: former colleagues, React or MUI friends, classmates. Personal messages bring most first-hour visits.
 - Turn on Product Hunt notifications on your phone so you see comments.
 
-### Saturday, Dec 19
+### Monday, Dec 21
 
 - **2:45 PM:** be at your computer. Have the posts open and ready to paste.
 - **3:01 PM, live:** Open Sorbet UI on Product Hunt, verify the maker comment and product links, then paste the live link into the drafts.
 - **3:05 PM:** Post Sorbet UI on LinkedIn and X. Send Sorbet-specific personal messages only where relevant.
 - **3:30 PM to 6 PM:** Check Sorbet UI’s Product Hunt page and answer comments.
-- **8 PM to 9 PM:** Post the Sorbet X follow-up and check for new comments.
+- **8 PM to 9 PM:** Post the Sorbet X follow-up and check for comments. Keep the go-anything teaser outside this window.
 - **Before signing off:** Check Sorbet UI’s Product Hunt page for unanswered comments.
 
-### Sunday, Dec 20
+### Tuesday, Dec 22
 
 - **7 AM to 9 AM (US evening):** catch up on comments.
 - **2:59 PM:** Product Hunt day ends.
-- **Evening:** Post the Sorbet thank-you after its Product Hunt day closes. UML Studio goes live Sunday at 3:01 PM.
+- **6 PM:** Post the Sorbet thank-you after its Product Hunt day closes, leaving the 3:05 PM slot for go-anything.
 
 ### The week after
 
 - Add the Product Hunt badge to the README and website (Product Hunt gives you the embed code on the page).
 - Publish the DEV article (outline below) on Dec 24 or 25, or later if the holiday timing is inconvenient.
-- Optional: use r/webdev Showoff Saturday for Sorbet UI on Dec 19 only if its rules allow. Tapas UI launches separately on Wednesday, Dec 23.
+- Optional: use a later r/webdev Showoff Saturday for a separate post-launch follow-up, subject to its rules.
 - Turn useful comments into GitHub issues and reply on Product Hunt when they ship.
 
 ### Product Hunt etiquette
@@ -50,9 +50,9 @@ Nothing here has been posted or sent. Every post below is a draft for you to edi
 
 ## Social posts
 
-### LinkedIn teaser (Friday, Dec 18 evening)
+### LinkedIn teaser (Sunday, Dec 20 evening)
 
-Sorbet UI launches Saturday, Dec 19 on Product Hunt.
+Sorbet UI launches Monday, Dec 21 on Product Hunt.
 
 It started with my own Material UI dashboards. They worked, but they looked dated, and moving to Tailwind or shadcn meant rewriting every screen.
 
@@ -62,7 +62,7 @@ It goes live at 3:01 PM Bangkok time. I'll share the link here when it's up, and
 
 \#react #materialui #opensource
 
-### LinkedIn launch post (Saturday, Dec 19 at 3:05 PM)
+### LinkedIn launch post (Monday, Dec 21 at 3:05 PM)
 
 Sorbet UI is live on Product Hunt today.
 
@@ -80,7 +80,7 @@ It's free, MIT licensed, and I maintain it on my own. I'd love to hear what woul
 
 Image: the square hero image, or images 1, 2 and 3 as a carousel (see Launch images).
 
-### X thread (Saturday, Dec 19 at 3:05 PM)
+### X thread (Monday, Dec 21 at 3:05 PM)
 
 1. I just launched Sorbet UI on Product Hunt. It reskins your Material UI app without rewriting it. \[Product Hunt link\] (attach the wide hero image)
 2. The problem: my MUI dashboards looked dated, and every modern kit I tried meant leaving MUI and rewriting each screen.
@@ -88,7 +88,7 @@ Image: the square hero image, or images 1, 2 and 3 as a carousel (see Launch ima
 4. 30 components share one API: 5 variants, 7 colors, 5 sizes. Light and dark themes are AA contrast checked, and dark mode doesn't flash on server-rendered pages.
 5. 54 copy-paste blocks and 8 templates install with the shadcn CLI. npm i @sorbet-ui/react @sorbet-ui/theme. Free and MIT. Feedback very welcome.
 
-### X follow-up (Saturday, Dec 19 at 8 PM)
+### X follow-up (Monday, Dec 21 at 8 PM)
 
 Morning, US devs. Sorbet UI is on Product Hunt today: one theme swap and your existing Material UI screens look new, light and dark. I'd love to hear what's missing. \[Product Hunt link\]
 
@@ -96,7 +96,7 @@ Morning, US devs. Sorbet UI is on Product Hunt today: one theme swap and your ex
 
 Hey \[name\], I'm launching a small open-source project on Product Hunt today called Sorbet UI. It restyles Material UI apps without a rewrite. If you have a minute, I'd really value your honest take in the comments: \[Product Hunt link\]. No pressure at all, and thanks.
 
-### Reddit, r/reactjs (optional, Saturday, Dec 19 at 8 PM)
+### Reddit, r/reactjs (optional, Monday, Dec 21 at 8 PM)
 
 Read the subreddit's rules on self-promotion before posting. Link GitHub rather than Product Hunt, and write it as a share, not an ad.
 
@@ -104,7 +104,7 @@ Title: I built a theme layer that reskins an existing Material UI app without a 
 
 Body: My MUI dashboards looked dated, and the usual advice was to move to Tailwind or shadcn and rewrite every screen. I went the other way: Sorbet UI is a CSS-variables theme plus 30 components on top of Material UI v7 and v9. Swap the theme and stock MUI components restyle. Dark mode is right on server-rendered pages before JavaScript loads, and every color pair is checked for WCAG AA. It's MIT and early (0.1.1), so I'd like to hear where it breaks on your app. GitHub: github.com/tahmidbintaslim/sorbet-ui
 
-### Thank-you post (Sunday, Dec 20 evening)
+### Thank-you post (Tuesday, Dec 22 at 6 PM)
 
 Sorbet UI's Product Hunt day is done. Thank you to everyone who tried it, left a comment or opened an issue. \[One thing you learned from the feedback.\] I'm working through the requests now.
 
@@ -181,7 +181,7 @@ npm i @sorbet-ui/react @sorbet-ui/theme
 
 All screens are real renders of Sorbet UI 0.1.1 components and themes. The files are in `docs/marketing/images/`.
 
-**1. Hero, square, for LinkedIn and the Friday teaser.** Sorbet components in light and dark:
+**1. Hero, square, for LinkedIn and the Sunday teaser.** Sorbet components in light and dark:
 
 ![Modern UI for your Material UI app: Sorbet UI in light and dark](images/sorbet-1-hero-1080x1080.png)
 
@@ -199,4 +199,4 @@ All screens are real renders of Sorbet UI 0.1.1 components and themes. The files
 
 On LinkedIn, the three square images work as one carousel post in the order 1, 2, 3.
 
-**Launch video, square, 16 seconds (old export; do not post).** The [existing video](images/sorbet-launch-video-1080x1080.mp4) has an obsolete Dec 15 end card. Re-export with Dec 19 or use the date-free images above.
+**Launch video, square, 16 seconds (old export; do not post).** The [existing video](images/sorbet-launch-video-1080x1080.mp4) has an obsolete Dec 15 end card. Re-export with Dec 21 or use the date-free images above.
