@@ -5,11 +5,11 @@ React components built on Material UI v7 or v9, with one `variant`, `color` and 
 [![npm](https://img.shields.io/npm/v/@sorbet-ui/react?label=%40sorbet-ui%2Freact&color=cb3837&logo=npm)](https://www.npmjs.com/package/@sorbet-ui/react)
 [![npm downloads](https://img.shields.io/npm/dm/@sorbet-ui/react?color=cb3837)](https://www.npmjs.com/package/@sorbet-ui/react)
 [![CI](https://github.com/tahmidbintaslim/sorbet-ui/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/tahmidbintaslim/sorbet-ui/actions/workflows/test.yml)
-[![Website](https://img.shields.io/badge/docs-sorbetui.tahmid.space-ec4899)](https://sorbetui.tahmid.space)
+[![Website](https://img.shields.io/badge/docs-sorbet.tahmid.space-ec4899)](https://sorbet.tahmid.space)
 [![Storybook](https://img.shields.io/badge/Storybook-live-FF4785?logo=storybook&logoColor=white)](https://sorbet-ui.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Website: [sorbetui.tahmid.space](https://sorbetui.tahmid.space)**. Docs, live playgrounds, 54 copy-paste blocks, free templates and a demo app.
+**Website: [sorbet.tahmid.space](https://sorbet.tahmid.space)**. Docs, live playgrounds, 54 copy-paste blocks, free templates and a demo app.
 **Storybook: [sorbet-ui.vercel.app](https://sorbet-ui.vercel.app)**. Every component with live controls, 425 stories in all.
 **Figma: [Sorbet UI design system](https://www.figma.com/design/JdYLF3RT16hzJxiSuRr6Ql/Sorbet-UI-%E2%80%94-Design-System)**. Tokens, variants and components to match the code.
 
@@ -104,7 +104,7 @@ npm install @sorbet-ui/react @sorbet-ui/theme \
 Or add a `SorbetProvider` (the theme in light, dark or system mode) to an existing project with the shadcn CLI:
 
 ```bash
-npx shadcn@latest add https://sorbetui.tahmid.space/r/theme.json
+npx shadcn@latest add https://sorbet.tahmid.space/r/theme.json
 ```
 
 Material UI, MUI X Date Pickers, Emotion and dayjs are peer dependencies, so your app keeps a single copy of each. `@sorbet-ui/react` needs React 19 and either Material UI 7 with MUI X Date Pickers 8, or Material UI 9 with MUI X Date Pickers 9 (CI tests both). `@sorbet-ui/theme` works with React 18 or 19.
@@ -149,7 +149,7 @@ const theme = createSorbetTheme({ colorSchemeSelector: 'data-mode' });
 </ThemeProvider>;
 ```
 
-Add MUI's `InitColorSchemeScript` (same `attribute`) to the page so the saved mode applies before paint. Guides for Next.js, React Router, dark mode and theming are on the [website](https://sorbetui.tahmid.space/docs/theming); more examples are in [DOCUMENTATION.md](DOCUMENTATION.md) and the [Storybook](https://sorbet-ui.vercel.app).
+Add MUI's `InitColorSchemeScript` (same `attribute`) to the page so the saved mode applies before paint. Guides for Next.js, React Router, dark mode and theming are on the [website](https://sorbet.tahmid.space/docs/theming); more examples are in [DOCUMENTATION.md](DOCUMENTATION.md) and the [Storybook](https://sorbet-ui.vercel.app).
 
 ### Next.js App Router
 
@@ -319,7 +319,7 @@ Storybook serves an MCP server (`@storybook/addon-mcp`) that lets an AI agent lo
 ## Deployment
 
 - **Storybook**: Vercel's GitHub integration builds every push with the settings in `vercel.json` (`turbo run build --filter=docs`, output `apps/docs/storybook-static`). `main` deploys to production at https://sorbet-ui.vercel.app; pull requests get preview deployments, which sit behind Vercel Authentication. After each production deployment, `.github/workflows/storybook-deploy-check.yml` checks that the public URL serves every component.
-- **Website**: the `sorbet-ui-web` Vercel project builds `apps/web` (settings in `apps/web/vercel.json`: a Next.js static export served with clean URLs) and deploys `main` to https://sorbetui.tahmid.space (also reachable at sorbet-ui-web.vercel.app).
+- **Website**: the `sorbet-ui-web` Vercel project builds `apps/web` (settings in `apps/web/vercel.json`: a Next.js static export served with clean URLs) and deploys `main` to https://sorbet.tahmid.space (also reachable at sorbet-ui-web.vercel.app).
 - **Website monitoring** (optional, build-time env vars on the `sorbet-ui-web` project, see `apps/web/.env.example`): `NEXT_PUBLIC_SENTRY_DSN` turns on Sentry error monitoring and 10% tracing; `NEXT_PUBLIC_CLARITY_PROJECT_ID` turns on Microsoft Clarity in production builds. Unset, neither loads.
 - Both projects skip a build when `turbo-ignore` finds that neither the app nor its workspace dependencies changed.
 - **Visual review**: the CI workflow publishes Storybook to Chromatic on pushes to `main` and on pull requests from this repo, using the `CHROMATIC_PROJECT_TOKEN` secret.

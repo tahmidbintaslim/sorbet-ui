@@ -15,4 +15,4 @@ colorScaleForMode('primary', true).contrastText; // dark-mode text on a solid fi
 
 Every color pair used by the components is checked against WCAG AA in `src/contrast.test.ts`.
 
-Website: https://sorbetui.tahmid.space · Source: https://github.com/tahmidbintaslim/sorbet-ui · MIT licensed.
+Website: https://sorbet.tahmid.space · Source: https://github.com/tahmidbintaslim/sorbet-ui · MIT licensed.

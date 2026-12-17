@@ -1,5 +1,5 @@
 // shadcn registry naming, shared by the site UI. scripts/gen-registry.mjs writes the items.
-export const REGISTRY_URL = 'https://sorbetui.tahmid.space/r';
+export const REGISTRY_URL = 'https://sorbet.tahmid.space/r';
 
 /** HeroCentered -> hero-centered. Keep in sync with scripts/gen-registry.mjs. */
 export const registryName = (id: string) =>
