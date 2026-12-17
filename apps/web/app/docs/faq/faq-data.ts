@@ -26,7 +26,7 @@ export const FAQ: FaqGroup[] = [
       {
         id: 'npm',
         q: 'Can I install it from npm?',
-        a: 'Yes. Version 0.1.0 is on npm: install @sorbet-ui/react and @sorbet-ui/theme with their peers (Material UI, MUI X Date Pickers, Emotion and dayjs). The installation guide has the exact commands.',
+        a: 'Yes. Version 0.1.1 is on npm: install @sorbet-ui/react and @sorbet-ui/theme with their peers (Material UI, MUI X Date Pickers, Emotion and dayjs). The installation guide has the exact commands.',
         links: [{ href: '/docs/installation', label: 'Installation' }],
       },
       {
@@ -145,7 +145,7 @@ export const FAQ: FaqGroup[] = [
       {
         id: 'production',
         q: 'Is it ready for production?',
-        a: 'It is an early release: 0.1.0 is the first version on npm, and one person maintains it. The components are tested (unit tests, Storybook interaction tests and axe in light and dark), but 0.x minor versions can change APIs, so pin the version and read the changelog when you upgrade.',
+        a: 'It is an early release: 0.1.1 is the current version on npm, and one person maintains it. The components are tested (unit tests, Storybook interaction tests and axe in light and dark), but 0.x minor versions can change APIs, so pin the version and read the changelog when you upgrade.',
         links: [{ href: '/docs/changelog', label: 'Changelog' }],
       },
       {

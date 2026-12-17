@@ -29,7 +29,7 @@ test('faq: a question opens and closes from the keyboard', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(q).toHaveAttribute('aria-expanded', 'true');
   const panel = page.locator(`#${await q.getAttribute('aria-controls')}`);
-  await expect(panel).toContainText('Version 0.1.0 is on npm');
+  await expect(panel).toContainText('Version 0.1.1 is on npm');
   await page.keyboard.press('Space');
   await expect(q).toHaveAttribute('aria-expanded', 'false');
 });

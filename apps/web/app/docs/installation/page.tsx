@@ -195,9 +195,9 @@ export default function Installation() {
   return (
     <GuidePage href={HREF} toc={[...TOC]} doodle="cone" aside="first scoop">
       <Alert color="info" variant="soft" data-testid="release-notice">
-        <AlertTitle>Version 0.1.0 is on npm</AlertTitle>
+        <AlertTitle>Version 0.1.1 is on npm</AlertTitle>
         Install <code>@sorbet-ui/react</code> and <code>@sorbet-ui/theme</code> with npm, pnpm, Yarn
-        or Bun. This is the first release, so APIs may still change in 0.x minor versions; the{' '}
+        or Bun. This is an early release, so APIs may still change in 0.x minor versions; the{' '}
         <Link href="/docs/changelog" color="inherit" sx={{ fontWeight: 600 }}>changelog</Link> lists every change.
       </Alert>
 
