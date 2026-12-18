@@ -5,17 +5,17 @@ React components built on Material UI v7 or v9, with one `variant`, `color` and 
 [![npm](https://img.shields.io/npm/v/@sorbet-ui/react?label=%40sorbet-ui%2Freact&color=cb3837&logo=npm)](https://www.npmjs.com/package/@sorbet-ui/react)
 [![npm downloads](https://img.shields.io/npm/dm/@sorbet-ui/react?color=cb3837)](https://www.npmjs.com/package/@sorbet-ui/react)
 [![CI](https://github.com/tahmidbintaslim/sorbet-ui/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/tahmidbintaslim/sorbet-ui/actions/workflows/test.yml)
-[![Website](https://img.shields.io/badge/docs-sorbetui.tahmid.space-ec4899)](https://sorbetui.tahmid.space)
+[![Website](https://img.shields.io/badge/docs-sorbet.tahmid.space-ec4899)](https://sorbet.tahmid.space)
 [![Storybook](https://img.shields.io/badge/Storybook-live-FF4785?logo=storybook&logoColor=white)](https://sorbet-ui.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Website: [sorbetui.tahmid.space](https://sorbetui.tahmid.space)**. Docs, live playgrounds, 54 copy-paste blocks, free templates and a demo app.
+**Website: [sorbet.tahmid.space](https://sorbet.tahmid.space)**. Docs, live playgrounds, 54 copy-paste blocks, free templates and a demo app.
 **Storybook: [sorbet-ui.vercel.app](https://sorbet-ui.vercel.app)**. Every component with live controls, 425 stories in all.
 **Figma: [Sorbet UI design system](https://www.figma.com/design/JdYLF3RT16hzJxiSuRr6Ql/Sorbet-UI-%E2%80%94-Design-System)**. Tokens, variants and components to match the code.
 
 Both deploy from `main` on Vercel.
 
-**Status: 0.1.0 is on npm.** It is the first release, so APIs may still change in 0.x minor versions; [CHANGELOG.md](CHANGELOG.md) lists every change.
+**Status: 0.1.x is on npm.** It is an early release, so APIs may still change in 0.x minor versions; [CHANGELOG.md](CHANGELOG.md) lists every change.
 
 ![Button in all 7 colors and 7 variants, light theme on the left and dark theme on the right](docs/images/buttons-light-dark.png)
 
@@ -34,6 +34,7 @@ Both deploy from `main` on Vercel.
 - [Tech stack](#tech-stack)
 - [Architecture](#architecture)
 - [Getting started](#getting-started)
+- [Use with AI tools](#use-with-ai-tools)
 - [Tests](#tests)
 - [Deployment](#deployment)
 - [Project structure](#project-structure)
@@ -103,7 +104,7 @@ npm install @sorbet-ui/react @sorbet-ui/theme \
 Or add a `SorbetProvider` (the theme in light, dark or system mode) to an existing project with the shadcn CLI:
 
 ```bash
-npx shadcn@latest add https://sorbetui.tahmid.space/r/theme.json
+npx shadcn@latest add https://sorbet.tahmid.space/r/theme.json
 ```
 
 Material UI, MUI X Date Pickers, Emotion and dayjs are peer dependencies, so your app keeps a single copy of each. `@sorbet-ui/react` needs React 19 and either Material UI 7 with MUI X Date Pickers 8, or Material UI 9 with MUI X Date Pickers 9 (CI tests both). `@sorbet-ui/theme` works with React 18 or 19.
@@ -148,7 +149,7 @@ const theme = createSorbetTheme({ colorSchemeSelector: 'data-mode' });
 </ThemeProvider>;
 ```
 
-Add MUI's `InitColorSchemeScript` (same `attribute`) to the page so the saved mode applies before paint. Guides for Next.js, React Router, dark mode and theming are on the [website](https://sorbetui.tahmid.space/docs/theming); more examples are in [DOCUMENTATION.md](DOCUMENTATION.md) and the [Storybook](https://sorbet-ui.vercel.app).
+Add MUI's `InitColorSchemeScript` (same `attribute`) to the page so the saved mode applies before paint. Guides for Next.js, React Router, dark mode and theming are on the [website](https://sorbet.tahmid.space/docs/theming); more examples are in [DOCUMENTATION.md](DOCUMENTATION.md) and the [Storybook](https://sorbet-ui.vercel.app).
 
 ### Next.js App Router
 
@@ -260,6 +261,10 @@ flowchart LR
 
 More detail on the prop API and the variant system is in [API_ARCHITECTURE.md](API_ARCHITECTURE.md).
 
+The overview below adds the docs site's runtime: Vercel, the `/r/*.json` block registry, and the browser-side Sentry, Clarity and Cloudflare Web Analytics. Source: [`docs/architecture.excalidraw`](docs/architecture.excalidraw) (open it at [excalidraw.com](https://excalidraw.com)).
+
+![Sorbet UI architecture: packages, apps and the docs site at runtime](docs/architecture.svg)
+
 ## Getting started
 
 Prerequisites:
@@ -295,6 +300,15 @@ No environment variables are needed to install, build or test. The optional ones
 | `CHROMATIC_PROJECT_TOKEN` | `test.yml` (repository secret)         | Publishes Storybook to Chromatic for visual review                             |
 | `NPM_TOKEN`               | `release.yml` (repository secret)      | Publishes the packages to npm                                                  |
 
+## Use with AI tools
+
+Storybook serves an MCP server (`@storybook/addon-mcp`) that lets an AI agent look up components, props and stories instead of guessing them. `.mcp.json` registers two servers for Claude Code:
+
+- `storybook`: `http://localhost:6006/mcp`, available while `pnpm storybook:dev` runs. It also has the `test-run` tool for story tests and accessibility checks.
+- `storybook-hosted`: the Storybook published from `main` on Chromatic, for docs lookups without a local server.
+
+[AGENTS.md](AGENTS.md) lists the rules an agent follows in this repo.
+
 ## Tests
 
 - 913 unit tests in 36 files (Vitest, Testing Library, jsdom), including the component tests, light/dark rendering of components and the core variant helpers, a CommonJS `require()` check of the built bundle (skipped until `pnpm build:packages` has run), and 212 contrast checks for the tokens.
@@ -305,7 +319,8 @@ No environment variables are needed to install, build or test. The optional ones
 ## Deployment
 
 - **Storybook**: Vercel's GitHub integration builds every push with the settings in `vercel.json` (`turbo run build --filter=docs`, output `apps/docs/storybook-static`). `main` deploys to production at https://sorbet-ui.vercel.app; pull requests get preview deployments, which sit behind Vercel Authentication. After each production deployment, `.github/workflows/storybook-deploy-check.yml` checks that the public URL serves every component.
-- **Website**: the `sorbet-ui-web` Vercel project builds `apps/web` (settings in `apps/web/vercel.json`: a Next.js static export served with clean URLs) and deploys `main` to https://sorbetui.tahmid.space (also reachable at sorbet-ui-web.vercel.app).
+- **Website**: the `sorbet-ui-web` Vercel project builds `apps/web` (settings in `apps/web/vercel.json`: a Next.js static export served with clean URLs) and deploys `main` to https://sorbet.tahmid.space (also reachable at sorbet-ui-web.vercel.app).
+- **Website monitoring** (optional, build-time env vars on the `sorbet-ui-web` project, see `apps/web/.env.example`): `NEXT_PUBLIC_SENTRY_DSN` turns on Sentry error monitoring and 10% tracing; `NEXT_PUBLIC_CLARITY_PROJECT_ID` turns on Microsoft Clarity in production builds. Unset, neither loads.
 - Both projects skip a build when `turbo-ignore` finds that neither the app nor its workspace dependencies changed.
 - **Visual review**: the CI workflow publishes Storybook to Chromatic on pushes to `main` and on pull requests from this repo, using the `CHROMATIC_PROJECT_TOKEN` secret.
 - **npm**: Changesets. `.github/workflows/release.yml` opens a Version Packages pull request from the pending changesets; merging it publishes new versions and creates GitHub releases. npm provenance is enabled only when the source repository is public. To check the packed artifacts without publishing, run `pnpm build:packages && node scripts/check-npm-pack.mjs`. See [TESTING_GUIDE.md](TESTING_GUIDE.md#releasing).

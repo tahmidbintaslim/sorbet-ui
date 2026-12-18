@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Check the [FAQ](https://sorbetui.tahmid.space/docs/faq) and [existing issues](https://github.com/tahmidbintaslim/sorbet-ui/issues) first. This issue is public, so leave out secrets and personal information. Report vulnerabilities through the [private reporting path](https://github.com/tahmidbintaslim/sorbet-ui/security/advisories/new).
+        Check the [FAQ](https://sorbet.tahmid.space/docs/faq) and [existing issues](https://github.com/tahmidbintaslim/sorbet-ui/issues) first. This issue is public, so leave out secrets and personal information. Report vulnerabilities through the [private reporting path](https://github.com/tahmidbintaslim/sorbet-ui/security/advisories/new).
   - type: textarea
     id: question
     attributes:

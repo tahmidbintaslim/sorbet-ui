@@ -9,7 +9,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync }
 import { join } from 'node:path';
 
 // Absolute URL the items point at (registryDependencies). Override for local testing.
-const BASE = (process.env.REGISTRY_URL ?? 'https://sorbetui.tahmid.space').replace(/\/$/, '');
+const BASE = (process.env.REGISTRY_URL ?? 'https://sorbet.tahmid.space').replace(/\/$/, '');
 const SCHEMA = 'https://ui.shadcn.com/schema/registry-item.json';
 const out = new URL('../public/r/', import.meta.url).pathname;
 const blocksDir = new URL('../blocks/', import.meta.url).pathname;

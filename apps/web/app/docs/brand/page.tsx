@@ -28,13 +28,11 @@ const FLAVOR_NAME: Record<Scoop, string> = {
 };
 const SHADES = [100, 300, 500, 700] as const;
 
-// The mark from components/Logo.tsx, written out with its token colors.
-const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Sorbet UI">
-  <circle cx="11" cy="13" r="7" fill="${colorPalette.primary[300]}"/>
-  <circle cx="21" cy="13" r="7" fill="${colorPalette.secondary[300]}"/>
-  <circle cx="16" cy="7.5" r="6.5" fill="${colorPalette.danger[300]}"/>
-  <path d="M8.5 17.5h15L16 30z" fill="${colorPalette.warning[300]}"/>
-  <path d="M8.5 17.5h15L16 30z" fill="none" stroke="${colorPalette.warning[500]}" stroke-opacity=".35"/>
+// The mark from components/Logo.tsx (Figma brand file, "02 Sorbet UI" > 0 Brand).
+const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Sorbet UI">
+  <rect width="96" height="96" rx="21" fill="#E8456B"/>
+  <path d="M28.5 52.5h39L48 82.5z" fill="#FFD9A8" stroke="#FFD9A8" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="48" cy="36" r="21" fill="#FFF6EC"/>
 </svg>`;
 
 const DOODLES: DoodleName[] = ['cone', 'popsicle', 'jar', 'waffle', 'sundae', 'emptyCone'];
@@ -185,7 +183,7 @@ export default function Page() {
 
       <Section id="logo" title="Logo">
         <p>
-          The mark is three stacked scoops (sky, violet and raspberry) on a mango cone. It is a small inline SVG, so it stays sharp at any size and renders without a request.
+          The mark is one cream scoop on a peach cone, on a raspberry tile. It is a small inline SVG, so it stays sharp at any size and renders without a request.
         </p>
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2, my: 3 }}>
           <LogoTile dark={false} />
@@ -193,7 +191,7 @@ export default function Page() {
         </Box>
         <H3 id="logo-svg">The SVG</H3>
         <p>
-          There is no separate logo file to download yet. Copy the markup below; it is the same drawing as the site&apos;s <code>Logo</code> component, with its token colors filled in.
+          There is no separate logo file to download yet. Copy the markup below; it is the same drawing as the site&apos;s <code>Logo</code> component and the favicon.
         </p>
         <CodeBlock code={LOGO_SVG} title="sorbet-ui-logo.svg" label="Sorbet UI logo SVG" />
         <H3 id="logo-sizes">Sizes</H3>

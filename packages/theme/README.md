@@ -38,4 +38,4 @@ Switch with MUI's `useColorScheme().setMode('dark' | 'light' | 'system')`. Sorbe
 
 Extend a theme with MUI's `createTheme(lightTheme, { ... })`. Importing the package also adds the Sorbet variants (`soft`, `ghost`, `plain`, ...) to MUI's TypeScript types.
 
-Docs: https://sorbetui.tahmid.space/docs/theming · Source: https://github.com/tahmidbintaslim/sorbet-ui · MIT licensed.
+Docs: https://sorbet.tahmid.space/docs/theming · Source: https://github.com/tahmidbintaslim/sorbet-ui · MIT licensed.

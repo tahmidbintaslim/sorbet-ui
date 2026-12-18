@@ -1,15 +1,11 @@
-// Brand mark: three stacked sorbet scoops in the token palette.
-// Pure SVG so it renders on the server and inherits size from props.
-import { colorPalette as P } from '@sorbet-ui/tokens';
-
+// Brand mark: one scoop on a cone on a pink tile, the same drawing as app/icon.svg
+// (Figma brand file, "02 Sorbet UI" > 0 Brand). Pure SVG so it renders on the server.
 export default function Logo({ size = 28 }: { size?: number }) {
   return (
-    <svg className="logo" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <circle cx="11" cy="13" r="7" fill={P.primary[300]} />
-      <circle cx="21" cy="13" r="7" fill={P.secondary[300]} />
-      <circle cx="16" cy="7.5" r="6.5" fill={P.danger[300]} />
-      <path d="M8.5 17.5h15L16 30z" fill={P.warning[300]} />
-      <path d="M8.5 17.5h15L16 30z" fill="none" stroke={P.warning[500]} strokeOpacity=".35" />
+    <svg className="logo" width={size} height={size} viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+      <rect width="96" height="96" rx="21" fill="#E8456B" />
+      <path d="M28.5 52.5h39L48 82.5z" fill="#FFD9A8" stroke="#FFD9A8" strokeWidth="4.5" strokeLinejoin="round" />
+      <circle cx="48" cy="36" r="21" fill="#FFF6EC" />
     </svg>
   );
 }

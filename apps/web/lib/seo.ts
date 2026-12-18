@@ -3,7 +3,7 @@
 import type { Metadata } from 'next';
 import { SITE } from './site';
 
-export const SITE_URL = 'https://sorbetui.tahmid.space';
+export const SITE_URL = 'https://sorbet.tahmid.space';
 // 1200×630 social card (public/og.png).
 const OG_IMAGE = { url: '/og.png', width: 1200, height: 630, alt: `${SITE.name}: ${SITE.tagline}` };
 
