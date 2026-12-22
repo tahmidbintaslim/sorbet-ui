@@ -965,6 +965,19 @@ export const SEARCH_INDEX: SearchEntry[] = [
     "hint": "Brand assets"
   },
   {
+    "title": "Privacy",
+    "href": "/docs/privacy",
+    "group": "Guides",
+    "hint": "Guide",
+    "keywords": "What this website collects when you visit, and which services receive it."
+  },
+  {
+    "title": "Questions",
+    "href": "/docs/privacy#questions",
+    "group": "Guides",
+    "hint": "Privacy"
+  },
+  {
     "title": "All components",
     "href": "/docs/components",
     "group": "Components",
