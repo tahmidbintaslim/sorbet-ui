@@ -8,9 +8,9 @@ Nothing here has been posted or sent. Every post below is a draft for you to edi
 
 ## Fix before launch
 
-- **Website version:** the homepage at sorbetui.tahmid.space still says "Version 0.1.0 on npm". The Product Hunt description, maker comment and npm all say 0.1.1. Fixed in sorbet-ui pull request 88 (Dec 14), which waits for you to merge.
+- **Website version:** the homepage at sorbetui.tahmid.space still says "Version 0.1.0 on npm". The Product Hunt description, maker comment and npm all say 0.1.1. Fixed in sorbet-ui pull request 88, which you merged on Dec 17.
 - **X:** The Product Hunt maker profile lists `@tahmidspace`.
-- **Video (optional):** The [16-second export](images/sorbet-launch-video-1080x1080.mp4) still says Dec 15 on its end card. Don't post it as-is. Use the date-free hero/carousel below, or re-export the video with Dec 21 before uploading it.
+- **Video (optional):** The [16-second export](images/sorbet-launch-video-1080x1080.mp4) was re-exported on Dec 18 and its end card says Dec 21. It's ready to upload.
 
 ## Launch-day plan (Bangkok time)
 
@@ -199,4 +199,4 @@ All screens are real renders of Sorbet UI 0.1.1 components and themes. The files
 
 On LinkedIn, the three square images work as one carousel post in the order 1, 2, 3.
 
-**Launch video, square, 16 seconds (old export; do not post).** The [existing video](images/sorbet-launch-video-1080x1080.mp4) has an obsolete Dec 15 end card. Re-export with Dec 21 or use the date-free images above.
+**Launch video, square, 16 seconds.** The [video](images/sorbet-launch-video-1080x1080.mp4) walks through the theme switch and ends on "Live on Product Hunt · Dec 21". Re-exported Dec 18.
