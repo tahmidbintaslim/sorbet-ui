@@ -67,6 +67,7 @@ const FOOTER: { title: string; links: { href: string; label: string }[] }[] = [
       { href: ISSUE_FORM_LINKS.bug, label: 'Report a bug' },
       { href: '/docs/contributing', label: 'Contributing' },
       { href: `${SITE.github}/security/advisories/new`, label: 'Security' },
+      { href: '/docs/privacy', label: 'Privacy' },
     ],
   },
 ];

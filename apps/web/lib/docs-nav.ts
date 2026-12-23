@@ -70,6 +70,7 @@ export const DOCS_NAV: DocGroup[] = [
       page('/docs/changelog', 'Changelog', 'What changed in each release.'),
       page('/docs/contributing', 'Contributing', 'Report a bug, propose a component, or send a pull request.'),
       page('/docs/brand', 'Brand assets', 'The Sorbet UI name, logo and colors, and how to use them.'),
+      page('/docs/privacy', 'Privacy', 'What this website collects when you visit, and which services receive it.'),
     ],
   },
 ];
