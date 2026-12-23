@@ -11,7 +11,8 @@ React components built on Material UI v7 or v9, with one `variant`, `color` and 
 
 **Website: [sorbet.tahmid.space](https://sorbet.tahmid.space)**. Docs, live playgrounds, 54 copy-paste blocks, free templates and a demo app.
 **Storybook: [sorbet-ui.vercel.app](https://sorbet-ui.vercel.app)**. Every component with live controls, 425 stories in all.
-**Figma: [Sorbet UI design system](https://www.figma.com/design/JdYLF3RT16hzJxiSuRr6Ql/Sorbet-UI-%E2%80%94-Design-System)**. Tokens, variants and components to match the code.
+**Figma: [Sorbet UI design system](https://www.figma.com/design/JdYLF3RT16hzJxiSuRr6Ql/Sorbet-UI-%E2%80%94-Design-System)**. Tokens, light and dark modes, every component and the homepage.
+**Handover: [HANDOVER.md](HANDOVER.md)**. Where everything lives, how to release, and open items.
 
 Both deploy from `main` on Vercel.
 
