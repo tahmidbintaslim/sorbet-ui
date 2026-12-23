@@ -16,16 +16,17 @@ Where everything lives, how to ship a change, and what is still open. Last updat
 
 ## The Figma file
 
-| Page         | Contents                                                                                                           |
-| ------------ | ------------------------------------------------------------------------------------------------------------------ |
-| Cover        | Title card                                                                                                         |
-| Foundations  | Variables: Primitives, Theme (Light / Dark modes), Accent (one mode per color), Spacing and radius; 15 text styles |
-| Button       | Button set: 7 variants × 5 sizes, plus an overview                                                                 |
-| Data display | Badge, Chip, Avatar, Card, Tooltip, Skeleton, Table                                                                |
-| Inputs       | TextField, Select, Autocomplete, DatePicker, Checkbox, Radio, Switch, Slider, Rating, ToggleButtonGroup            |
-| Feedback     | Alert, Progress, Snackbar, Dialog, Drawer, Popover                                                                 |
-| Navigation   | Tabs, Breadcrumbs, Pagination, Stepper, Accordion, Menu                                                            |
-| Website      | Homepage, light and dark                                                                                           |
+| Page          | Contents                                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Cover         | Title card                                                                                                         |
+| Foundations   | Variables: Primitives, Theme (Light / Dark modes), Accent (one mode per color), Spacing and radius; 15 text styles |
+| Button        | Button set: 7 variants × 5 sizes, plus an overview                                                                 |
+| Data display  | Badge, Chip, Avatar, Card, Tooltip, Skeleton, Table                                                                |
+| Inputs        | TextField, Select, Autocomplete, DatePicker, Checkbox, Radio, Switch, Slider, Rating, ToggleButtonGroup            |
+| Feedback      | Alert, Progress, Snackbar, Dialog, Drawer, Popover                                                                 |
+| Navigation    | Tabs, Breadcrumbs, Pagination, Stepper, Accordion, Menu                                                            |
+| Website       | Homepage, light and dark                                                                                           |
+| Website pages | Docs (Introduction, Button), Blocks, Templates, Demo, Sponsor, Support: light-theme captures of the live site      |
 
 Every component is bound to the variables. To change a component's color, set the **Accent** mode on the instance (primary, secondary, success, warning, danger, info, neutral); to preview dark mode, set the **Theme** mode on the frame. Component descriptions name the matching React component. The Figma components are a design reference: the code in `packages/react` is what ships, and Storybook shows every real state.
 
