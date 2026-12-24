@@ -978,6 +978,19 @@ export const SEARCH_INDEX: SearchEntry[] = [
     "hint": "Privacy"
   },
   {
+    "title": "Terms",
+    "href": "/docs/terms",
+    "group": "Guides",
+    "hint": "Guide",
+    "keywords": "The terms for using this website and the Sorbet UI packages."
+  },
+  {
+    "title": "Questions",
+    "href": "/docs/terms#questions",
+    "group": "Guides",
+    "hint": "Terms"
+  },
+  {
     "title": "All components",
     "href": "/docs/components",
     "group": "Components",
