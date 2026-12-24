@@ -68,6 +68,7 @@ const FOOTER: { title: string; links: { href: string; label: string }[] }[] = [
       { href: '/docs/contributing', label: 'Contributing' },
       { href: `${SITE.github}/security/advisories/new`, label: 'Security' },
       { href: '/docs/privacy', label: 'Privacy' },
+      { href: '/docs/terms', label: 'Terms' },
     ],
   },
 ];
