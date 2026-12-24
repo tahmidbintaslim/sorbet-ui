@@ -183,9 +183,11 @@ export default function BeforeAfter() {
         </Box>
         {/* Default MUI theme (front layer, clipped to the handle) */}
         {/* Hidden from assistive tech: it duplicates the Sorbet layer's content, and it shows
-            MUI's stock theme on purpose (including pairs below AA, which is the "before"). */}
+            MUI's stock theme on purpose (including pairs below AA, which is the "before").
+            inert keeps its duplicate controls out of the tab order as well. */}
         <Box
           aria-hidden
+          inert
           data-ba-layer="default"
           sx={{ position: 'absolute', inset: 0, zIndex: 1, isolation: 'isolate', overflow: 'hidden' }}
           style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
