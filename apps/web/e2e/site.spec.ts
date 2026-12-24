@@ -1375,3 +1375,10 @@ test('landing: the Stepper, Accordion and Menu demos work from the keyboard and 
   await expect(order.getByTestId('order-status')).toContainText('Refunded');
   await expect(trigger).toBeFocused();
 });
+
+test('landing: the hidden "before" layer of the theme comparison takes no keyboard focus', async ({ page }) => {
+  await stubGitHub(page.context());
+  await page.goto('/');
+  // aria-hidden alone left its duplicate controls in the tab order.
+  await expect(page.locator('[data-ba-layer="default"]').first()).toHaveAttribute('inert', '');
+});
