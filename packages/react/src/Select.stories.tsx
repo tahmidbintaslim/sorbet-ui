@@ -1,5 +1,5 @@
 import { Box, Stack, Typography } from '@mui/material';
-import { Meta, StoryObj } from 'storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { MenuItem, Select } from './Select';
 

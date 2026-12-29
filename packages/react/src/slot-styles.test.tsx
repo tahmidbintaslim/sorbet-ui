@@ -86,6 +86,31 @@ describe('size reaches the slot in every variant', () => {
     );
   });
 
+  it('renders a dot Badge small and without content', () => {
+    render(
+      <Badge variant="dot" size="md" badgeContent={4} data-testid="b">
+        x
+      </Badge>
+    );
+    const badge = slotStyle(screen.getByTestId('b'), ' .MuiBadge-badge');
+    expect(badge).toMatchObject({ height: '10px', 'min-width': '10px' });
+    expect(screen.queryByText('4')).toBeNull();
+  });
+
+  it("maps MUI's severity to a Sorbet color, and lets color win", () => {
+    render(
+      <>
+        <Alert severity="error" data-testid="severity" />
+        <Alert color="danger" data-testid="danger" />
+        <Alert severity="error" color="success" data-testid="both" />
+        <Alert color="success" data-testid="success" />
+      </>
+    );
+    const cls = (id: string) => screen.getByTestId(id).className;
+    expect(cls('severity')).toBe(cls('danger'));
+    expect(cls('both')).toBe(cls('success'));
+  });
+
   it('keeps space between a dialog title and its content', () => {
     render(
       <Dialog open data-testid="d">

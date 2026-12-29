@@ -12,7 +12,7 @@
     "test-storybook": "vitest run --project=storybook",
     "test-storybook:coverage": "vitest --project=storybook --coverage",
     "lint": "eslint .storybook",
-    "type-check": "echo 'Storybook type-check skipped'",
+    "type-check": "tsc -p tsconfig.stories.json",
     "clean": "rm -rf dist storybook-static"
   },
   "devDependencies": {

@@ -1,7 +1,7 @@
 import { Box, Stack, Typography } from '@mui/material';
 import { srOnly } from '@sorbet-ui/core';
 import * as React from 'react';
-import { Meta, StoryObj } from 'storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { Button } from './Button';
 import { Card } from './Card';

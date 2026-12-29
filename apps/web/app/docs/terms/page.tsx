@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMeta({
   path: '/docs/terms',
 });
 
-// DRAFT for the owner to read before it goes live. Keep it in step with LICENSE, /sponsor and /docs/privacy.
+// Keep it in step with LICENSE, /sponsor and /docs/privacy.
 const TERMS: { id: string; title: string; body: ReactNode }[] = [
   {
     id: 'license',

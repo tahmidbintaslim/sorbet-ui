@@ -1,6 +1,6 @@
 import { Box, Step, StepLabel, Stack, Typography } from '@mui/material';
 import * as React from 'react';
-import { Meta, StoryObj } from 'storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent } from 'storybook/test';
 import { Button } from './Button';
 import { Stepper, StepperColor, StepperStep, StepperVariant } from './Stepper';

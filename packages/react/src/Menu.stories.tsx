@@ -1,6 +1,6 @@
 import { Box, Divider, ListItemIcon, ListItemText, Stack, Typography } from '@mui/material';
 import * as React from 'react';
-import { Meta, StoryObj } from 'storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, screen, userEvent, waitFor } from 'storybook/test';
 import { Button } from './Button';
 import { Menu, MenuColor, MenuProps, MenuVariant } from './Menu';

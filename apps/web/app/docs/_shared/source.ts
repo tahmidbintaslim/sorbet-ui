@@ -26,7 +26,7 @@ export function componentNames(): string[] {
 }
 
 function firstDefault(src: string, prop: string, file: string) {
-  const m = src.match(new RegExp(`\\b${prop} = '([a-z]+)'`));
+  const m = src.match(new RegExp(`\\b${prop} = (?:.*\\?\\? )?'([a-z]+)'`));
   if (!m) throw new Error(`docs: no default ${prop} found in packages/react/src/${file}.tsx`);
   return m[1];
 }

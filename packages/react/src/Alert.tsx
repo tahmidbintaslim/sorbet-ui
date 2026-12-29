@@ -24,8 +24,10 @@ type SorbetSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 export interface AlertProps extends Omit<MuiAlertProps, 'variant' | 'color' | 'severity'> {
   /** Visual style variant */
   variant?: SorbetVariant;
-  /** Color scheme */
+  /** Color scheme. Defaults to the severity's color, then `info`. */
   color?: SorbetColor;
+  /** MUI's severity: sets the color and icon. `error` is Sorbet's `danger`. */
+  severity?: MuiAlertProps['severity'];
   /** Alert size */
   size?: SorbetSize;
   /** Show loading state */
@@ -213,7 +215,8 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   (
     {
       variant = 'soft',
-      color = 'info',
+      severity,
+      color = (severity === 'error' ? 'danger' : severity) ?? 'info',
       size = 'md',
       loading = false,
       disableAnimation = false,

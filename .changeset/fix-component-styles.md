@@ -11,3 +11,4 @@ Fix component styles that were silently dropped, and make Table work without ext
 - `disableAnimation` now works on Dialog, Drawer and Popover.
 - Table sorts and selects by itself when `sortBy` or `selected` is not passed. Clicking a checkbox no longer triggers `onRowClick`, and the page stays in range when the data shrinks. `index` in callbacks is now the row's index in `data`.
 - Radio, Checkbox and Switch: clearer unchecked borders and consistent label spacing.
+- Badge has a `dot` variant. Alert accepts MUI's `severity` (`error` maps to `danger`).

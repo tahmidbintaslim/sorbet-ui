@@ -84,6 +84,7 @@ import BadgeInteractive from '@/docs-examples/badge/03-interactive';
 import BadgeVariantsAndColors from '@/docs-examples/badge/04-variants-and-colors';
 import BadgeSizes from '@/docs-examples/badge/05-sizes';
 import BadgePulseAndLoading from '@/docs-examples/badge/06-pulse-and-loading';
+import BadgeDot from '@/docs-examples/badge/07-dot';
 import ChipVariants from '@/docs-examples/chip/01-variants';
 import ChipColors from '@/docs-examples/chip/02-colors';
 import ChipSizes from '@/docs-examples/chip/03-sizes';
@@ -296,6 +297,7 @@ export const EXAMPLE_COMPONENTS: Record<string, Record<string, ComponentType>> =
     "variants-and-colors": BadgeVariantsAndColors,
     "sizes": BadgeSizes,
     "pulse-and-loading": BadgePulseAndLoading,
+    "dot": BadgeDot,
   },
   "chip": {
     "variants": ChipVariants,

@@ -1,5 +1,5 @@
 import { Box, CardContent, CardHeader, Stack, Typography } from '@mui/material';
-import { Meta, StoryObj } from 'storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { Card } from './Card';
 
@@ -26,10 +26,6 @@ const meta = {
     loading: {
       control: { type: 'boolean' },
       description: 'Show loading overlay',
-    },
-    hoverable: {
-      control: { type: 'boolean' },
-      description: 'Add hover effect',
     },
     clickable: {
       control: { type: 'boolean' },
@@ -255,28 +251,6 @@ export const Sizes: Story = {
 // INTERACTIVE STATES
 // =============================================================================
 
-export const Hoverable: Story = {
-  render: () => (
-    <Stack spacing={3}>
-      <Typography variant="subtitle2" color="text.secondary">
-        Hover Effect
-      </Typography>
-      <Stack direction="row" spacing={2}>
-        <Card variant="outlined" hoverable sx={{ width: 200 }}>
-          <CardContent>
-            <Typography variant="body2">Hover me!</Typography>
-          </CardContent>
-        </Card>
-        <Card variant="soft" hoverable sx={{ width: 200 }}>
-          <CardContent>
-            <Typography variant="body2">Hover me!</Typography>
-          </CardContent>
-        </Card>
-      </Stack>
-    </Stack>
-  ),
-};
-
 export const Clickable: Story = {
   render: () => (
     <Stack spacing={3}>
@@ -393,7 +367,7 @@ export const FullDemo: Story = {
           <Card variant="outlined" sx={{ width: 100 }}>
             <CardContent>Normal</CardContent>
           </Card>
-          <Card variant="outlined" hoverable sx={{ width: 100 }}>
+          <Card variant="outlined" clickable sx={{ width: 100 }}>
             <CardContent>Hover</CardContent>
           </Card>
           <Card variant="outlined" loading sx={{ width: 100, height: 60 }}>

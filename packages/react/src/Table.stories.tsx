@@ -1,6 +1,6 @@
 import { Box, Chip, Stack, Typography } from '@mui/material';
 import * as React from 'react';
-import { Meta, StoryObj } from 'storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent } from 'storybook/test';
 import { Table, TableColumn } from './Table';
 
@@ -187,10 +187,10 @@ const meta = {
       description: 'Loading state',
     },
   },
-} satisfies Meta<typeof Table>;
+} satisfies Meta<typeof Table<User>>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof Table<User>>;
 
 // =============================================================================
 // VARIANT STORIES

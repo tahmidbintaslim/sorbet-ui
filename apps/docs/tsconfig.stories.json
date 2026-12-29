@@ -1,0 +1,11 @@
+{
+  "extends": "../../packages/react/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@storybook/react-vite": ["./node_modules/@storybook/react-vite"]
+    }
+  },
+  "include": ["../../packages/react/src/**/*.stories.tsx"],
+  "exclude": ["node_modules"]
+}

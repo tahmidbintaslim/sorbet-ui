@@ -445,6 +445,11 @@ export const EXAMPLES: Record<string, ExampleMeta[]> = {
       "id": "pulse-and-loading",
       "title": "Pulse and loading",
       "description": "pulse draws attention (it stays still for reduced motion); loading swaps the content for a spinner."
+    },
+    {
+      "id": "dot",
+      "title": "Status dot",
+      "description": "variant dot shows a small dot instead of a number. Say the status in text too."
     }
   ],
   "chip": [
@@ -493,12 +498,12 @@ export const EXAMPLES: Record<string, ExampleMeta[]> = {
     {
       "id": "sortable",
       "title": "Sortable",
-      "description": "The table reports the requested sort; you sort the rows. Click a header to try it."
+      "description": "Add sortable and the table sorts itself. To sort on a server, pass sortBy, sortDirection and onSortChange."
     },
     {
       "id": "selectable",
       "title": "Selectable",
-      "description": "selectable adds checkboxes. Selection is controlled through selected and onSelectionChange."
+      "description": "selectable adds checkboxes. The table keeps the selection itself, or you control it with selected and onSelectionChange."
     },
     {
       "id": "pagination",

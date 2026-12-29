@@ -1795,6 +1795,13 @@ export const SEARCH_INDEX: SearchEntry[] = [
     "keywords": "pulse draws attention (it stays still for reduced motion); loading swaps the content for a spinner."
   },
   {
+    "title": "Status dot",
+    "href": "/docs/components/badge#dot",
+    "group": "Examples",
+    "hint": "Badge",
+    "keywords": "variant dot shows a small dot instead of a number. Say the status in text too."
+  },
+  {
     "title": "Variants",
     "href": "/docs/components/chip#variants",
     "group": "Examples",
@@ -1855,14 +1862,14 @@ export const SEARCH_INDEX: SearchEntry[] = [
     "href": "/docs/components/table#sortable",
     "group": "Examples",
     "hint": "Table",
-    "keywords": "The table reports the requested sort; you sort the rows. Click a header to try it."
+    "keywords": "Add sortable and the table sorts itself. To sort on a server, pass sortBy, sortDirection and onSortChange."
   },
   {
     "title": "Selectable",
     "href": "/docs/components/table#selectable",
     "group": "Examples",
     "hint": "Table",
-    "keywords": "selectable adds checkboxes. Selection is controlled through selected and onSelectionChange."
+    "keywords": "selectable adds checkboxes. The table keeps the selection itself, or you control it with selected and onSelectionChange."
   },
   {
     "title": "Pagination",
