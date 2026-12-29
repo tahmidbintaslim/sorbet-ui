@@ -4,8 +4,8 @@ import {
   TextField as MuiTextField,
   TextFieldProps as MuiTextFieldProps,
 } from '@mui/material';
+import { fieldSizes, fieldStyles } from './internal/fieldStyles';
 import { styled } from './internal/styled';
-import { animations, colors, colorScaleForMode, sizing, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 
 // =============================================================================
@@ -32,50 +32,6 @@ export interface TextFieldProps extends Omit<MuiTextFieldProps, 'variant' | 'siz
 }
 
 // =============================================================================
-// STYLE UTILITIES
-// =============================================================================
-
-const getColorScale = (color: SorbetColor, isDark: boolean) => colorScaleForMode(color, isDark);
-
-const sizeConfig = {
-  xs: {
-    height: sizing.componentSizes.input.xs,
-    fontSize: typography.fontSize.xs,
-    padding: `${sizing.spacing[1]} ${sizing.spacing[2]}`,
-    labelSize: typography.fontSize.xs,
-    borderRadius: sizing.radius.sm,
-  },
-  sm: {
-    height: sizing.componentSizes.input.sm,
-    fontSize: typography.fontSize.sm,
-    padding: `${sizing.spacing[1]} ${sizing.spacing[3]}`,
-    labelSize: typography.fontSize.xs,
-    borderRadius: sizing.radius.md,
-  },
-  md: {
-    height: sizing.componentSizes.input.md,
-    fontSize: typography.fontSize.base,
-    padding: `${sizing.spacing[2]} ${sizing.spacing[3]}`,
-    labelSize: typography.fontSize.sm,
-    borderRadius: sizing.radius.md,
-  },
-  lg: {
-    height: sizing.componentSizes.input.lg,
-    fontSize: typography.fontSize.lg,
-    padding: `${sizing.spacing[2]} ${sizing.spacing[4]}`,
-    labelSize: typography.fontSize.base,
-    borderRadius: sizing.radius.lg,
-  },
-  xl: {
-    height: sizing.componentSizes.input.xl,
-    fontSize: typography.fontSize.xl,
-    padding: `${sizing.spacing[3]} ${sizing.spacing[5]}`,
-    labelSize: typography.fontSize.lg,
-    borderRadius: sizing.radius.lg,
-  },
-};
-
-// =============================================================================
 // STYLED COMPONENT
 // =============================================================================
 
@@ -89,176 +45,16 @@ const StyledTextField = styled(MuiTextField, {
   shouldForwardProp: (prop) =>
     !['sorbetVariant', 'sorbetColor', 'sorbetSize'].includes(prop as string),
 })<StyledProps>(({ theme, sorbetVariant, sorbetColor, sorbetSize }) => {
-  const colorScale = getColorScale(sorbetColor, theme.palette.mode === 'dark');
-  const sizeStyles = sizeConfig[sorbetSize];
-  const isDark = theme.palette.mode === 'dark';
-
-  const baseStyles = {
-    '& .MuiInputBase-root': {
-      fontFamily: typography.fontFamily.sans,
-      fontSize: sizeStyles.fontSize,
-      minHeight: sizeStyles.height,
-      borderRadius: sizeStyles.borderRadius,
-      transition: animations.transitions.input,
-      '& input': {
-        padding: sizeStyles.padding,
-      },
-    },
-    '& .MuiInputLabel-root': {
-      fontSize: sizeStyles.labelSize,
-      fontWeight: typography.fontWeight.medium,
-      color: isDark ? colors.semantic.neutral[400] : colors.semantic.neutral[600],
-      // The unshrunk label sits over the lighter neutral[700] hover surface.
-      ...(isDark &&
-        sorbetVariant === 'soft' && {
-          '&[data-shrink="false"]:not(.Mui-focused):not(.Mui-error):not(.Mui-disabled)': {
-            color: colors.semantic.neutral[300],
-          },
-        }),
-      '&.Mui-focused': {
-        color: colorScale.main,
-      },
-      '&.Mui-error': {
-        color: colorScaleForMode('danger', isDark).main,
-      },
-    },
-    '& .MuiFormHelperText-root': {
-      fontSize: typography.fontSize.xs,
-      marginTop: sizing.spacing[1],
-    },
-    '& .MuiInputBase-root.Mui-disabled': {
-      opacity: 0.5,
-      cursor: 'not-allowed',
-    },
-    '& .MuiInputAdornment-root': {
-      color: isDark ? colors.semantic.neutral[400] : colors.semantic.neutral[500],
-    },
-  };
-
-  const variantStyles = {
-    solid: {
-      '& .MuiInputBase-root': {
-        backgroundColor: colorScale.alpha12,
-        '& fieldset': {
-          borderWidth: '2px',
-          borderColor: 'transparent',
-        },
-        '&:hover:not(.Mui-disabled):not(.Mui-focused)': {
-          backgroundColor: colorScale.alpha20,
-        },
-        '&.Mui-focused': {
-          backgroundColor: colorScale.alpha12,
-          '& fieldset': {
-            borderColor: colorScale.main,
-          },
-        },
-        '&.Mui-error': {
-          backgroundColor: colors.semantic.danger.alpha12,
-          '& fieldset': {
-            borderColor: colorScaleForMode('danger', isDark).main,
-          },
-        },
-      },
-    },
-    soft: {
-      '& .MuiInputBase-root': {
-        backgroundColor: isDark ? colors.semantic.neutral[800] : colors.semantic.neutral[100],
-        '& fieldset': {
-          borderWidth: '2px',
-          borderColor: isDark ? colors.semantic.neutral[700] : colors.semantic.neutral[200],
-        },
-        '&:hover:not(.Mui-disabled):not(.Mui-focused)': {
-          backgroundColor: isDark ? colors.semantic.neutral[700] : colors.semantic.neutral[200],
-          '& fieldset': {
-            borderColor: colorScale.light,
-          },
-        },
-        '&.Mui-focused': {
-          backgroundColor: isDark ? colors.semantic.neutral[900] : colors.backgrounds.light.paper,
-          '& fieldset': {
-            borderColor: colorScale.main,
-          },
-        },
-        '&.Mui-error': {
-          '& fieldset': {
-            borderColor: colorScaleForMode('danger', isDark).main,
-          },
-        },
-      },
-    },
-    outlined: {
-      '& .MuiInputBase-root': {
-        backgroundColor: 'transparent',
-        '& fieldset': {
-          borderWidth: '2px',
-          borderColor: isDark ? colors.semantic.neutral[600] : colors.semantic.neutral[300],
-        },
-        '&:hover:not(.Mui-disabled):not(.Mui-focused)': {
-          '& fieldset': {
-            borderColor: colorScale.light,
-          },
-        },
-        '&.Mui-focused': {
-          '& fieldset': {
-            borderColor: colorScale.main,
-          },
-        },
-        '&.Mui-error': {
-          '& fieldset': {
-            borderColor: colorScaleForMode('danger', isDark).main,
-          },
-        },
-      },
-    },
-    ghost: {
-      '& .MuiInputBase-root': {
-        backgroundColor: 'transparent',
-        '& fieldset': {
-          borderWidth: '2px',
-          borderColor: 'transparent',
-        },
-        '&:hover:not(.Mui-disabled):not(.Mui-focused)': {
-          backgroundColor: isDark ? colors.semantic.neutral[800] : colors.semantic.neutral[100],
-        },
-        '&.Mui-focused': {
-          backgroundColor: 'transparent',
-          '& fieldset': {
-            borderColor: colorScale.main,
-          },
-        },
-        '&.Mui-error': {
-          '& fieldset': {
-            borderColor: colorScaleForMode('danger', isDark).main,
-          },
-        },
-      },
-    },
-    plain: {
-      '& .MuiInputBase-root': {
-        backgroundColor: 'transparent',
-        borderRadius: 0,
-        '&:before': {
-          borderBottom: `2px solid ${isDark ? colors.semantic.neutral[600] : colors.semantic.neutral[300]}`,
-        },
-        '&:hover:not(.Mui-disabled):before': {
-          borderBottom: `2px solid ${colorScale.light}`,
-        },
-        '&:after': {
-          borderBottom: `2px solid ${colorScale.main}`,
-        },
-        '&.Mui-error:after': {
-          borderBottom: `2px solid ${colorScaleForMode('danger', isDark).main}`,
-        },
-      },
-      '& .MuiInputLabel-root': {
-        fontSize: sizeStyles.labelSize,
-      },
-    },
-  };
-
+  const field = fieldStyles({
+    variant: sorbetVariant,
+    color: sorbetColor,
+    size: sorbetSize,
+    isDark: theme.palette.mode === 'dark',
+  });
   return {
-    ...baseStyles,
-    ...variantStyles[sorbetVariant],
+    '& .MuiInputBase-root': field.root,
+    '& .MuiInputLabel-root': field.label,
+    '& .MuiFormHelperText-root': field.helperText,
   };
 });
 
@@ -320,7 +116,7 @@ export const TextField = React.forwardRef<HTMLDivElement, TextFieldProps>(
       <InputAdornment position="start">
         {loading ? (
           <CircularProgress
-            size={size === 'xs' || size === 'sm' ? 14 : size === 'md' ? 16 : 20}
+            size={fieldSizes[size].iconSize - 4}
             color="inherit"
             aria-label="Loading"
           />
@@ -348,13 +144,10 @@ export const TextField = React.forwardRef<HTMLDivElement, TextFieldProps>(
             withAdornments(externalInput(ownerState) as Record<string, unknown>)
         : withAdornments(externalInput as Record<string, unknown> | undefined);
 
-    // Use MUI's standard variant for plain (underline style), outlined for others
-    const muiVariant = variant === 'plain' ? 'standard' : 'outlined';
-
     return (
       <StyledTextField
         ref={ref}
-        variant={muiVariant}
+        variant="outlined"
         sorbetVariant={variant}
         sorbetColor={color}
         sorbetSize={size}

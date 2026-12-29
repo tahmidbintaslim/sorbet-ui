@@ -18,3 +18,24 @@ export const styled = ((
   const create = muiStyled(tag, options) as unknown as (...styles: unknown[]) => unknown;
   return (...styles: unknown[]) => create(...styles.map(wrap));
 }) as typeof muiStyled;
+
+type StyleObject = Record<string, unknown>;
+
+const isStyleObject = (value: unknown): value is StyleObject =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/**
+ * Merges style objects slot by slot, later ones winning. Spreading them instead would
+ * let a variant's `'& .slot'` rule drop everything the base styles set on that slot.
+ */
+export function mergeStyles(...styles: StyleObject[]): any {
+  const out: StyleObject = {};
+  for (const style of styles) {
+    for (const [key, value] of Object.entries(style)) {
+      const current = out[key];
+      out[key] =
+        isStyleObject(current) && isStyleObject(value) ? mergeStyles(current, value) : value;
+    }
+  }
+  return out;
+}

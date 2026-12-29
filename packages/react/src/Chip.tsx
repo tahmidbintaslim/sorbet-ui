@@ -1,5 +1,5 @@
 import { CircularProgress, Chip as MuiChip, ChipProps as MuiChipProps } from '@mui/material';
-import { styled } from './internal/styled';
+import { mergeStyles, styled } from './internal/styled';
 import { animations, colors, colorScaleForMode, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 
@@ -73,7 +73,7 @@ const StyledChip = styled(MuiChip, {
     fontWeight: typography.fontWeight.medium,
     fontFamily: typography.fontFamily.sans,
     borderRadius: sizeStyles.borderRadius,
-    padding: `0 ${sizeStyles.paddingX}px`,
+    padding: `0 ${sizeStyles.paddingX / 2}px`,
     transition: $disableAnimation ? 'none' : animations.transitions.button,
     // Loading is signalled by the spinner and aria-busy, not by fading the label,
     // which would drop it below 4.5:1.
@@ -86,11 +86,12 @@ const StyledChip = styled(MuiChip, {
     },
     '& .MuiChip-icon': {
       fontSize: sizeStyles.iconSize,
-      marginLeft: sizeStyles.paddingX / 2,
+      color: 'inherit',
+      margin: 0,
     },
     '& .MuiChip-deleteIcon': {
       fontSize: sizeStyles.iconSize,
-      marginRight: sizeStyles.paddingX / 2,
+      margin: 0,
       transition: $disableAnimation ? 'none' : animations.transitions.button,
     },
   };
@@ -170,11 +171,7 @@ const StyledChip = styled(MuiChip, {
     },
   };
 
-  return {
-    ...baseStyles,
-    ...variantStyles[sorbetVariant],
-    ...disabledStyles,
-  };
+  return mergeStyles(baseStyles, variantStyles[sorbetVariant], disabledStyles);
 });
 
 // =============================================================================

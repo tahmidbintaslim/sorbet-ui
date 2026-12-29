@@ -230,8 +230,10 @@ const EllipsisButton = styled(IconButton, {
   const size = sizeConfig[$size];
 
   return {
-    width: size.fontSize + 8,
-    height: size.fontSize + 8,
+    // 24px is the smallest target WCAG 2.2 allows.
+    width: Math.max(24, size.fontSize + 8),
+    height: Math.max(24, size.fontSize + 8),
+    padding: 0,
     fontSize: size.fontSize,
     color: isDark ? neutralScale[400] : neutralScale[600],
     '&:hover': {
@@ -366,7 +368,8 @@ export const Breadcrumbs = React.forwardRef<HTMLElement, BreadcrumbsProps>(
             sx={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: sizeConfig[size].gap / 2,
+              // A string: sx multiplies a bare number by the theme spacing.
+              gap: `${sizeConfig[size].gap / 2}px`,
               fontSize: sizeConfig[size].fontSize,
               fontWeight: typography.fontWeight.medium,
               color: 'text.primary',

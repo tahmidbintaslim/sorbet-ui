@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { describe, expect, it, vi } from 'vitest';
+import { colorScaleForMode } from '@sorbet-ui/tokens';
 import { Autocomplete, AutocompleteOption } from './Autocomplete';
 
 expect.extend(toHaveNoViolations);
@@ -75,15 +76,15 @@ describe('Autocomplete', () => {
   });
 
   describe('Theme colors', () => {
-    it('fills a solid danger field with the Sorbet danger palette', () => {
-      const { container } = render(
-        <Autocomplete options={options} label="Danger" color="danger" variant="solid" />
+    it('tints a solid danger field with the Sorbet danger palette', () => {
+      render(<Autocomplete options={options} label="Danger" color="danger" variant="solid" />);
+      // the danger color at 12%, the same fill as a solid TextField
+      const css = Array.from(document.head.querySelectorAll('style'), (s) => s.textContent).join(
+        ''
       );
-      // danger main (#e11d48) with white text, not the old hard-coded MUI blue
-      expect(container.querySelector('.MuiOutlinedInput-root')).toHaveStyle({
-        backgroundColor: 'rgb(225, 29, 72)',
-        color: 'rgb(255, 255, 255)',
-      });
+      expect(css.replace(/\s/g, '')).toContain(
+        `background-color:${colorScaleForMode('danger', false).alpha12.replace(/\s/g, '')}`
+      );
     });
 
     it('does not fade a disabled field with opacity', () => {

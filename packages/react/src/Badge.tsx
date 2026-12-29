@@ -1,5 +1,5 @@
 import { CircularProgress, Badge as MuiBadge, BadgeProps as MuiBadgeProps } from '@mui/material';
-import { styled } from './internal/styled';
+import { mergeStyles, styled } from './internal/styled';
 import { animations, colors, colorScaleForMode, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 
@@ -129,10 +129,7 @@ const StyledBadge = styled(MuiBadge, {
     },
   };
 
-  return {
-    ...baseStyles,
-    ...variantStyles[sorbetVariant],
-  };
+  return mergeStyles(baseStyles, variantStyles[sorbetVariant]);
 });
 
 // =============================================================================

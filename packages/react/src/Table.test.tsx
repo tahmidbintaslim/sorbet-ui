@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { Table, TableColumn } from './Table';
@@ -223,5 +223,91 @@ describe('Table', () => {
     );
     expect(screen.getByRole('region', { name: 'Users' })).toBeInTheDocument();
     expect(screen.getByRole('table', { name: 'Users' })).toBeInTheDocument();
+  });
+
+  const firstColumn = () =>
+    screen.getAllByRole('row').slice(1).map((row) => within(row).getAllByRole('cell')[0].textContent);
+
+  it('does not fire onRowClick when a row checkbox is ticked', async () => {
+    const onRowClick = vi.fn();
+    render(<Table data={testData} columns={testColumns} selectable onRowClick={onRowClick} />);
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Select row 0' }));
+    expect(onRowClick).not.toHaveBeenCalled();
+  });
+
+  it('goes back to the last page that has rows when the data shrinks', async () => {
+    const props = { columns: testColumns, pagination: true, rowsPerPage: 2, rowsPerPageOptions: [2] };
+    const { rerender } = render(<Table data={testData} {...props} />);
+    await userEvent.click(screen.getByRole('button', { name: /next page/i }));
+    expect(screen.getByText('Bob Johnson')).toBeInTheDocument();
+    rerender(<Table data={testData.slice(0, 1)} {...props} />);
+    expect(screen.getByText('John Doe')).toBeInTheDocument();
+  });
+
+  it('passes the index in data, not on the page, to onRowClick', async () => {
+    const onRowClick = vi.fn();
+    render(
+      <Table
+        data={testData}
+        columns={testColumns}
+        pagination
+        rowsPerPage={2}
+        rowsPerPageOptions={[2]}
+        onRowClick={onRowClick}
+      />
+    );
+    await userEvent.click(screen.getByRole('button', { name: /next page/i }));
+    await userEvent.click(screen.getByText('Bob Johnson'));
+    expect(onRowClick).toHaveBeenCalledWith(testData[2], 2);
+  });
+
+  it('sorts on its own when sorting is not controlled', async () => {
+    const data = [
+      { name: 'b', n: 10 },
+      { name: 'a', n: 9 },
+      { name: 'c', n: null },
+    ];
+    render(
+      <Table
+        data={data}
+        columns={[
+          { id: 'name', header: 'Name', accessor: 'name' },
+          { id: 'n', header: 'Count', accessor: 'n' },
+        ]}
+        sortable
+      />
+    );
+    expect(firstColumn()).toEqual(['b', 'a', 'c']);
+    await userEvent.click(screen.getByRole('button', { name: 'Count' }));
+    expect(firstColumn()).toEqual(['a', 'b', 'c']);
+    // Numbers compare as numbers, and empty cells stay last in both directions.
+    await userEvent.click(screen.getByRole('button', { name: /Count/ }));
+    expect(firstColumn()).toEqual(['b', 'a', 'c']);
+  });
+
+  it('leaves the row order alone when sorting is controlled', async () => {
+    const onSortChange = vi.fn();
+    render(<Table data={testData} columns={testColumns} sortable onSortChange={onSortChange} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Name' }));
+    expect(onSortChange).toHaveBeenCalledWith('name', 'asc');
+    expect(firstColumn()).toEqual(['John Doe', 'Jane Smith', 'Bob Johnson']);
+  });
+
+  it('keeps its own selection when selected is not passed', async () => {
+    const onSelectionChange = vi.fn();
+    render(
+      <Table
+        data={testData}
+        columns={testColumns}
+        selectable
+        sortable
+        onSelectionChange={onSelectionChange}
+      />
+    );
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Select row 0' }));
+    expect(onSelectionChange).toHaveBeenCalledWith(['0']);
+    // The selection follows the row, not its position.
+    await userEvent.click(screen.getByRole('button', { name: 'Name' }));
+    expect(screen.getByRole('row', { name: /John Doe/ })).toHaveClass('Mui-selected');
   });
 });

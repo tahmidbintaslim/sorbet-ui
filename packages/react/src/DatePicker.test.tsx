@@ -97,8 +97,10 @@ describe('DatePicker', () => {
           <DatePicker label="Date" variant="solid" color="danger" value={dayjs('2024-01-15')} />
         </ThemeProvider>
       );
-      const field = cssFor('.MuiPickersOutlinedInput-root');
-      expect(field).toContain(`background-color:${scale.main}`);
+      const field = cssFor('.MuiPickersInputBase-root');
+      expect(field.replace(/\s/g, '')).toContain(
+        `background-color:${scale.alpha12.replace(/\s/g, '')}`
+      );
       expect(field).toContain('.MuiPickersOutlinedInput-notchedOutline');
 
       await userEvent.click(screen.getByRole('button'));

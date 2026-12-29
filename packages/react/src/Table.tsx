@@ -1,6 +1,5 @@
 import {
   Box,
-  Checkbox,
   CircularProgress,
   Table as MuiTable,
   TableBody as MuiTableBody,
@@ -14,6 +13,8 @@ import {
   Typography,
 } from '@mui/material';
 import { keyframes } from '@mui/material/styles';
+import { Checkbox } from './Checkbox';
+import { LoadingOverlay } from './internal/LoadingOverlay';
 import { styled } from './internal/styled';
 import { colors, colorScaleForMode, radius, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
@@ -56,7 +57,10 @@ export interface TableProps<T = unknown> extends Omit<MuiTableProps, 'size'> {
   size?: SorbetSize;
   /** Enable row selection */
   selectable?: boolean;
-  /** Enable sorting */
+  /**
+   * Make column headers sort. The table sorts the rows itself unless you pass
+   * `sortBy` or `onSortChange`; then you own the order.
+   */
   sortable?: boolean;
   /** Enable pagination */
   pagination?: boolean;
@@ -70,7 +74,7 @@ export interface TableProps<T = unknown> extends Omit<MuiTableProps, 'size'> {
   stickyHeader?: boolean;
   /** Row key accessor */
   getRowId?: (row: T, index: number) => string;
-  /** Selected row IDs (controlled) */
+  /** Selected row IDs. Leave it out to let the table keep its own selection. */
   selected?: string[];
   /** Selection change handler */
   onSelectionChange?: (selectedIds: string[]) => void;
@@ -107,6 +111,9 @@ const sizeConfig = {
   lg: { padding: '16px 20px', fontSize: 15, headerFontSize: 14 },
   xl: { padding: '20px 24px', fontSize: 16, headerFontSize: 15 },
 };
+
+// The box is as tall as a line of text needs; more padding would stretch the row.
+const checkboxCell = { padding: '0 0 0 8px', width: 48 };
 
 // =============================================================================
 // LOADING ANIMATION
@@ -233,6 +240,17 @@ const StyledTableHead = styled(MuiTableHead, {
       ...baseHeadStyles,
       ...variantHeadStyles,
     },
+    '& .MuiTableCell-paddingCheckbox.MuiTableCell-head': {
+      ...checkboxCell,
+      // The box would be the header's own color on a solid header.
+      ...($variant === 'solid' && {
+        '& .MuiCheckbox-root > div': {
+          color: colorScale.contrastText,
+          borderColor: colorScale.contrastText,
+          backgroundColor: 'transparent',
+        },
+      }),
+    },
     backgroundColor: variantStyles[$variant].backgroundColor,
   };
 });
@@ -250,13 +268,12 @@ const StyledTableBody = styled(MuiTableBody, {
       transition: 'background-color 0.15s ease',
       ...($striped && {
         '&:nth-of-type(odd)': {
-          backgroundColor: isDark ? colors.neutral.alpha8 : colors.neutral.alpha12,
+          backgroundColor: isDark ? colors.neutral.alpha20 : colors.neutral.alpha12,
         },
       }),
       ...($hoverable && {
         '&:hover': {
           backgroundColor: isDark ? colorScale.alpha16 : colorScale.alpha8,
-          cursor: 'pointer',
         },
       }),
       '&[data-clickable="true"]': {
@@ -273,6 +290,7 @@ const StyledTableBody = styled(MuiTableBody, {
         },
       },
     },
+    '& .MuiTableCell-paddingCheckbox.MuiTableCell-body': checkboxCell,
     '& .MuiTableCell-body': {
       padding: size.padding,
       fontSize: size.fontSize,
@@ -297,16 +315,6 @@ const EmptyState = styled(Box)(({ theme }) => ({
   color: theme.palette.mode === 'dark' ? colors.neutral[400] : colors.neutral[500],
 }));
 
-const LoadingOverlay = styled(Box)({
-  position: 'absolute',
-  inset: 0,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  backgroundColor: 'rgba(255, 255, 255, 0.7)',
-  zIndex: 10,
-});
-
 // =============================================================================
 // HELPER FUNCTIONS
 // =============================================================================
@@ -316,6 +324,18 @@ function getCellValue<T>(row: T, column: TableColumn<T>): unknown {
     return column.accessor(row);
   }
   return row[column.accessor as keyof T];
+}
+
+/** Ascending or descending order; empty values go last either way. */
+function compareValues(a: unknown, b: unknown, direction: 'asc' | 'desc'): number {
+  const emptyA = a === null || a === undefined || a === '';
+  const emptyB = b === null || b === undefined || b === '';
+  if (emptyA || emptyB) return Number(emptyA) - Number(emptyB);
+  const order =
+    typeof a === 'string' || typeof b === 'string'
+      ? String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' })
+      : Number(a) - Number(b);
+  return direction === 'asc' ? order : -order;
 }
 
 // =============================================================================
@@ -337,10 +357,10 @@ function TableInner<T>(
     hoverable = true,
     stickyHeader = false,
     getRowId = (_, index) => String(index),
-    selected = [],
+    selected: selectedProp,
     onSelectionChange,
-    sortBy,
-    sortDirection = 'asc',
+    sortBy: sortByProp,
+    sortDirection: sortDirectionProp = 'asc',
     onSortChange,
     onRowClick,
     rowsPerPage: initialRowsPerPage = 10,
@@ -357,6 +377,20 @@ function TableInner<T>(
 ) {
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(initialRowsPerPage);
+  const [ownSelected, setOwnSelected] = React.useState<string[]>([]);
+  const [ownSort, setOwnSort] = React.useState<{ by?: string; direction: 'asc' | 'desc' }>({
+    direction: 'asc',
+  });
+
+  const selected = selectedProp ?? ownSelected;
+  const setSelected = (ids: string[]) => {
+    setOwnSelected(ids);
+    onSelectionChange?.(ids);
+  };
+
+  const sortsItself = sortByProp === undefined && onSortChange === undefined;
+  const sortBy = sortsItself ? ownSort.by : sortByProp;
+  const sortDirection = sortsItself ? ownSort.direction : sortDirectionProp;
 
   const selectedSet = React.useMemo(() => new Set(selected), [selected]);
   const allSelected =
@@ -365,27 +399,25 @@ function TableInner<T>(
     data.some((row, index) => selectedSet.has(getRowId(row, index))) && !allSelected;
 
   const handleSelectAll = () => {
-    if (!onSelectionChange) return;
     if (allSelected) {
-      onSelectionChange([]);
+      setSelected([]);
     } else {
-      onSelectionChange(data.map((row, index) => getRowId(row, index)));
+      setSelected(data.map((row, index) => getRowId(row, index)));
     }
   };
 
   const handleSelectRow = (rowId: string) => {
-    if (!onSelectionChange) return;
     if (selectedSet.has(rowId)) {
-      onSelectionChange(selected.filter((id) => id !== rowId));
+      setSelected(selected.filter((id) => id !== rowId));
     } else {
-      onSelectionChange([...selected, rowId]);
+      setSelected([...selected, rowId]);
     }
   };
 
   const handleSort = (columnId: string) => {
-    if (!onSortChange) return;
     const newDirection = sortBy === columnId && sortDirection === 'asc' ? 'desc' : 'asc';
-    onSortChange(columnId, newDirection);
+    setOwnSort({ by: columnId, direction: newDirection });
+    onSortChange?.(columnId, newDirection);
   };
 
   const handleChangePage = (_: unknown, newPage: number) => {
@@ -397,9 +429,19 @@ function TableInner<T>(
     setPage(0);
   };
 
-  const displayData = pagination
-    ? data.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-    : data;
+  // Each row keeps its index in `data`, so ids and callbacks survive sorting and paging.
+  let rows = data.map((row, index) => ({ row, index }));
+  const sortColumn = sortsItself && columns.find((column) => column.id === sortBy);
+  if (sortColumn) {
+    rows.sort((a, b) =>
+      compareValues(getCellValue(a.row, sortColumn), getCellValue(b.row, sortColumn), sortDirection)
+    );
+  }
+  // Data can shrink while a later page is open.
+  const currentPage = Math.min(page, Math.max(0, Math.ceil(data.length / rowsPerPage) - 1));
+  if (pagination) {
+    rows = rows.slice(currentPage * rowsPerPage, (currentPage + 1) * rowsPerPage);
+  }
 
   const effectiveSize = dense ? 'xs' : size;
 
@@ -446,11 +488,12 @@ function TableInner<T>(
               {selectable && (
                 <MuiTableCell padding="checkbox">
                   <Checkbox
+                    color={color}
+                    size={effectiveSize}
                     indeterminate={someSelected}
                     checked={allSelected}
                     onChange={handleSelectAll}
                     slotProps={{ input: { 'aria-label': 'Select all rows' } }}
-                    sx={{ color: variant === 'solid' ? 'inherit' : undefined }}
                   />
                 </MuiTableCell>
               )}
@@ -485,7 +528,7 @@ function TableInner<T>(
             $hoverable={hoverable}
             $loading={loading}
           >
-            {displayData.length === 0 ? (
+            {rows.length === 0 ? (
               <MuiTableRow>
                 <MuiTableCell
                   colSpan={columns.length + (selectable ? 1 : 0)}
@@ -506,8 +549,8 @@ function TableInner<T>(
                 </MuiTableCell>
               </MuiTableRow>
             ) : (
-              displayData.map((row, index) => {
-                const rowId = getRowId(row, pagination ? page * rowsPerPage + index : index);
+              rows.map(({ row, index }) => {
+                const rowId = getRowId(row, index);
                 const isSelected = selectedSet.has(rowId);
                 return (
                   <MuiTableRow
@@ -534,13 +577,13 @@ function TableInner<T>(
                     hover={hoverable}
                   >
                     {selectable && (
-                      <MuiTableCell padding="checkbox">
+                      // Ticking the box is not a click on the row.
+                      <MuiTableCell padding="checkbox" onClick={(e) => e.stopPropagation()}>
                         <Checkbox
+                          color={color}
+                          size={effectiveSize}
                           checked={isSelected}
-                          onChange={(e) => {
-                            e.stopPropagation();
-                            handleSelectRow(rowId);
-                          }}
+                          onChange={() => handleSelectRow(rowId)}
                           slotProps={{ input: { 'aria-label': `Select row ${rowId}` } }}
                         />
                       </MuiTableCell>
@@ -567,10 +610,10 @@ function TableInner<T>(
           component="div"
           count={data.length}
           rowsPerPage={rowsPerPage}
-          page={page}
+          page={currentPage}
           onPageChange={handleChangePage}
           onRowsPerPageChange={handleChangeRowsPerPage}
-          sx={{ borderTop: `1px solid ${colors.neutral[200]}` }}
+          sx={{ borderTop: 1, borderColor: 'divider' }}
         />
       )}
 

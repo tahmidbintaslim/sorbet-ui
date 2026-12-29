@@ -5,11 +5,11 @@ import {
   Checkbox as MuiCheckbox,
   CheckboxProps as MuiCheckboxProps,
 } from '@mui/material';
+import { choiceStyles } from './internal/choiceStyles';
 import { styled } from './internal/styled';
 import { schemeSx } from '@sorbet-ui/theme';
 import {
   animations,
-  colors,
   colorScaleForMode,
   sizing,
   textColorsForMode,
@@ -47,8 +47,6 @@ export interface CheckboxProps extends Omit<MuiCheckboxProps, 'size' | 'color'> 
 // STYLE UTILITIES
 // =============================================================================
 
-const getColorScale = (color: SorbetColor, isDark: boolean) => colorScaleForMode(color, isDark);
-
 const sizeConfig = {
   xs: { checkbox: 16, icon: 12, label: typography.fontSize.xs },
   sm: { checkbox: 18, icon: 14, label: typography.fontSize.sm },
@@ -80,48 +78,19 @@ const CheckboxIcon = ({ size, variant, color, checked, indeterminate }: IconProp
     transition: animations.transitions.button,
   };
 
-  // Resolved per color scheme, so it is right in light and dark with a CSS-variables theme.
-  const getVariantStyles = (colorScale: ReturnType<typeof getColorScale>): React.CSSProperties => {
-    const isActive = checked || indeterminate;
-
-    switch (variant) {
-      case 'solid':
-        return {
-          backgroundColor: isActive ? colorScale.main : colors.semantic.neutral[200],
-          border: 'none',
-        };
-      case 'soft':
-        return {
-          backgroundColor: isActive ? colorScale.alpha20 : colors.semantic.neutral[100],
-          border: `2px solid ${isActive ? colorScale.main : colors.semantic.neutral[300]}`,
-        };
-      case 'outlined':
-        return {
-          backgroundColor: 'transparent',
-          border: `2px solid ${isActive ? colorScale.main : colors.semantic.neutral[400]}`,
-        };
-      case 'ghost':
-        return {
-          backgroundColor: isActive ? colorScale.alpha12 : 'transparent',
-          border: `2px solid ${isActive ? colorScale.main : 'transparent'}`,
-        };
-      case 'plain':
-      default:
-        return {
-          backgroundColor: 'transparent',
-          border: `2px solid ${isActive ? colorScale.main : colors.semantic.neutral[400]}`,
-        };
-    }
-  };
-
   return (
     <Box
       sx={schemeSx((theme) => {
-        const colorScale = getColorScale(color, theme.palette.mode === 'dark');
-        // The mark is drawn in currentColor.
-        const iconColor =
-          variant === 'solid' && (checked || indeterminate) ? '#fff' : colorScale.main;
-        return { ...baseStyles, ...getVariantStyles(colorScale), color: iconColor };
+        const isDark = theme.palette.mode === 'dark';
+        return {
+          ...baseStyles,
+          ...choiceStyles(
+            variant,
+            colorScaleForMode(color, isDark),
+            isDark,
+            Boolean(checked || indeterminate)
+          ),
+        };
       })}
     >
       {(checked || indeterminate) && (
@@ -176,7 +145,7 @@ const StyledCheckbox = styled(MuiCheckbox, {
 const StyledLabel = styled(FormControlLabel, {
   shouldForwardProp: (prop) => prop !== 'sorbetSize',
 })<{ sorbetSize: SorbetSize }>(({ theme, sorbetSize }) => ({
-  margin: 0,
+  margin: `0 ${sizing.spacing[4]} 0 0`,
   gap: sizing.spacing[2],
   '& .MuiFormControlLabel-label': {
     fontSize: sizeConfig[sorbetSize].label,

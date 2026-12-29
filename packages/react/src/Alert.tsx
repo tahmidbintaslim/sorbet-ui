@@ -5,7 +5,7 @@ import {
   Alert as MuiAlert,
   AlertProps as MuiAlertProps,
 } from '@mui/material';
-import { styled } from './internal/styled';
+import { mergeStyles, styled } from './internal/styled';
 import { animations, colorScaleForMode, sizing, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 import CheckCircleOutlined from '@mui/icons-material/CheckCircleOutlined';
@@ -126,7 +126,8 @@ const StyledAlert = styled(MuiAlert, {
     },
     '& .MuiAlert-action': {
       padding: 0,
-      marginRight: 0,
+      // A small button is taller than the text line; this keeps the two centered.
+      margin: '-4px 0 -4px auto',
     },
     '& .MuiAlertTitle-root': {
       fontWeight: typography.fontWeight.semibold,
@@ -180,10 +181,7 @@ const StyledAlert = styled(MuiAlert, {
     },
   };
 
-  return {
-    ...baseStyles,
-    ...variantStyles[sorbetVariant],
-  };
+  return mergeStyles(baseStyles, variantStyles[sorbetVariant]);
 });
 
 const LoadingWrapper = styled('span')({
