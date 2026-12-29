@@ -17,7 +17,7 @@ export const FAQ: FaqGroup[] = [
       {
         id: 'what-is-sorbet',
         q: 'What is Sorbet UI?',
-        a: 'A theme and component layer for Material UI. @sorbet-ui/theme gives you a light and a dark MUI theme, and @sorbet-ui/react adds 30 components that share one variant, color and size API. Everything renders through MUI, so your existing code keeps working.',
+        a: 'A theme and component layer for Material UI. @sorbet-ui/theme gives you a light and a dark MUI theme, and @sorbet-ui/react adds 36 components that share one variant, color and size API. Everything renders through MUI, so your existing code keeps working.',
         links: [
           { href: '/docs', label: 'Introduction' },
           { href: '/docs/components', label: 'Components' },

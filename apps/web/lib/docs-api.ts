@@ -790,6 +790,341 @@ export const API: Record<string, ApiTable[]> = {
       }
     }
   ],
+  "number-input": [
+    {
+      "name": "NumberInput",
+      "kind": "component",
+      "props": [
+        {
+          "name": "value",
+          "type": "number | null",
+          "required": false,
+          "default": "",
+          "description": "The number, or null when the field is empty. Makes the field controlled."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number | null",
+          "required": false,
+          "default": "null",
+          "description": "Starting number of an uncontrolled field"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: number | null) => void",
+          "required": false,
+          "default": "",
+          "description": "Called with the new number, always inside min and max, or null when cleared"
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false,
+          "default": "-Infinity",
+          "description": "Smallest allowed number"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "default": "Infinity",
+          "description": "Largest allowed number"
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false,
+          "default": "1",
+          "description": "Amount added by the buttons and arrow keys. Page Up and Page Down add ten steps."
+        },
+        {
+          "name": "precision",
+          "type": "number",
+          "required": false,
+          "default": "",
+          "description": "Fixed number of decimals, e.g. 2 for prices"
+        },
+        {
+          "name": "hideControls",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Hide the plus and minus buttons. The arrow keys keep working."
+        },
+        {
+          "name": "incrementLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Increase'",
+          "description": "Accessible name of the plus button"
+        },
+        {
+          "name": "decrementLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Decrease'",
+          "description": "Accessible name of the minus button"
+        }
+      ],
+      "mui": null
+    }
+  ],
+  "code-input": [
+    {
+      "name": "CodeInput",
+      "kind": "component",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'solid' | 'soft' | 'outlined' | 'ghost' | 'plain'",
+          "required": false,
+          "default": "'outlined'",
+          "description": "Visual style variant"
+        },
+        {
+          "name": "color",
+          "type": "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
+          "required": false,
+          "default": "'primary'",
+          "description": "Color of the active cell"
+        },
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "required": false,
+          "default": "'md'",
+          "description": "Size of the cells"
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "required": false,
+          "default": "6",
+          "description": "Number of characters in the code"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "default": "",
+          "description": "The code so far. Makes the input controlled."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "default": "''",
+          "description": "Starting code of an uncontrolled input"
+        },
+        {
+          "name": "onChange",
+          "type": "(code: string) => void",
+          "required": false,
+          "default": "",
+          "description": "Called with the code on every change"
+        },
+        {
+          "name": "onComplete",
+          "type": "(code: string) => void",
+          "required": false,
+          "default": "",
+          "description": "Called once the last cell is filled"
+        },
+        {
+          "name": "mode",
+          "type": "'numeric' | 'alphanumeric'",
+          "required": false,
+          "default": "'numeric'",
+          "description": "Which characters are accepted. Others are dropped, also when pasting."
+        },
+        {
+          "name": "mask",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Show dots instead of the characters"
+        },
+        {
+          "name": "label",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "",
+          "description": "Visible label"
+        },
+        {
+          "name": "helperText",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "",
+          "description": "Hint or error text under the cells"
+        },
+        {
+          "name": "error",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Mark the code as wrong"
+        }
+      ],
+      "mui": null
+    }
+  ],
+  "file-upload": [
+    {
+      "name": "FileUpload",
+      "kind": "component",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'solid' | 'soft' | 'outlined' | 'ghost' | 'plain'",
+          "required": false,
+          "default": "'outlined'",
+          "description": "Visual style variant"
+        },
+        {
+          "name": "color",
+          "type": "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
+          "required": false,
+          "default": "'primary'",
+          "description": "Color of the icon, focus ring and drop highlight"
+        },
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "required": false,
+          "default": "'md'",
+          "description": "Size of the drop zone"
+        },
+        {
+          "name": "value",
+          "type": "File[]",
+          "required": false,
+          "default": "",
+          "description": "The chosen files. Makes the component controlled."
+        },
+        {
+          "name": "onChange",
+          "type": "(files: File[]) => void",
+          "required": false,
+          "default": "",
+          "description": "Called with the full list when files are added or removed"
+        },
+        {
+          "name": "onReject",
+          "type": "(rejections: FileRejection[]) => void",
+          "required": false,
+          "default": "",
+          "description": "Called with files that were refused"
+        },
+        {
+          "name": "accept",
+          "type": "string",
+          "required": false,
+          "default": "",
+          "description": "Allowed types, as in the HTML accept attribute: \"image/*,.pdf\". Dropped files are checked too."
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Allow more than one file"
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "required": false,
+          "default": "Infinity",
+          "description": "Largest allowed file, in bytes"
+        },
+        {
+          "name": "maxFiles",
+          "type": "number",
+          "required": false,
+          "default": "Infinity",
+          "description": "Most files allowed. Needs multiple."
+        },
+        {
+          "name": "label",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "",
+          "description": "Visible label above the drop zone"
+        },
+        {
+          "name": "prompt",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "multiple ? 'Drop files here or browse' : 'Drop a file here or browse'",
+          "description": "Text inside the drop zone"
+        },
+        {
+          "name": "helperText",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "",
+          "description": "Hint under the prompt, e.g. the allowed types and size"
+        },
+        {
+          "name": "error",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "",
+          "description": "Error from your own check or upload"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "default": "",
+          "description": "Field name, to submit the files with a native form"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Turn the input off"
+        },
+        {
+          "name": "getRejectionMessage",
+          "type": "(rejection: FileRejection) => string",
+          "required": false,
+          "default": "({ file, reason }) => ({ type: `${file.name} is not an allowed file type.`, size: `${file.name} is larger than ${formatSize(maxSize)}.`, count: `${file.name} was not added: the limit is ${maxFiles} files.`, })[reason]",
+          "description": "Message for a refused file"
+        },
+        {
+          "name": "getRemoveLabel",
+          "type": "(file: File) => string",
+          "required": false,
+          "default": "(file) => `Remove ${file.name}`",
+          "description": "Accessible name of a file's remove button"
+        }
+      ],
+      "mui": null
+    },
+    {
+      "name": "FileRejection",
+      "kind": "type",
+      "props": [
+        {
+          "name": "file",
+          "type": "File",
+          "required": true,
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "reason",
+          "type": "'type' | 'size' | 'count'",
+          "required": true,
+          "default": "",
+          "description": "Wrong type, over maxSize, or more than maxFiles"
+        }
+      ],
+      "mui": null
+    }
+  ],
   "avatar": [
     {
       "name": "Avatar",
@@ -1530,6 +1865,234 @@ export const API: Record<string, ApiTable[]> = {
         "name": "Snackbar",
         "href": "https://mui.com/material-ui/api/snackbar/"
       }
+    }
+  ],
+  "toast": [
+    {
+      "name": "Toaster",
+      "kind": "component",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'solid' | 'soft' | 'outlined' | 'ghost' | 'plain'",
+          "required": false,
+          "default": "'soft'",
+          "description": "Visual style of the toasts"
+        },
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "required": false,
+          "default": "'sm'",
+          "description": "Size of the toasts"
+        },
+        {
+          "name": "position",
+          "type": "'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'",
+          "required": false,
+          "default": "'bottom-right'",
+          "description": "Edge and corner where toasts appear"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "default": "5000",
+          "description": "Milliseconds a toast stays on screen"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "default": "3",
+          "description": "Most toasts on screen at once. Others wait for their turn."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "'Notifications'",
+          "description": "Accessible name of the area that holds the toasts"
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Close'",
+          "description": "Accessible name of the close buttons"
+        }
+      ],
+      "mui": null
+    },
+    {
+      "name": "ToastOptions",
+      "kind": "type",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'solid' | 'soft' | 'outlined' | 'ghost' | 'plain'",
+          "required": false,
+          "default": "",
+          "description": "Visual style variant"
+        },
+        {
+          "name": "color",
+          "type": "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
+          "required": false,
+          "default": "",
+          "description": "Color. toast.success, .error, .warning and .info set it for you."
+        },
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "required": false,
+          "default": "",
+          "description": "Size of the toast"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "default": "",
+          "description": "Reuse an id to replace a toast that is already on screen"
+        },
+        {
+          "name": "description",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "",
+          "description": "Second line under the message"
+        },
+        {
+          "name": "icon",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "",
+          "description": "Replaces the icon; false hides it"
+        },
+        {
+          "name": "action",
+          "type": "{ label: string; onClick: () => void }",
+          "required": false,
+          "default": "",
+          "description": "One button. The toast closes after it is pressed."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "default": "",
+          "description": "Milliseconds on screen. Infinity keeps it until closed, the default when there is an action."
+        },
+        {
+          "name": "position",
+          "type": "'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'",
+          "required": false,
+          "default": "",
+          "description": "Edge and corner, instead of the Toaster's"
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": false,
+          "default": "",
+          "description": "Called when the toast closes, for any reason"
+        }
+      ],
+      "mui": null
+    },
+    {
+      "name": "ToastPromiseMessages",
+      "kind": "type",
+      "props": [
+        {
+          "name": "loading",
+          "type": "React.ReactNode",
+          "required": true,
+          "default": "",
+          "description": "While the promise is pending"
+        },
+        {
+          "name": "success",
+          "type": "React.ReactNode | ((value: T) => React.ReactNode)",
+          "required": true,
+          "default": "",
+          "description": "When it resolves"
+        },
+        {
+          "name": "error",
+          "type": "React.ReactNode | ((reason: unknown) => React.ReactNode)",
+          "required": true,
+          "default": "",
+          "description": "When it rejects"
+        }
+      ],
+      "mui": null
+    }
+  ],
+  "empty-state": [
+    {
+      "name": "EmptyState",
+      "kind": "component",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'solid' | 'soft' | 'outlined' | 'ghost' | 'plain'",
+          "required": false,
+          "default": "'outlined'",
+          "description": "Visual style variant"
+        },
+        {
+          "name": "color",
+          "type": "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
+          "required": false,
+          "default": "'primary'",
+          "description": "Color of the icon and of the solid tint"
+        },
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "required": false,
+          "default": "'md'",
+          "description": "Size of the padding, icon and text"
+        },
+        {
+          "name": "icon",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "",
+          "description": "Decorative icon above the title"
+        },
+        {
+          "name": "title",
+          "type": "React.ReactNode",
+          "required": true,
+          "default": "",
+          "description": "What is empty, e.g. \"No invoices yet\""
+        },
+        {
+          "name": "titleComponent",
+          "type": "React.ElementType",
+          "required": false,
+          "default": "'h3'",
+          "description": "Element that renders the title. Match it to the headings around it."
+        },
+        {
+          "name": "description",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "",
+          "description": "What happens next, in a sentence"
+        },
+        {
+          "name": "action",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "",
+          "description": "Usually one Button that fills the empty space"
+        }
+      ],
+      "mui": null
     }
   ],
   "tabs": [
@@ -2369,6 +2932,141 @@ export const API: Record<string, ApiTable[]> = {
         "name": "Popover",
         "href": "https://mui.com/material-ui/api/popover/"
       }
+    }
+  ],
+  "command-palette": [
+    {
+      "name": "CommandPalette",
+      "kind": "component",
+      "props": [
+        {
+          "name": "items",
+          "type": "CommandItem[]",
+          "required": true,
+          "default": "",
+          "description": "The commands. Groups appear in the order they are first used."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "default": "",
+          "description": "Whether the palette is open. Leave out to let it manage itself with hotkey."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false,
+          "default": "",
+          "description": "Called when the palette wants to open or close"
+        },
+        {
+          "name": "hotkey",
+          "type": "string",
+          "required": false,
+          "default": "",
+          "description": "Key that toggles the palette with Ctrl or Command, e.g. \"k\""
+        },
+        {
+          "name": "onSelect",
+          "type": "(item: CommandItem) => void",
+          "required": false,
+          "default": "",
+          "description": "Called with the picked command, after its own onSelect"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "'Type a command or search'",
+          "description": "Placeholder of the search field"
+        },
+        {
+          "name": "emptyText",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "'No results'",
+          "description": "Shown when nothing matches"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "'Commands'",
+          "description": "Accessible name of the dialog and its search field"
+        }
+      ],
+      "mui": null
+    },
+    {
+      "name": "CommandItem",
+      "kind": "type",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "default": "",
+          "description": "Unique id"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": "",
+          "description": "Text shown and searched"
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "required": false,
+          "default": "",
+          "description": "Heading the command sits under. Also searched."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "default": "",
+          "description": "Second line. Also searched."
+        },
+        {
+          "name": "keywords",
+          "type": "string",
+          "required": false,
+          "default": "",
+          "description": "Extra words that find this command, e.g. \"dark light\" for \"Change theme\""
+        },
+        {
+          "name": "icon",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "",
+          "description": "Decorative icon before the label"
+        },
+        {
+          "name": "shortcut",
+          "type": "string[]",
+          "required": false,
+          "default": "",
+          "description": "Shortcut shown at the end, e.g. ['Ctrl', 'N']. It is only a hint: bind the keys yourself."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "",
+          "description": "Show the command but do not let it run"
+        },
+        {
+          "name": "onSelect",
+          "type": "() => void",
+          "required": false,
+          "default": "",
+          "description": "Runs when the command is picked"
+        }
+      ],
+      "mui": null
     }
   ]
 };

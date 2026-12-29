@@ -1360,9 +1360,9 @@ test('docs search: Ctrl+K opens it, typing finds a component, Enter goes there',
 
 test('docs catalog: the filter narrows the live previews and says how many match', async ({ page }) => {
   await page.goto('/docs/components');
-  await expect(page.getByTestId('catalog-count')).toContainText('30');
+  await expect(page.getByTestId('catalog-count')).toContainText('36');
   await page.getByTestId('catalog-filter').fill('table');
-  await expect(page.getByTestId('catalog-count')).not.toContainText('30');
+  await expect(page.getByTestId('catalog-count')).not.toContainText('36');
   await expect(page.getByRole('link', { name: /^Table/ }).first()).toBeVisible();
 });
 

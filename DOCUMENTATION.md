@@ -1,6 +1,6 @@
 # Sorbet UI documentation
 
-Sorbet UI is a set of 30 React components built on Material UI (MUI) v7 or v9. Every component takes the same `variant` and `size` props and, with the three exceptions listed under [`color`](#color), the same `color` prop. Each still accepts the props of the MUI component it wraps. The [Storybook](https://sorbet-ui.vercel.app) shows every component with live controls.
+Sorbet UI is a set of 36 React components built on Material UI (MUI) v7 or v9. Every component takes the same `variant` and `size` props and, with the three exceptions listed under [`color`](#color), the same `color` prop. Each still accepts the props of the MUI component it wraps. The [Storybook](https://sorbet-ui.vercel.app) shows every component with live controls.
 
 Version 0.1.0 is on npm (`npm install @sorbet-ui/react @sorbet-ui/theme` plus the peers below). While the version is 0.x, minor releases can change APIs; see [CHANGELOG.md](CHANGELOG.md).
 

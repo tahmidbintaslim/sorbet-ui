@@ -1,6 +1,6 @@
 # Sorbet UI
 
-React components built on Material UI v7 or v9, with one `variant`, `color` and `size` API across 30 components, plus design tokens and light and dark themes.
+React components built on Material UI v7 or v9, with one `variant`, `color` and `size` API across 36 components, plus design tokens and light and dark themes.
 
 [![npm](https://img.shields.io/npm/v/@sorbet-ui/react?label=%40sorbet-ui%2Freact&color=cb3837&logo=npm)](https://www.npmjs.com/package/@sorbet-ui/react)
 [![npm downloads](https://img.shields.io/npm/dm/@sorbet-ui/react?color=cb3837)](https://www.npmjs.com/package/@sorbet-ui/react)
@@ -59,7 +59,7 @@ Sorbet UI is a good fit if you already use Material UI and MUI X and want soft, 
 
 ## Features
 
-- 30 components, from Button and TextField to Table, DatePicker and Autocomplete, each with the variant, color and size props above.
+- 36 components, from Button and TextField to Table, DatePicker and Autocomplete, each with the variant, color and size props above.
 - `@sorbet-ui/tokens`: 7 color scales with alpha steps, spacing, radius, shadows, z-index, breakpoints, typography and animations, as plain TypeScript objects.
 - `@sorbet-ui/theme`: `lightTheme` and `darkTheme`, built with MUI `createTheme` from those tokens, and `createSorbetTheme()`, one theme with both color schemes as CSS variables.
 - Dark mode with no flash: with `createSorbetTheme()`, server-rendered HTML is right in light and dark from the first paint, and switching changes an attribute instead of re-rendering. Every component resolves its colors per scheme.
@@ -87,7 +87,7 @@ The npm packages use the `@sorbet-ui` scope.
 
 | Package             | Contents                                                                                                       |
 | ------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `@sorbet-ui/react`  | The 30 components                                                                                              |
+| `@sorbet-ui/react`  | The 36 components                                                                                              |
 | `@sorbet-ui/theme`  | `lightTheme`, `darkTheme` and `createSorbetTheme()` (CSS variables, both schemes), built from the tokens       |
 | `@sorbet-ui/tokens` | Colors (7 scales with alpha steps), spacing, radius, shadows, z-index, breakpoints, typography and animations  |
 | `@sorbet-ui/core`   | Shared types, variant presets, accessibility helpers and headless state helpers (Progress and Rating use them) |
@@ -242,7 +242,7 @@ flowchart LR
   tokens["@sorbet-ui/tokens<br/>colors, spacing, typography"]
   core["@sorbet-ui/core<br/>types, variant presets, a11y helpers"]
   theme["@sorbet-ui/theme<br/>lightTheme, darkTheme"]
-  react["@sorbet-ui/react<br/>30 components"]
+  react["@sorbet-ui/react<br/>36 components"]
   mui[("Material UI 7 or 9, MUI X 8 or 9, Emotion<br/>peer dependencies")]
   docs["apps/docs<br/>Storybook, deployed on Vercel"]
   web["apps/web<br/>Next.js docs site, blocks, templates, demo"]

@@ -1,6 +1,13 @@
 // Server-safe component catalog (no client code), used by pages, nav and static params.
 // scripts/gen-docs.mjs reads it too: `imports` and `types` pick what the API tables document.
-export const GROUPS = ['Inputs', 'Data display', 'Feedback', 'Navigation', 'Surfaces', 'Overlays'] as const;
+export const GROUPS = [
+  'Inputs',
+  'Data display',
+  'Feedback',
+  'Navigation',
+  'Surfaces',
+  'Overlays',
+] as const;
 export type Group = (typeof GROUPS)[number];
 
 export interface CatalogEntry {
@@ -12,6 +19,8 @@ export interface CatalogEntry {
   imports: string[];
   /** Data types (interfaces) documented after the components. */
   types?: string[];
+  /** First npm version with this component, when it came after 0.1. */
+  since?: string;
   /** Slugs of related components. */
   related: string[];
 }
@@ -107,6 +116,34 @@ export const CATALOG: CatalogEntry[] = [
     imports: ['Rating'],
     related: ['slider', 'radio', 'chip'],
   },
+  {
+    slug: 'number-input',
+    name: 'NumberInput',
+    description: 'Number field with plus and minus buttons, limits, steps and fixed decimals.',
+    group: 'Inputs',
+    imports: ['NumberInput'],
+    since: '0.2.0',
+    related: ['text-field', 'slider', 'code-input'],
+  },
+  {
+    slug: 'code-input',
+    name: 'CodeInput',
+    description: 'One-time code field that takes paste and codes filled in from a text message.',
+    group: 'Inputs',
+    imports: ['CodeInput'],
+    since: '0.2.0',
+    related: ['text-field', 'number-input', 'button'],
+  },
+  {
+    slug: 'file-upload',
+    name: 'FileUpload',
+    description: 'Drop zone and file picker that checks type, size and count, and lists the files.',
+    group: 'Inputs',
+    imports: ['FileUpload'],
+    types: ['FileRejection'],
+    since: '0.2.0',
+    related: ['button', 'progress', 'alert'],
+  },
   // Data display
   {
     slug: 'avatar',
@@ -180,7 +217,27 @@ export const CATALOG: CatalogEntry[] = [
     description: 'Brief, non-blocking message at the edge of the screen.',
     group: 'Feedback',
     imports: ['Snackbar'],
-    related: ['alert', 'dialog', 'button'],
+    related: ['toast', 'alert', 'dialog'],
+  },
+  {
+    slug: 'toast',
+    name: 'Toast',
+    description:
+      'Call toast() from anywhere to show a message, with undo, loading and promise support.',
+    group: 'Feedback',
+    imports: ['toast', 'Toaster'],
+    types: ['ToastOptions', 'ToastPromiseMessages'],
+    since: '0.2.0',
+    related: ['snackbar', 'alert', 'dialog'],
+  },
+  {
+    slug: 'empty-state',
+    name: 'EmptyState',
+    description: 'Icon, title, next step and button for a list or page with nothing in it yet.',
+    group: 'Feedback',
+    imports: ['EmptyState'],
+    since: '0.2.0',
+    related: ['button', 'alert', 'skeleton'],
   },
   // Navigation
   {
@@ -268,9 +325,20 @@ export const CATALOG: CatalogEntry[] = [
     imports: ['Popover'],
     related: ['tooltip', 'menu', 'dialog'],
   },
+  {
+    slug: 'command-palette',
+    name: 'CommandPalette',
+    description: 'Search box for every action in your app, opened with a keyboard shortcut.',
+    group: 'Overlays',
+    imports: ['CommandPalette'],
+    types: ['CommandItem'],
+    since: '0.2.0',
+    related: ['dialog', 'menu', 'autocomplete'],
+  },
 ];
 
 export const getEntry = (slug: string) => CATALOG.find((c) => c.slug === slug);
 
 /** Catalog entries by group, in GROUPS order. */
-export const catalogByGroup = () => GROUPS.map((group) => ({ group, entries: CATALOG.filter((c) => c.group === group) }));
+export const catalogByGroup = () =>
+  GROUPS.map((group) => ({ group, entries: CATALOG.filter((c) => c.group === group) }));

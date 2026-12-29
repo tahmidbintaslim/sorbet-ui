@@ -18,14 +18,19 @@ import {
   Card,
   Checkbox,
   Chip,
+  CodeInput,
+  CommandPalette,
   DatePicker,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
   Drawer,
+  EmptyState,
+  FileUpload,
   Menu,
   MenuItem,
+  NumberInput,
   Pagination,
   Popover,
   Progress,
@@ -40,11 +45,16 @@ import {
   Table,
   Tabs,
   TextField,
+  Toaster,
   ToggleButton,
   ToggleButtonGroup,
   Tooltip,
   dayjs,
+  toast,
 } from '@sorbet-ui/react';
+import AddOutlined from '@mui/icons-material/AddOutlined';
+import DarkModeOutlined from '@mui/icons-material/DarkModeOutlined';
+import InboxOutlined from '@mui/icons-material/InboxOutlined';
 import { srOnly } from '@sorbet-ui/core';
 import type { Color, Size, Variant } from '@/lib/site';
 
@@ -265,6 +275,35 @@ function SnackbarDemo({ x, ...p }: P) {
         Save changes
       </Button>
       <Snackbar {...p} {...x} open={open} onClose={() => setOpen(false)} autoHideDuration={4000} message="Changes saved" />
+    </>
+  );
+}
+
+function ToastDemo(p: DemoProps) {
+  return (
+    <>
+      <Button color={p.color} onClick={() => toast('Changes saved', p)}>
+        Save changes
+      </Button>
+      <Toaster />
+    </>
+  );
+}
+
+const commands = [
+  { id: 'new', label: 'New invoice', group: 'Actions', icon: <AddOutlined /> },
+  { id: 'theme', label: 'Change theme', group: 'Actions', icon: <DarkModeOutlined />, keywords: 'dark light' },
+  { id: 'inbox', label: 'Inbox', group: 'Go to', icon: <InboxOutlined /> },
+];
+
+function CommandPaletteDemo(p: DemoProps) {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <>
+      <Button color={p.color} onClick={() => setOpen(true)}>
+        Open commands
+      </Button>
+      <CommandPalette {...p} items={commands} open={open} onOpenChange={setOpen} />
     </>
   );
 }
@@ -555,6 +594,54 @@ export const DEMOS: Demo[] = [
     render: (p, x) => <PopoverDemo {...p} x={x} />,
     code: (p) =>
       `<Popover ${attrs(p)}\n  open={!!anchor}\n  anchorEl={anchor}\n  onClose={() => setAnchor(null)}\n  anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}\n>\n  <Box sx={{ p: 2 }}>Usage this month</Box>\n</Popover>`,
+  },
+  {
+    slug: 'number-input',
+    flags: ['disabled', 'loading', 'error', 'hideControls'],
+    render: (p, x) => (
+      <Box sx={{ width: 220, maxWidth: '100%' }}>
+        <NumberInput {...p} {...x} label="Seats" defaultValue={5} min={1} max={20} />
+      </Box>
+    ),
+    code: (p, x) => `<NumberInput ${attrs(p, x)} label="Seats" defaultValue={5} min={1} max={20} />`,
+  },
+  {
+    slug: 'code-input',
+    flags: ['disabled', 'error', 'mask'],
+    render: (p, x) => <CodeInput {...p} {...x} label="Verification code" defaultValue="123" />,
+    code: (p, x) => `<CodeInput ${attrs(p, x)} label="Verification code" onComplete={verify} />`,
+  },
+  {
+    slug: 'file-upload',
+    flags: ['disabled', 'multiple'],
+    render: (p, x) => (
+      <Box sx={{ width: '100%', maxWidth: 420 }}>
+        <FileUpload {...p} {...x} label="Receipt" helperText="PDF or image, up to 5 MB" accept="application/pdf,image/*" maxSize={5_000_000} />
+      </Box>
+    ),
+    code: (p, x) =>
+      `<FileUpload ${attrs(p, x)}\n  label="Receipt"\n  helperText="PDF or image, up to 5 MB"\n  accept="application/pdf,image/*"\n  maxSize={5_000_000}\n  onChange={setFiles}\n/>`,
+  },
+  {
+    slug: 'toast',
+    render: (p) => <ToastDemo {...p} />,
+    code: ({ variant, color, size }) =>
+      `// once, near the root of your app\n<Toaster />\n\n// anywhere\ntoast('Changes saved', { variant: '${variant}', color: '${color}', size: '${size}' });`,
+  },
+  {
+    slug: 'empty-state',
+    render: (p) => (
+      <Box sx={{ width: '100%', maxWidth: 420 }}>
+        <EmptyState {...p} icon={<InboxOutlined />} title="No messages yet" description="Messages from your customers show up here." />
+      </Box>
+    ),
+    code: (p) =>
+      `<EmptyState ${attrs(p)}\n  icon={<InboxOutlined />}\n  title="No messages yet"\n  description="Messages from your customers show up here."\n/>`,
+  },
+  {
+    slug: 'command-palette',
+    render: (p) => <CommandPaletteDemo {...p} />,
+    code: (p) => `<CommandPalette ${attrs(p)} items={commands} hotkey="k" />`,
   },
 ];
 

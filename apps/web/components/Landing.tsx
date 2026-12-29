@@ -224,7 +224,7 @@ export function ComponentMarquee() {
 
 export function Facts() {
   const facts: { value: number | string; label: string; href: string; c: Scoop }[] = [
-    { value: 30, label: 'Components', href: '/docs/components', c: 'danger' },
+    { value: 36, label: 'Components', href: '/docs/components', c: 'danger' },
     { value: BLOCKS.length, label: 'Copy-paste blocks', href: '/blocks', c: 'warning' },
     { value: TEMPLATES.length, label: 'Free templates', href: '/templates', c: 'success' },
     { value: 'AA', label: 'Contrast in light and dark', href: '/docs', c: 'secondary' },

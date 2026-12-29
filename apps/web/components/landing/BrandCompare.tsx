@@ -134,7 +134,7 @@ export default function BrandCompare() {
         </tbody>
       </Box>
       <Typography color="text.secondary" sx={{ mt: 3, fontSize: 13 }}>
-        Most of them have more components than our 30. Checked {CHECKED_ON}:{' '}
+        Most of them have more components than our 36. Checked {CHECKED_ON}:{' '}
         {LIBRARIES.filter((l) => l.source).map((l, i) => (
           <React.Fragment key={l.name}>
             {i > 0 && ', '}

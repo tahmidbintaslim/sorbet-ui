@@ -383,6 +383,92 @@ export const EXAMPLES: Record<string, ExampleMeta[]> = {
       "description": "color tints the filled stars; max sets how many there are."
     }
   ],
+  "number-input": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "description": "Type, press the buttons or use the arrow keys. onChange gets a number, or null when the field is empty."
+    },
+    {
+      "id": "price",
+      "title": "Decimals",
+      "description": "precision keeps two decimals and step sets how much each press adds."
+    },
+    {
+      "id": "variants",
+      "title": "Variants",
+      "description": "Tinted, filled, outlined, borderless or underlined."
+    },
+    {
+      "id": "sizes",
+      "title": "Sizes",
+      "description": "Same heights as TextField and Select, so they line up in a form."
+    },
+    {
+      "id": "states",
+      "title": "States",
+      "description": "Error, disabled, and without the buttons."
+    }
+  ],
+  "code-input": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "description": "Type or paste a code. onComplete runs when the last cell is filled."
+    },
+    {
+      "id": "letters",
+      "title": "Letters and numbers",
+      "description": "mode accepts letters too. length sets the number of cells."
+    },
+    {
+      "id": "variants",
+      "title": "Variants",
+      "description": "Tinted, filled, outlined, borderless or underlined."
+    },
+    {
+      "id": "sizes",
+      "title": "Sizes",
+      "description": "Five sizes. Cells shrink to fit narrow screens."
+    },
+    {
+      "id": "states",
+      "title": "States",
+      "description": "Error, masked and disabled."
+    }
+  ],
+  "file-upload": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "description": "Drop files or browse. The list and the remove buttons are built in; uploading is up to your code."
+    },
+    {
+      "id": "limits",
+      "title": "Limits",
+      "description": "accept, maxSize and maxFiles also apply to dropped files. Refused files are explained under the drop zone."
+    },
+    {
+      "id": "form",
+      "title": "In a form",
+      "description": "Set name and the files are submitted with the form, no state needed."
+    },
+    {
+      "id": "variants",
+      "title": "Variants",
+      "description": "Tinted, filled, outlined, borderless or underlined."
+    },
+    {
+      "id": "sizes",
+      "title": "Sizes",
+      "description": "Five sizes, from a compact row to a large target."
+    },
+    {
+      "id": "states",
+      "title": "States",
+      "description": "Show your own upload error, or turn the field off."
+    }
+  ],
   "avatar": [
     {
       "id": "initials",
@@ -684,6 +770,55 @@ export const EXAMPLES: Record<string, ExampleMeta[]> = {
       "id": "loading",
       "title": "Loading",
       "description": "loading shows a spinner while work is in progress; swap the message when it finishes."
+    }
+  ],
+  "toast": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "description": "Render one Toaster near the root of your app, then call toast() from any event handler."
+    },
+    {
+      "id": "types",
+      "title": "Types",
+      "description": "Success, info, warning and error set the color and icon. description adds a second line."
+    },
+    {
+      "id": "undo",
+      "title": "Undo",
+      "description": "A toast with an action stays until it is used or closed."
+    },
+    {
+      "id": "promise",
+      "title": "Promise",
+      "description": "One toast that goes from loading to success or error."
+    },
+    {
+      "id": "position",
+      "title": "Position",
+      "description": "Set it for all toasts on Toaster, or for one toast."
+    }
+  ],
+  "empty-state": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "description": "Say what is missing and offer the one step that fills it."
+    },
+    {
+      "id": "search",
+      "title": "No results",
+      "description": "For a search or filter with no matches, offer a way back."
+    },
+    {
+      "id": "variants",
+      "title": "Variants",
+      "description": "Tinted, filled, dashed outline, or no box at all."
+    },
+    {
+      "id": "sizes",
+      "title": "Sizes",
+      "description": "From a small panel to a whole page."
     }
   ],
   "tabs": [
@@ -989,6 +1124,28 @@ export const EXAMPLES: Record<string, ExampleMeta[]> = {
       "id": "loading",
       "title": "Loading",
       "description": "loading covers the panel with a spinner while its content loads."
+    }
+  ],
+  "command-palette": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "description": "Open it from a button. Type to filter, move with the arrow keys and press Enter."
+    },
+    {
+      "id": "groups",
+      "title": "Groups, icons and shortcuts",
+      "description": "group adds headings, and keywords help people find a command by another word: try “dark”."
+    },
+    {
+      "id": "hotkey",
+      "title": "Keyboard shortcut",
+      "description": "With hotkey it needs no state. This one opens with Ctrl or Command and J; most apps use K, as this site does for its own search."
+    },
+    {
+      "id": "empty",
+      "title": "No results",
+      "description": "emptyText can point people somewhere useful."
     }
   ]
 };

@@ -159,4 +159,37 @@ export const A11Y: Record<string, string[]> = {
     'The panel has no role of its own. Set aria-haspopup="dialog" on the trigger, and give the content a heading or a label.',
     'For plain hints use Tooltip; for a list of actions use Menu.',
   ],
+  'number-input': [
+    'The input has role="spinbutton" with aria-valuenow, aria-valuemin and aria-valuemax.',
+    'Up and Down move one step, Page Up and Page Down ten steps.',
+    'The plus and minus buttons have names but are not tab stops: the arrow keys do the same from the field. Set incrementLabel and decrementLabel to translate them.',
+    'A number outside the limits is corrected when the field loses focus, not while typing.',
+  ],
+  'code-input': [
+    'It is one real input, so screen readers announce one field, not six, and paste works.',
+    'autocomplete="one-time-code" lets phones and password managers offer the code.',
+    'Name it with label or aria-label. error sets aria-invalid and helperText is linked and announced.',
+    'Do not move to the next page on onComplete without telling the user.',
+  ],
+  'file-upload': [
+    'The drop zone wraps a native file input, so Enter and Space open the file picker. Dropping is never the only way.',
+    'Refused files are listed in a role="alert" region and the input gets aria-invalid.',
+    'Every remove button is named after its file; focus returns to the file input after removing.',
+  ],
+  toast: [
+    'Toasts sit in a polite live region, so they are read after the current speech. Errors use role="alert".',
+    'Timers pause while the pointer or keyboard focus is on a toast and while the browser tab is hidden.',
+    'A toast with an action stays until it is used or closed, so there is time to reach it.',
+    'With reduced motion on, toasts appear and leave without sliding.',
+  ],
+  'empty-state': [
+    'The icon is decorative and hidden from screen readers.',
+    'The title is an <h3>. Set titleComponent so it follows the heading above it.',
+  ],
+  'command-palette': [
+    'The search field has role="combobox" and controls a role="listbox". Focus stays in the field while arrow keys move through the commands.',
+    'Page Up and Page Down jump five commands, Enter runs the marked one, Escape closes the palette.',
+    'Focus returns to where it was when the palette closes. "No results" is announced.',
+    'Shortcut keys in the list are hints only and hidden from screen readers and touch devices.',
+  ],
 };
