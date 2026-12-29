@@ -7,7 +7,8 @@ import {
   Card as MuiCard,
   CardProps as MuiCardProps,
 } from '@mui/material';
-import { styled } from './internal/styled';
+import { LoadingOverlay } from './internal/LoadingOverlay';
+import { mergeStyles, styled } from './internal/styled';
 import { animations, colors, colorScaleForMode, sizing } from '@sorbet-ui/tokens';
 import * as React from 'react';
 
@@ -155,23 +156,7 @@ const StyledCard = styled(MuiCard, {
     },
   };
 
-  return {
-    ...baseStyles,
-    ...variantStyles[sorbetVariant],
-  };
-});
-
-const LoadingOverlay = styled('div')({
-  position: 'absolute',
-  top: 0,
-  left: 0,
-  right: 0,
-  bottom: 0,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  backgroundColor: 'rgba(255, 255, 255, 0.7)',
-  zIndex: 1,
+  return mergeStyles(baseStyles, variantStyles[sorbetVariant]);
 });
 
 // =============================================================================

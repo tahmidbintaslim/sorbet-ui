@@ -1,5 +1,5 @@
 import { Box, Stack, Typography } from '@mui/material';
-import { Meta, StoryObj } from 'storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { useState } from 'react';
 import { Button } from './Button';
@@ -21,7 +21,7 @@ const meta = {
 } satisfies Meta<typeof Popover>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof Popover>;
 
 function PopoverExample({
   variant,

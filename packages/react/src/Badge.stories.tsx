@@ -1,5 +1,5 @@
 import { Box, Stack, Typography } from '@mui/material';
-import { Meta, StoryObj } from 'storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { Avatar } from './Avatar';
 import { Badge } from './Badge';
@@ -28,7 +28,7 @@ const meta = {
       control: { type: 'boolean' },
       description: 'Show loading state',
     },
-    animated: {
+    pulse: {
       control: { type: 'boolean' },
       description: 'Enable pulse animation',
     },
@@ -235,15 +235,15 @@ export const Animated: Story = {
         Pulse Animation
       </Typography>
       <Stack direction="row" spacing={3}>
-        <Badge variant="solid" color="danger" animated badgeContent={3}>
+        <Badge variant="solid" color="danger" pulse badgeContent={3}>
           <Avatar>AN</Avatar>
         </Badge>
-        <Badge variant="dot" color="success" animated overlap="circular">
+        <Badge variant="dot" color="success" pulse overlap="circular">
           <Avatar>ON</Avatar>
         </Badge>
       </Stack>
       <Typography variant="caption" color="text.secondary">
-        Use animated prop for attention-grabbing notifications
+        Use pulse prop for attention-grabbing notifications
       </Typography>
     </Stack>
   ),
@@ -283,7 +283,7 @@ export const FullDemo: Story = {
           Sorbet UI Badge
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-          A comprehensive badge component with 5 variants, 7 colors, 5 sizes, animated and loading
+          A comprehensive badge component with 5 variants, 7 colors, 5 sizes, pulse and loading
           states.
         </Typography>
       </Box>
@@ -342,7 +342,7 @@ export const FullDemo: Story = {
           <Badge badgeContent={1}>
             <Avatar>OK</Avatar>
           </Badge>
-          <Badge animated color="danger" badgeContent={3}>
+          <Badge pulse color="danger" badgeContent={3}>
             <Avatar>AN</Avatar>
           </Badge>
           <Badge loading badgeContent={2}>

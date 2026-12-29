@@ -3,7 +3,7 @@ import {
   PaginationItem as MuiPaginationItem,
   PaginationProps as MuiPaginationProps,
 } from '@mui/material';
-import { styled } from './internal/styled';
+import { mergeStyles, styled } from './internal/styled';
 import { colors, colorScaleForMode, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 
@@ -176,35 +176,42 @@ const StyledPagination = styled(MuiPagination, {
     }
   };
 
-  return {
-    '& .MuiPaginationItem-root': {
-      minWidth: size.size,
-      height: size.size,
-      fontSize: size.fontSize,
-      fontFamily: typography.fontFamily.sans,
-      fontWeight: typography.fontWeight.medium,
-      borderRadius: size.borderRadius,
-      margin: '0 2px',
-      transition: 'all 0.2s ease-in-out',
-      '& .MuiSvgIcon-root': {
-        fontSize: size.iconSize,
-      },
-      '&.Mui-disabled': {
-        opacity: 0.4,
-        cursor: 'not-allowed',
-      },
-      '&:focus-visible': {
-        outline: 'none',
-        boxShadow: `0 0 0 3px ${colorScale.alpha40}`,
+  return mergeStyles(
+    {
+      '& .MuiPaginationItem-root': {
+        minWidth: size.size,
+        height: size.size,
+        fontSize: size.fontSize,
+        fontFamily: typography.fontFamily.sans,
+        fontWeight: typography.fontWeight.medium,
+        borderRadius: size.borderRadius,
+        margin: '0 2px',
+        transition: 'all 0.2s ease-in-out',
+        '& .MuiSvgIcon-root': {
+          fontSize: size.iconSize,
+        },
+        '&.Mui-disabled': {
+          opacity: 0.4,
+          cursor: 'not-allowed',
+        },
+        '&:focus-visible': {
+          outline: 'none',
+          boxShadow: `0 0 0 3px ${colorScale.alpha40}`,
+        },
       },
     },
-    '& .MuiPaginationItem-ellipsis': {
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    ...getVariantStyles(),
-  };
+    getVariantStyles(),
+    {
+      // The gap is not a button: no border, fill or hover.
+      '& .MuiPaginationItem-root.MuiPaginationItem-ellipsis': {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderColor: 'transparent',
+        '&, &:hover': { backgroundColor: 'transparent', textDecoration: 'none' },
+      },
+    }
+  );
 });
 
 // =============================================================================

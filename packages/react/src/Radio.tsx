@@ -5,11 +5,11 @@ import {
   Radio as MuiRadio,
   RadioProps as MuiRadioProps,
 } from '@mui/material';
+import { choiceStyles } from './internal/choiceStyles';
 import { styled } from './internal/styled';
 import { schemeSx } from '@sorbet-ui/theme';
 import {
   animations,
-  colors,
   colorScaleForMode,
   sizing,
   textColorsForMode,
@@ -47,8 +47,6 @@ export interface RadioProps extends Omit<MuiRadioProps, 'size' | 'color'> {
 // STYLE UTILITIES
 // =============================================================================
 
-const getColorScale = (color: SorbetColor, isDark: boolean) => colorScaleForMode(color, isDark);
-
 const sizeConfig = {
   xs: { radio: 16, dot: 6, label: typography.fontSize.xs },
   sm: { radio: 18, dot: 7, label: typography.fontSize.sm },
@@ -80,45 +78,14 @@ const RadioIcon = ({ size, dotSize, variant, color, checked }: IconProps) => {
     transition: animations.transitions.button,
   };
 
-  // Resolved per color scheme, so it is right in light and dark with a CSS-variables theme.
-  const getVariantStyles = (colorScale: ReturnType<typeof getColorScale>): React.CSSProperties => {
-    switch (variant) {
-      case 'solid':
-        return {
-          backgroundColor: checked ? colorScale.main : colors.semantic.neutral[200],
-          border: 'none',
-        };
-      case 'soft':
-        return {
-          backgroundColor: checked ? colorScale.alpha20 : colors.semantic.neutral[100],
-          border: `2px solid ${checked ? colorScale.main : colors.semantic.neutral[300]}`,
-        };
-      case 'outlined':
-        return {
-          backgroundColor: 'transparent',
-          border: `2px solid ${checked ? colorScale.main : colors.semantic.neutral[400]}`,
-        };
-      case 'ghost':
-        return {
-          backgroundColor: checked ? colorScale.alpha12 : 'transparent',
-          border: `2px solid ${checked ? colorScale.main : 'transparent'}`,
-        };
-      case 'plain':
-      default:
-        return {
-          backgroundColor: 'transparent',
-          border: `2px solid ${checked ? colorScale.main : colors.semantic.neutral[400]}`,
-        };
-    }
-  };
-
   return (
     <Box
       sx={schemeSx((theme) => {
-        const colorScale = getColorScale(color, theme.palette.mode === 'dark');
-        // The dot is painted in currentColor.
-        const dotColor = variant === 'solid' && checked ? '#fff' : colorScale.main;
-        return { ...baseStyles, ...getVariantStyles(colorScale), color: dotColor };
+        const isDark = theme.palette.mode === 'dark';
+        return {
+          ...baseStyles,
+          ...choiceStyles(variant, colorScaleForMode(color, isDark), isDark, Boolean(checked)),
+        };
       })}
     >
       {checked && (
@@ -164,7 +131,7 @@ const StyledRadio = styled(MuiRadio, {
 const StyledLabel = styled(FormControlLabel, {
   shouldForwardProp: (prop) => prop !== 'sorbetSize',
 })<{ sorbetSize: SorbetSize }>(({ theme, sorbetSize }) => ({
-  margin: 0,
+  margin: `0 ${sizing.spacing[4]} 0 0`,
   gap: sizing.spacing[2],
   '& .MuiFormControlLabel-label': {
     fontSize: sizeConfig[sorbetSize].label,

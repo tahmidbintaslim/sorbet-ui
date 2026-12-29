@@ -5,7 +5,7 @@ import {
   Alert as MuiAlert,
   AlertProps as MuiAlertProps,
 } from '@mui/material';
-import { styled } from './internal/styled';
+import { mergeStyles, styled } from './internal/styled';
 import { animations, colorScaleForMode, sizing, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 import CheckCircleOutlined from '@mui/icons-material/CheckCircleOutlined';
@@ -24,8 +24,10 @@ type SorbetSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 export interface AlertProps extends Omit<MuiAlertProps, 'variant' | 'color' | 'severity'> {
   /** Visual style variant */
   variant?: SorbetVariant;
-  /** Color scheme */
+  /** Color scheme. Defaults to the severity's color, then `info`. */
   color?: SorbetColor;
+  /** MUI's severity: sets the color and icon. `error` is Sorbet's `danger`. */
+  severity?: MuiAlertProps['severity'];
   /** Alert size */
   size?: SorbetSize;
   /** Show loading state */
@@ -126,7 +128,8 @@ const StyledAlert = styled(MuiAlert, {
     },
     '& .MuiAlert-action': {
       padding: 0,
-      marginRight: 0,
+      // A small button is taller than the text line; this keeps the two centered.
+      margin: '-4px 0 -4px auto',
     },
     '& .MuiAlertTitle-root': {
       fontWeight: typography.fontWeight.semibold,
@@ -180,10 +183,7 @@ const StyledAlert = styled(MuiAlert, {
     },
   };
 
-  return {
-    ...baseStyles,
-    ...variantStyles[sorbetVariant],
-  };
+  return mergeStyles(baseStyles, variantStyles[sorbetVariant]);
 });
 
 const LoadingWrapper = styled('span')({
@@ -215,7 +215,8 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   (
     {
       variant = 'soft',
-      color = 'info',
+      severity,
+      color = (severity === 'error' ? 'danger' : severity) ?? 'info',
       size = 'md',
       loading = false,
       disableAnimation = false,

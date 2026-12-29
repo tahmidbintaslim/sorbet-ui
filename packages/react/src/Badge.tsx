@@ -1,5 +1,5 @@
 import { CircularProgress, Badge as MuiBadge, BadgeProps as MuiBadgeProps } from '@mui/material';
-import { styled } from './internal/styled';
+import { mergeStyles, styled } from './internal/styled';
 import { animations, colors, colorScaleForMode, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 
@@ -12,8 +12,8 @@ type SorbetColor = 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 
 type SorbetSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 export interface BadgeProps extends Omit<MuiBadgeProps, 'variant' | 'color'> {
-  /** Visual style variant */
-  variant?: SorbetVariant;
+  /** Visual style variant. `dot` is a small solid dot without content. */
+  variant?: SorbetVariant | 'dot';
   /** Color scheme */
   color?: SorbetColor;
   /** Badge size */
@@ -32,6 +32,8 @@ export interface BadgeProps extends Omit<MuiBadgeProps, 'variant' | 'color'> {
 
 const getColorScale = (color: SorbetColor, isDark: boolean) => colorScaleForMode(color, isDark);
 
+const dotSize = { xs: 6, sm: 8, md: 10, lg: 12, xl: 14 };
+
 const sizeConfig = {
   xs: { minWidth: 14, height: 14, fontSize: 9, paddingX: 4 },
   sm: { minWidth: 18, height: 18, fontSize: 10, paddingX: 5 },
@@ -45,7 +47,7 @@ const sizeConfig = {
 // =============================================================================
 
 interface StyledProps {
-  sorbetVariant: SorbetVariant;
+  sorbetVariant: SorbetVariant | 'dot';
   sorbetColor: SorbetColor;
   sorbetSize: SorbetSize;
   $pulse?: boolean;
@@ -87,12 +89,21 @@ const StyledBadge = styled(MuiBadge, {
     },
   };
 
+  const solid = {
+    backgroundColor: colorScale.main,
+    color: colorScale.contrastText,
+    boxShadow: `0 0 0 2px ${isDark ? colors.semantic.neutral[900] : 'white'}`,
+  };
+
   const variantStyles = {
-    solid: {
+    solid: { '& .MuiBadge-badge': solid },
+    dot: {
       '& .MuiBadge-badge': {
-        backgroundColor: colorScale.main,
-        color: colorScale.contrastText,
-        boxShadow: `0 0 0 2px ${isDark ? colors.semantic.neutral[900] : 'white'}`,
+        ...solid,
+        minWidth: dotSize[sorbetSize],
+        height: dotSize[sorbetSize],
+        padding: 0,
+        borderRadius: dotSize[sorbetSize] / 2,
       },
     },
     soft: {
@@ -129,10 +140,7 @@ const StyledBadge = styled(MuiBadge, {
     },
   };
 
-  return {
-    ...baseStyles,
-    ...variantStyles[sorbetVariant],
-  };
+  return mergeStyles(baseStyles, variantStyles[sorbetVariant]);
 });
 
 // =============================================================================
@@ -178,6 +186,7 @@ export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
     return (
       <StyledBadge
         ref={ref}
+        variant={variant === 'dot' ? 'dot' : undefined}
         sorbetVariant={variant}
         sorbetColor={color}
         sorbetSize={size}

@@ -851,10 +851,10 @@ export const API: Record<string, ApiTable[]> = {
       "props": [
         {
           "name": "variant",
-          "type": "'solid' | 'soft' | 'outlined' | 'ghost' | 'plain'",
+          "type": "'solid' | 'soft' | 'outlined' | 'ghost' | 'plain' | 'dot'",
           "required": false,
           "default": "'solid'",
-          "description": "Visual style variant"
+          "description": "Visual style variant. `dot` is a small solid dot without content."
         },
         {
           "name": "color",
@@ -997,7 +997,7 @@ export const API: Record<string, ApiTable[]> = {
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Enable sorting"
+          "description": "Make column headers sort. The table sorts the rows itself unless you pass `sortBy` or `onSortChange`; then you own the order."
         },
         {
           "name": "pagination",
@@ -1045,8 +1045,8 @@ export const API: Record<string, ApiTable[]> = {
           "name": "selected",
           "type": "string[]",
           "required": false,
-          "default": "[]",
-          "description": "Selected row IDs (controlled)"
+          "default": "",
+          "description": "Selected row IDs. Leave it out to let the table keep its own selection."
         },
         {
           "name": "onSelectionChange",
@@ -1258,8 +1258,8 @@ export const API: Record<string, ApiTable[]> = {
           "name": "color",
           "type": "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
           "required": false,
-          "default": "'info'",
-          "description": "Color scheme"
+          "default": "(severity === 'error' ? 'danger' : severity) ?? 'info'",
+          "description": "Color scheme. Defaults to the severity's color, then `info`."
         },
         {
           "name": "size",
@@ -1267,6 +1267,13 @@ export const API: Record<string, ApiTable[]> = {
           "required": false,
           "default": "'md'",
           "description": "Alert size"
+        },
+        {
+          "name": "severity",
+          "type": "MuiAlertProps['severity']",
+          "required": false,
+          "default": "",
+          "description": "MUI's severity: sets the color and icon. `error` is Sorbet's `danger`."
         },
         {
           "name": "loading",

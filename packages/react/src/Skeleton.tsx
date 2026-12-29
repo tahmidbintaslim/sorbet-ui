@@ -76,12 +76,12 @@ const StyledSkeleton = styled(MuiSkeleton, {
   // highlight is a translucent sheen of the surface color.
   const variantStyles = {
     solid: { backgroundColor: isDark ? scale[700] : scale[200], border: 'none' },
-    soft: { backgroundColor: isDark ? scale.alpha20 : scale.alpha12, border: 'none' },
+    soft: { backgroundColor: isDark ? scale.alpha30 : scale.alpha20, border: 'none' },
     outlined: {
       backgroundColor: scale.alpha8,
       border: `1px solid ${isDark ? scale.alpha30 : scale.alpha20}`,
     },
-    ghost: { backgroundColor: isDark ? scale.alpha12 : scale.alpha8, border: 'none' },
+    ghost: { backgroundColor: isDark ? scale.alpha20 : scale.alpha12, border: 'none' },
     plain: { backgroundColor: isDark ? neutral[700] : neutral[200], border: 'none' },
   };
 

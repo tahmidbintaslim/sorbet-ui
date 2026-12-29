@@ -104,7 +104,7 @@ function Card({ task, accent, onOpen, onMove, onDrop, onHover, onDragState }: Ca
             </Stack>
           )}
           <Typography sx={{ fontSize: 14, fontWeight: 650, lineHeight: 1.35 }}>{task.title}</Typography>
-          <Stack direction="row" sx={{ alignItems: 'center', gap: 1, mt: 1.25, flexWrap: 'wrap' }}>
+          <Stack direction="row" sx={{ alignItems: 'center', gap: 1, mt: 1.25, flexWrap: 'wrap', '@media (pointer: fine)': { mr: -3.5 } }}>
             <Typography component="span" sx={{ fontSize: 12, color: 'text.secondary', fontWeight: 600 }}>
               {task.id}
             </Typography>

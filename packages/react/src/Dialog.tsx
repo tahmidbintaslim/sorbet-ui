@@ -1,5 +1,4 @@
 import {
-  Box,
   CircularProgress,
   DialogActions,
   DialogContent,
@@ -7,8 +6,9 @@ import {
   Dialog as MuiDialog,
   DialogProps as MuiDialogProps,
 } from '@mui/material';
-import { styled } from './internal/styled';
-import { animations, colors, colorScaleForMode, sizing, typography } from '@sorbet-ui/tokens';
+import { LoadingOverlay } from './internal/LoadingOverlay';
+import { mergeStyles, styled } from './internal/styled';
+import { colors, colorScaleForMode, sizing, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 
 // =============================================================================
@@ -55,21 +55,19 @@ interface StyledProps {
   sorbetColor: SorbetColor;
   sorbetSize: SorbetSize;
   $loading?: boolean;
-  $disableAnimation?: boolean;
 }
 
 const StyledDialog = styled(MuiDialog, {
   shouldForwardProp: (prop) =>
-    !['sorbetVariant', 'sorbetColor', 'sorbetSize', '$loading', '$disableAnimation'].includes(
-      prop as string
-    ),
+    !['sorbetVariant', 'sorbetColor', 'sorbetSize', '$loading'].includes(prop as string),
 })<StyledProps>(({
   theme,
   sorbetVariant,
   sorbetColor,
   sorbetSize,
   $loading,
-  $disableAnimation,
+  fullScreen,
+  maxWidth,
 }) => {
   const colorScale = getColorScale(sorbetColor, theme.palette.mode === 'dark');
   const sizeStyles = sizeConfig[sorbetSize];
@@ -77,14 +75,14 @@ const StyledDialog = styled(MuiDialog, {
 
   const baseStyles = {
     '& .MuiDialog-paper': {
-      borderRadius: sizeStyles.borderRadius,
-      maxWidth: sizeStyles.maxWidth,
-      width: '100%',
-      margin: sizing.spacing[4],
-      transition: $disableAnimation ? 'none' : animations.transitions.smooth,
       fontFamily: typography.fontFamily.sans,
-      position: 'relative' as const,
-      overflow: 'hidden',
+      // `fullScreen` and MUI's own `maxWidth` still win over `size`.
+      ...(!fullScreen && {
+        borderRadius: sizeStyles.borderRadius,
+        margin: sizing.spacing[4],
+        width: `calc(100% - 2 * ${sizing.spacing[4]})`,
+        ...(maxWidth === undefined && { maxWidth: sizeStyles.maxWidth }),
+      }),
       ...($loading && {
         pointerEvents: 'none' as const,
         '& > *:not(.dialog-loading-overlay)': {
@@ -101,6 +99,12 @@ const StyledDialog = styled(MuiDialog, {
       padding: sizeStyles.padding,
       paddingTop: sizing.spacing[2],
       paddingBottom: sizing.spacing[2],
+    },
+    // MUI zeroes this gap with a more specific rule. Room for a TextField's floating label.
+    '& .MuiDialogTitle-root + .MuiDialogContent-root': {
+      paddingTop: ['solid', 'soft', 'outlined'].includes(sorbetVariant)
+        ? sizing.spacing[4]
+        : sizing.spacing[2],
     },
     '& .MuiDialogActions-root': {
       padding: sizeStyles.padding,
@@ -159,23 +163,7 @@ const StyledDialog = styled(MuiDialog, {
     },
   };
 
-  return {
-    ...baseStyles,
-    ...variantStyles[sorbetVariant],
-  };
-});
-
-const LoadingOverlay = styled(Box)({
-  position: 'absolute',
-  top: 0,
-  left: 0,
-  right: 0,
-  bottom: 0,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  backgroundColor: 'rgba(255, 255, 255, 0.7)',
-  zIndex: 10,
+  return mergeStyles(baseStyles, variantStyles[sorbetVariant]);
 });
 
 // =============================================================================
@@ -202,7 +190,7 @@ export const Dialog = React.forwardRef<HTMLDivElement, DialogProps>(
         sorbetColor={color}
         sorbetSize={size}
         $loading={loading}
-        $disableAnimation={disableAnimation}
+        {...(disableAnimation && { transitionDuration: 0 })}
         {...rest}
       >
         {loading && (

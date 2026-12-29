@@ -3,7 +3,7 @@ import MusicNoteIcon from '@mui/icons-material/MusicNote';
 import SportsEsportsIcon from '@mui/icons-material/SportsEsports';
 import StarIcon from '@mui/icons-material/Star';
 import { Box, Stack, Typography } from '@mui/material';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Autocomplete, AutocompleteOption } from './Autocomplete';
 
@@ -65,19 +65,6 @@ const movies: AutocompleteOption[] = [
   { label: 'Interstellar', value: 8 },
   { label: 'Fight Club', value: 9 },
   { label: 'Goodfellas', value: 10 },
-];
-
-const countries: AutocompleteOption[] = [
-  { label: 'United States', value: 'US' },
-  { label: 'United Kingdom', value: 'UK' },
-  { label: 'Germany', value: 'DE' },
-  { label: 'France', value: 'FR' },
-  { label: 'Japan', value: 'JP' },
-  { label: 'China', value: 'CN' },
-  { label: 'India', value: 'IN' },
-  { label: 'Brazil', value: 'BR' },
-  { label: 'Australia', value: 'AU' },
-  { label: 'Canada', value: 'CA' },
 ];
 
 const categorizedOptions: AutocompleteOption[] = [

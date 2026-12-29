@@ -1,11 +1,11 @@
 import {
-  Box,
   CircularProgress,
   Popover as MuiPopover,
   PopoverProps as MuiPopoverProps,
 } from '@mui/material';
-import { styled } from './internal/styled';
-import { animations, colors, colorScaleForMode, sizing, typography } from '@sorbet-ui/tokens';
+import { LoadingOverlay } from './internal/LoadingOverlay';
+import { mergeStyles, styled } from './internal/styled';
+import { colors, colorScaleForMode, sizing, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 
 // =============================================================================
@@ -36,11 +36,11 @@ export interface PopoverProps extends Omit<MuiPopoverProps, 'variant'> {
 const getColorScale = (color: SorbetColor, isDark: boolean) => colorScaleForMode(color, isDark);
 
 const sizeConfig = {
-  xs: { padding: sizing.spacing[2], borderRadius: sizing.radius.sm, maxWidth: 200 },
-  sm: { padding: sizing.spacing[3], borderRadius: sizing.radius.md, maxWidth: 280 },
-  md: { padding: sizing.spacing[4], borderRadius: sizing.radius.md, maxWidth: 360 },
-  lg: { padding: sizing.spacing[5], borderRadius: sizing.radius.lg, maxWidth: 480 },
-  xl: { padding: sizing.spacing[6], borderRadius: sizing.radius.xl, maxWidth: 600 },
+  xs: { borderRadius: sizing.radius.sm, maxWidth: 200 },
+  sm: { borderRadius: sizing.radius.md, maxWidth: 280 },
+  md: { borderRadius: sizing.radius.md, maxWidth: 360 },
+  lg: { borderRadius: sizing.radius.lg, maxWidth: 480 },
+  xl: { borderRadius: sizing.radius.xl, maxWidth: 600 },
 };
 
 // =============================================================================
@@ -52,22 +52,12 @@ interface StyledProps {
   sorbetColor: SorbetColor;
   sorbetSize: SorbetSize;
   $loading?: boolean;
-  $disableAnimation?: boolean;
 }
 
 const StyledPopover = styled(MuiPopover, {
   shouldForwardProp: (prop) =>
-    !['sorbetVariant', 'sorbetColor', 'sorbetSize', '$loading', '$disableAnimation'].includes(
-      prop as string
-    ),
-})<StyledProps>(({
-  theme,
-  sorbetVariant,
-  sorbetColor,
-  sorbetSize,
-  $loading,
-  $disableAnimation,
-}) => {
+    !['sorbetVariant', 'sorbetColor', 'sorbetSize', '$loading'].includes(prop as string),
+})<StyledProps>(({ theme, sorbetVariant, sorbetColor, sorbetSize, $loading }) => {
   const colorScale = getColorScale(sorbetColor, theme.palette.mode === 'dark');
   const sizeStyles = sizeConfig[sorbetSize];
   const isDark = theme.palette.mode === 'dark';
@@ -75,12 +65,9 @@ const StyledPopover = styled(MuiPopover, {
   const baseStyles = {
     '& .MuiPopover-paper': {
       borderRadius: sizeStyles.borderRadius,
-      maxWidth: sizeStyles.maxWidth,
-      padding: sizeStyles.padding,
-      transition: $disableAnimation ? 'none' : animations.transitions.smooth,
+      // MUI keeps a popover 16px away from the screen edges.
+      maxWidth: `min(${sizeStyles.maxWidth}px, calc(100% - 32px))`,
       fontFamily: typography.fontFamily.sans,
-      position: 'relative' as const,
-      overflow: 'hidden',
       ...($loading && {
         pointerEvents: 'none' as const,
         '& > *:not(.popover-loading-overlay)': {
@@ -130,23 +117,7 @@ const StyledPopover = styled(MuiPopover, {
     },
   };
 
-  return {
-    ...baseStyles,
-    ...variantStyles[sorbetVariant],
-  };
-});
-
-const LoadingOverlay = styled(Box)({
-  position: 'absolute',
-  top: 0,
-  left: 0,
-  right: 0,
-  bottom: 0,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  backgroundColor: 'rgba(255, 255, 255, 0.7)',
-  zIndex: 10,
+  return mergeStyles(baseStyles, variantStyles[sorbetVariant]);
 });
 
 // =============================================================================
@@ -173,7 +144,7 @@ export const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
         sorbetColor={color}
         sorbetSize={size}
         $loading={loading}
-        $disableAnimation={disableAnimation}
+        {...(disableAnimation && { transitionDuration: 0 })}
         {...rest}
       >
         {loading && (

@@ -7,15 +7,14 @@ import {
   TextField,
   TextFieldProps,
 } from '@mui/material';
-import { styled } from './internal/styled';
+import { fieldSizes, fieldStyles } from './internal/fieldStyles';
+import { mergeStyles, styled } from './internal/styled';
 import {
-  animations,
   colors,
   colorScaleForMode,
   radius,
   shadows,
   sizing,
-  solidActiveShade,
   textColorsForMode,
   typography,
 } from '@sorbet-ui/tokens';
@@ -38,222 +37,8 @@ interface StyledProps {
   $fullWidth?: boolean;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Size Configuration
-// ─────────────────────────────────────────────────────────────────────────────
-
-const sizeConfig = {
-  xs: {
-    fontSize: '0.75rem',
-    padding: '4px 8px',
-    height: '28px',
-    chipSize: 'sm' as const,
-  },
-  sm: {
-    fontSize: '0.813rem',
-    padding: '6px 10px',
-    height: '32px',
-    chipSize: 'sm' as const,
-  },
-  md: {
-    fontSize: '0.875rem',
-    padding: '8px 12px',
-    height: '40px',
-    chipSize: 'sm' as const,
-  },
-  lg: {
-    fontSize: '1rem',
-    padding: '10px 14px',
-    height: '48px',
-    chipSize: 'md' as const,
-  },
-  xl: {
-    fontSize: '1.125rem',
-    padding: '12px 16px',
-    height: '56px',
-    chipSize: 'md' as const,
-  },
-};
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Variant Styles
-// ─────────────────────────────────────────────────────────────────────────────
-
-const getVariantStyles = (
-  variant: AutocompleteVariant,
-  color: AutocompleteColor,
-  size: AutocompleteSize,
-  isDark: boolean
-) => {
-  const config = sizeConfig[size];
-  const colorScale = colorScaleForMode(color, isDark);
-  const text = textColorsForMode(isDark);
-  const neutral = colors.semantic.neutral;
-
-  const baseStyles = {
-    fontSize: config.fontSize,
-    '& .MuiInputBase-root': {
-      minHeight: config.height,
-      fontSize: config.fontSize,
-    },
-    '& .MuiInputBase-input': {
-      padding: config.padding,
-    },
-  };
-
-  switch (variant) {
-    case 'solid':
-      return {
-        ...baseStyles,
-        '& .MuiOutlinedInput-root': {
-          backgroundColor: colorScale.main,
-          color: colorScale.contrastText,
-          '& fieldset': {
-            borderColor: colorScale.main,
-          },
-          '&:hover fieldset': {
-            borderColor: solidActiveShade(colorScale),
-          },
-          '&.Mui-focused fieldset': {
-            borderColor: solidActiveShade(colorScale),
-          },
-          '& .MuiSvgIcon-root': {
-            color: colorScale.contrastText,
-          },
-          '& input::placeholder': {
-            color: colorScale.contrastText,
-            opacity: 0.85,
-          },
-          '&.Mui-disabled': {
-            backgroundColor: isDark ? neutral[700] : neutral[200],
-            color: text.disabled,
-            '& fieldset': { borderColor: 'transparent' },
-            '& .MuiSvgIcon-root': { color: text.disabled },
-          },
-        },
-        // The label sits on the solid fill, so it takes the fill's text color. Once
-        // it shrinks onto the border it gets the fill behind it too, so it stays
-        // readable over whatever surface surrounds the field.
-        '& .MuiInputLabel-root': {
-          color: colorScale.contrastText,
-          '&.Mui-focused': {
-            color: colorScale.contrastText,
-          },
-          '&.MuiInputLabel-shrink': {
-            backgroundColor: colorScale.main,
-            borderRadius: radius.sm,
-            padding: '0 6px',
-          },
-          '&.Mui-disabled': {
-            color: text.disabled,
-            backgroundColor: 'transparent',
-          },
-        },
-      };
-
-    case 'soft': {
-      const softText = isDark ? colorScale.light : colorScale.dark;
-      return {
-        ...baseStyles,
-        '& .MuiOutlinedInput-root': {
-          backgroundColor: isDark ? colorScale.alpha20 : colorScale.alpha12,
-          color: softText,
-          '& fieldset': {
-            borderColor: 'transparent',
-          },
-          '&:hover': {
-            backgroundColor: isDark ? colorScale.alpha30 : colorScale.alpha20,
-          },
-          '&:hover fieldset': {
-            borderColor: colorScale.main,
-          },
-          '&.Mui-focused': {
-            backgroundColor: isDark ? colorScale.alpha20 : colorScale.alpha12,
-          },
-          '&.Mui-focused fieldset': {
-            borderColor: colorScale.main,
-          },
-          '& .MuiSvgIcon-root': {
-            color: softText,
-          },
-        },
-        '& .MuiInputLabel-root': {
-          color: softText,
-          '&.Mui-focused': {
-            color: softText,
-          },
-        },
-      };
-    }
-
-    case 'outlined':
-      return {
-        ...baseStyles,
-        '& .MuiOutlinedInput-root': {
-          '& fieldset': {
-            borderColor: colorScale.main,
-          },
-          '&:hover fieldset': {
-            borderColor: colorScale.dark,
-          },
-          '&.Mui-focused fieldset': {
-            borderColor: colorScale.main,
-          },
-        },
-        '& .MuiInputLabel-root.Mui-focused': {
-          color: colorScale.main,
-        },
-      };
-
-    case 'ghost':
-      return {
-        ...baseStyles,
-        '& .MuiOutlinedInput-root': {
-          '& fieldset': {
-            borderColor: 'transparent',
-          },
-          '&:hover': {
-            backgroundColor: colorScale.alpha8,
-          },
-          '&:hover fieldset': {
-            borderColor: 'transparent',
-          },
-          '&.Mui-focused': {
-            backgroundColor: colorScale.alpha12,
-          },
-          '&.Mui-focused fieldset': {
-            borderColor: colorScale.main,
-          },
-        },
-        '& .MuiInputLabel-root.Mui-focused': {
-          color: colorScale.main,
-        },
-      };
-
-    case 'plain':
-      return {
-        ...baseStyles,
-        '& .MuiOutlinedInput-root': {
-          '& fieldset': {
-            border: 'none',
-          },
-          '&:hover fieldset': {
-            border: 'none',
-          },
-          '&.Mui-focused fieldset': {
-            border: 'none',
-            boxShadow: `0 1px 0 0 ${colorScale.main}`,
-          },
-        },
-        '& .MuiInputLabel-root.Mui-focused': {
-          color: colorScale.main,
-        },
-      };
-
-    default:
-      return baseStyles;
-  }
-};
+// Tags fit inside a single-line field of the same size.
+const chipSizes = { xs: 'xs', sm: 'xs', md: 'sm', lg: 'sm', xl: 'md' } as const;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Styled Components
@@ -263,31 +48,27 @@ const StyledAutocomplete = styled(MuiAutocomplete, {
   shouldForwardProp: (prop) =>
     !['$variant', '$color', '$size', '$fullWidth'].includes(prop as string),
 })<StyledProps>(({ theme, $variant, $color, $size, $fullWidth }) => {
-  const variantStyles = getVariantStyles(
-    $variant,
-    $color,
-    $size,
-    theme.palette.mode === 'dark'
-  ) as Record<string, unknown>;
-  const inputRootStyles = (variantStyles['& .MuiOutlinedInput-root'] ?? {}) as Record<
-    string,
-    unknown
-  >;
+  const field = fieldStyles({
+    variant: $variant,
+    color: $color,
+    size: $size,
+    isDark: theme.palette.mode === 'dark',
+    input: '.MuiAutocomplete-input',
+    padRoot: true,
+  });
 
   return {
     width: $fullWidth ? '100%' : 'auto',
     fontFamily: typography.fontFamily.sans,
-    ...variantStyles,
-    '& .MuiOutlinedInput-root': {
-      borderRadius: radius.md,
-      transition: animations.transitions.input,
-      ...inputRootStyles,
-    },
-    // Disabled fields keep their colors (MUI's disabled palette); fading the whole
-    // field with opacity would also fade the label and value below 4.5:1.
-    '& .Mui-disabled': {
-      cursor: 'not-allowed',
-    },
+    '& .MuiInputBase-root': mergeStyles(field.root, {
+      // The right side stays MUI's: it reserves room for the clear and open buttons.
+      paddingTop: 0,
+      paddingBottom: 0,
+      '& .MuiAutocomplete-tag': { margin: '2px 4px 2px 0' },
+      '& .MuiAutocomplete-endAdornment .MuiSvgIcon-root': { fontSize: fieldSizes[$size].iconSize },
+    }),
+    '& .MuiInputLabel-root': field.label,
+    '& .MuiFormHelperText-root': field.helperText,
   };
 });
 
@@ -348,14 +129,12 @@ interface AutocompleteChipProps {
   disabled?: boolean;
 }
 
-// Tags inside a solid field use the neutral `plain` chip so they stand out from the
-// fill; the other field variants use the matching chip variant.
 const chipVariantFor: Record<AutocompleteVariant, ChipProps['variant']> = {
-  solid: 'plain',
+  solid: 'solid',
   soft: 'soft',
-  outlined: 'outlined',
-  ghost: 'outlined',
-  plain: 'outlined',
+  outlined: 'soft',
+  ghost: 'soft',
+  plain: 'soft',
 };
 
 const AutocompleteChip = React.forwardRef<HTMLDivElement, AutocompleteChipProps>(
@@ -363,7 +142,7 @@ const AutocompleteChip = React.forwardRef<HTMLDivElement, AutocompleteChipProps>
     <Chip
       ref={ref}
       label={label}
-      size={sizeConfig[size].chipSize}
+      size={chipSizes[size]}
       variant={chipVariantFor[variant]}
       color={color}
       onDelete={disabled ? undefined : onDelete}

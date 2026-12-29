@@ -1,5 +1,5 @@
 import { Box, RadioGroup, Stack, Typography } from '@mui/material';
-import { Meta, StoryObj } from 'storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent } from 'storybook/test';
 import { Radio } from './Radio';
 

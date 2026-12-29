@@ -1,5 +1,5 @@
 import { Box, Stack, Typography } from '@mui/material';
-import { Meta, StoryObj } from 'storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { Button } from './Button';
 import { Tooltip } from './Tooltip';
@@ -52,7 +52,7 @@ const meta = {
 } satisfies Meta<typeof Tooltip>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof Tooltip>;
 
 export const Solid: Story = {
   args: {

@@ -1,6 +1,5 @@
 'use client';
-// @example {"title":"Sortable","description":"The table reports the requested sort; you sort the rows. Click a header to try it."}
-import * as React from 'react';
+// @example {"title":"Sortable","description":"Add sortable and the table sorts itself. To sort on a server, pass sortBy, sortDirection and onSortChange."}
 import { Box } from '@mui/material';
 import { Table, type TableColumn } from '@sorbet-ui/react';
 
@@ -20,27 +19,14 @@ const columns: TableColumn<Project>[] = [
 ];
 
 export default function Sortable() {
-  const [sortBy, setSortBy] = React.useState('name');
-  const [direction, setDirection] = React.useState<'asc' | 'desc'>('asc');
-  const sorted = React.useMemo(() => {
-    const key = sortBy as keyof Project;
-    const rows = [...projects].sort((a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0));
-    return direction === 'asc' ? rows : rows.reverse();
-  }, [sortBy, direction]);
   return (
     <Box sx={{ width: '100%' }}>
       <Table
         aria-label="Projects, sortable"
-        data={sorted}
+        data={projects}
         columns={columns}
         getRowId={(row) => row.id}
         sortable
-        sortBy={sortBy}
-        sortDirection={direction}
-        onSortChange={(columnId, next) => {
-          setSortBy(columnId);
-          setDirection(next);
-        }}
       />
     </Box>
   );

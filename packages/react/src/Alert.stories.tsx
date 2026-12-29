@@ -1,5 +1,5 @@
 import { Box, Stack, Typography } from '@mui/material';
-import { Meta, StoryObj } from 'storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent } from 'storybook/test';
 import { Alert } from './Alert';
 
@@ -34,10 +34,6 @@ const meta = {
     loading: {
       control: { type: 'boolean' },
       description: 'Show loading state',
-    },
-    closable: {
-      control: { type: 'boolean' },
-      description: 'Show close button',
     },
   },
 } satisfies Meta<typeof Alert>;
@@ -337,7 +333,7 @@ export const FullDemo: Story = {
           <Alert variant="soft" loading color="primary">
             Loading Alert
           </Alert>
-          <Alert variant="soft" closable color="primary">
+          <Alert variant="soft" onClose={() => {}} color="primary">
             Closable Alert
           </Alert>
         </Stack>

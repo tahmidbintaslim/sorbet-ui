@@ -70,7 +70,9 @@ const StyledSwitch = styled(MuiSwitch, {
   shouldForwardProp: (prop) =>
     !['sorbetVariant', 'sorbetColor', 'sorbetSize'].includes(prop as string),
 })<StyledProps>(({ theme, sorbetVariant, sorbetColor, sorbetSize }) => {
-  const colorScale = getColorScale(sorbetColor, theme.palette.mode === 'dark');
+  const isDark = theme.palette.mode === 'dark';
+  const colorScale = getColorScale(sorbetColor, isDark);
+  const { neutral } = colors.semantic;
   const sizeStyles = sizeConfig[sorbetSize];
   const padding = (sizeStyles.height - sizeStyles.thumb) / 2;
 
@@ -79,35 +81,36 @@ const StyledSwitch = styled(MuiSwitch, {
       case 'solid':
         return checked
           ? { backgroundColor: colorScale.main, border: 'none' }
-          : { backgroundColor: colors.semantic.neutral[300], border: 'none' };
+          : { backgroundColor: isDark ? neutral[700] : neutral[300], border: 'none' };
       case 'soft':
         return checked
           ? { backgroundColor: colorScale.alpha40, border: `2px solid ${colorScale.main}` }
           : {
-              backgroundColor: colors.semantic.neutral[200],
-              border: `2px solid ${colors.semantic.neutral[300]}`,
+              backgroundColor: isDark ? neutral[800] : neutral[200],
+              border: `2px solid ${isDark ? neutral[600] : neutral[300]}`,
             };
       case 'outlined':
         return checked
           ? { backgroundColor: colorScale.alpha20, border: `2px solid ${colorScale.main}` }
-          : { backgroundColor: 'transparent', border: `2px solid ${colors.semantic.neutral[400]}` };
+          : { backgroundColor: 'transparent', border: `2px solid ${neutral[500]}` };
       case 'ghost':
         return checked
           ? { backgroundColor: colorScale.alpha12, border: `2px solid transparent` }
-          : { backgroundColor: colors.semantic.neutral[100], border: `2px solid transparent` };
+          : {
+              backgroundColor: isDark ? neutral[800] : neutral[100],
+              border: `2px solid transparent`,
+            };
       case 'plain':
       default:
         return checked
-          ? { backgroundColor: colors.semantic.neutral[300], border: 'none' }
-          : { backgroundColor: colors.semantic.neutral[200], border: 'none' };
+          ? { backgroundColor: isDark ? neutral[600] : neutral[300], border: 'none' }
+          : { backgroundColor: isDark ? neutral[700] : neutral[200], border: 'none' };
     }
   };
 
   const getThumbColor = (checked: boolean) => {
-    if (sorbetVariant === 'solid') {
-      return checked ? '#fff' : colors.semantic.neutral[500];
-    }
-    return checked ? colorScale.main : colors.semantic.neutral[400];
+    if (!checked) return isDark ? neutral[400] : neutral[500];
+    return sorbetVariant === 'solid' ? colorScale.contrastText : colorScale.main;
   };
 
   return {
@@ -157,7 +160,9 @@ const StyledSwitch = styled(MuiSwitch, {
 const StyledLabel = styled(FormControlLabel, {
   shouldForwardProp: (prop) => prop !== 'sorbetSize',
 })<{ sorbetSize: SorbetSize }>(({ theme, sorbetSize }) => ({
-  margin: 0,
+  margin: `0 ${sizing.spacing[4]} 0 0`,
+  // Keeps switches in a list from touching.
+  padding: `${sizing.spacing[1]} 0`,
   gap: sizing.spacing[2],
   '& .MuiFormControlLabel-label': {
     fontSize: sizeConfig[sorbetSize].label,

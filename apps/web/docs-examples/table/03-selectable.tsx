@@ -1,5 +1,5 @@
 'use client';
-// @example {"title":"Selectable","description":"selectable adds checkboxes. Selection is controlled through selected and onSelectionChange."}
+// @example {"title":"Selectable","description":"selectable adds checkboxes. The table keeps the selection itself, or you control it with selected and onSelectionChange."}
 import * as React from 'react';
 import { Box, Stack, Typography } from '@mui/material';
 import { Button, Table, type TableColumn } from '@sorbet-ui/react';

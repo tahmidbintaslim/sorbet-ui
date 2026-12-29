@@ -1,5 +1,5 @@
 import { Stack } from '@mui/material';
-import { Meta, StoryObj } from 'storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { useState } from 'react';
 import { Button } from './Button';
@@ -13,14 +13,6 @@ const meta = {
     variant: {
       control: { type: 'select' },
       options: ['solid', 'soft', 'outlined', 'ghost', 'plain'],
-    },
-    vertical: {
-      control: { type: 'select' },
-      options: ['top', 'bottom'],
-    },
-    horizontal: {
-      control: { type: 'select' },
-      options: ['left', 'center', 'right'],
     },
   },
 } satisfies Meta<typeof Snackbar>;
@@ -115,8 +107,8 @@ export const WithAction: Story = {
           message="Message sent successfully"
           action={
             <Button
-              color="inherit"
-              size="small"
+              color="neutral"
+              size="sm"
               variant="plain"
               onClick={handleClose}
               sx={{ ml: 1 }}

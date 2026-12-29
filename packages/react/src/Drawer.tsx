@@ -1,11 +1,11 @@
 import {
-  Box,
   CircularProgress,
   Drawer as MuiDrawer,
   DrawerProps as MuiDrawerProps,
 } from '@mui/material';
-import { styled } from './internal/styled';
-import { animations, colors, colorScaleForMode, sizing, typography } from '@sorbet-ui/tokens';
+import { LoadingOverlay } from './internal/LoadingOverlay';
+import { mergeStyles, styled } from './internal/styled';
+import { colors, colorScaleForMode, sizing, typography } from '@sorbet-ui/tokens';
 import * as React from 'react';
 
 // =============================================================================
@@ -50,23 +50,12 @@ interface StyledProps {
   sorbetColor: SorbetColor;
   sorbetSize: SorbetSize;
   $loading?: boolean;
-  $disableAnimation?: boolean;
 }
 
 const StyledDrawer = styled(MuiDrawer, {
   shouldForwardProp: (prop) =>
-    !['sorbetVariant', 'sorbetColor', 'sorbetSize', '$loading', '$disableAnimation'].includes(
-      prop as string
-    ),
-})<StyledProps>(({
-  theme,
-  sorbetVariant,
-  sorbetColor,
-  sorbetSize,
-  $loading,
-  $disableAnimation,
-  anchor,
-}) => {
+    !['sorbetVariant', 'sorbetColor', 'sorbetSize', '$loading'].includes(prop as string),
+})<StyledProps>(({ theme, sorbetVariant, sorbetColor, sorbetSize, $loading, anchor }) => {
   const sizeStyles = sizeConfig[sorbetSize];
   const isDark = theme.palette.mode === 'dark';
   // The color shows as an accent (edge, tint or border); text stays text.primary,
@@ -78,9 +67,9 @@ const StyledDrawer = styled(MuiDrawer, {
     '& .MuiDrawer-paper': {
       width: isHorizontal ? sizeStyles.width : '100%',
       height: isHorizontal ? '100%' : sizeStyles.height,
-      transition: $disableAnimation ? 'none' : animations.transitions.slide,
+      maxWidth: '100%',
+      maxHeight: '100%',
       fontFamily: typography.fontFamily.sans,
-      position: 'relative' as const,
       ...($loading && {
         pointerEvents: 'none' as const,
         '& > *:not(.drawer-loading-overlay)': {
@@ -152,23 +141,7 @@ const StyledDrawer = styled(MuiDrawer, {
     },
   };
 
-  return {
-    ...baseStyles,
-    ...variantStyles[sorbetVariant],
-  };
-});
-
-const LoadingOverlay = styled(Box)({
-  position: 'absolute',
-  top: 0,
-  left: 0,
-  right: 0,
-  bottom: 0,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  backgroundColor: 'rgba(255, 255, 255, 0.7)',
-  zIndex: 10,
+  return mergeStyles(baseStyles, variantStyles[sorbetVariant]);
 });
 
 // =============================================================================
@@ -217,7 +190,7 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
         sorbetColor={color}
         sorbetSize={size}
         $loading={loading}
-        $disableAnimation={disableAnimation}
+        {...(disableAnimation && { transitionDuration: 0 })}
         anchor={anchor}
         {...rest}
         slotProps={{ ...slotProps, paper: paperSlotProps as never }}
