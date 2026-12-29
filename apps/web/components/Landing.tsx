@@ -13,6 +13,8 @@ import LinkButton from './LinkButton';
 import CodeBlock, { CommandLine } from './CodeBlock';
 import { CountUp, Reveal, Stagger, StaggerItem } from './motion';
 import BeforeAfter, { BEFORE_AFTER_CODE } from './landing/BeforeAfter';
+import BrandCompare from './landing/BrandCompare';
+import TryOnline from './landing/TryOnline';
 import LivePlayground from './landing/LivePlayground';
 import DeviceShowcase from './showcase/DeviceShowcase';
 import DemoGrid from './showcase/DemoGrid';
@@ -176,21 +178,18 @@ export function Hero() {
             >
               <Springy>
                 <RainbowBorder>
-                  <LinkButton href="/docs" variant="contained" size="large" disableElevation endIcon={<ArrowForward />} sx={{ borderRadius: 999, px: 3.5, py: 1.4, fontWeight: 700, flexShrink: 0 }}>
+                  <LinkButton href="/docs/installation" variant="contained" size="large" disableElevation endIcon={<ArrowForward />} sx={{ borderRadius: 999, px: 3.5, py: 1.4, fontWeight: 700, flexShrink: 0 }}>
                     Get started
                   </LinkButton>
                 </RainbowBorder>
               </Springy>
-              <Box sx={{ minWidth: 0, width: { xs: '100%', sm: 440 } }}>
-                <CommandLine command={INSTALL} mt={0} />
-              </Box>
+              <Springy>
+                <TryOnline />
+              </Springy>
             </Stack>
-            <Typography color="text.secondary" sx={{ mt: 2, fontSize: 14 }}>
-              Version 0.1.1 on npm.{' '}
-              <Box component={NextLink} href="/docs/installation" sx={{ color: scoop('primary', 'ink'), fontWeight: 600 }}>
-                Installation guide
-              </Box>
-            </Typography>
+            <Box sx={{ maxWidth: 420, mx: { xs: 'auto', md: 0 }, textAlign: 'left' }}>
+              <CommandLine command={INSTALL} mt={2.5} />
+            </Box>
           </Grid>
           <Grid size={{ xs: 12, md: 5 }}>
             <Box sx={{ position: 'relative', width: { xs: 190, sm: 230, md: 400 }, mx: 'auto', mt: { xs: 2, md: 0 } }}>
@@ -281,7 +280,7 @@ export function Facts() {
 export function BuiltWith() {
   return (
     <Band id="built-with" py={{ xs: 6, md: 10 }}>
-      <SectionTitle c="danger" title="Built with Sorbet" lead="Nine small things you would build anyway. They all work: drag, type, filter, order, submit." />
+      <SectionTitle c="danger" title="Built with Sorbet" lead="They all work. Drag, type, order." />
       <DemoGrid />
     </Band>
   );
@@ -409,7 +408,7 @@ export const candyFrame = {
 export function Compare() {
   return (
     <Band id="compare" tint="secondary">
-      <SectionTitle c="secondary" title="Same MUI code. One new theme." lead="Drag the handle. Left is MUI's default theme, right is Sorbet. Nothing else changed." />
+      <SectionTitle c="secondary" title="Same MUI code. One new theme." lead="Left is MUI's default theme, right is Sorbet. Drag it." />
       <Reveal>
         <Box sx={candyFrame}>
           <BeforeAfter />
@@ -424,10 +423,21 @@ export function Compare() {
   );
 }
 
+export function Brands() {
+  return (
+    <Band id="alternatives" py={{ xs: 8, md: 12 }}>
+      <SectionTitle c="success" title="How it compares" />
+      <Reveal>
+        <BrandCompare />
+      </Reveal>
+    </Band>
+  );
+}
+
 export function Playground() {
   return (
     <Band id="playground" py={{ xs: 8, md: 12 }}>
-      <SectionTitle c="success" title="Change it. The code follows." />
+      <SectionTitle c="primary" title="Change it. The code follows." />
       <Reveal>
         <LivePlayground />
       </Reveal>

@@ -1,4 +1,4 @@
-import { BuiltWith, CallToAction, Compare, ComponentMarquee, Facts, Hero, HowItWorks, Playground } from '@/components/Landing';
+import { Brands, BuiltWith, CallToAction, Compare, ComponentMarquee, Facts, Hero, HowItWorks, Playground } from '@/components/Landing';
 
 export default function Home() {
   return (
@@ -9,6 +9,7 @@ export default function Home() {
       <BuiltWith />
       <HowItWorks />
       <Compare />
+      <Brands />
       <Playground />
       <CallToAction />
     </>
