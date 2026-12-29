@@ -2,7 +2,7 @@
 
 React components on Material UI v7 or v9 with one `variant`, `color` and `size` API, plus light and dark themes.
 
-- 30 components: Accordion, Alert, Autocomplete, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, Chip, DatePicker, Dialog, Drawer, Menu, Pagination, Popover, Progress, Radio, Rating, Select, Skeleton, Slider, Snackbar, Stepper, Switch, Table, Tabs, TextField, ToggleButtonGroup, Tooltip
+- 36 components: Accordion, Alert, Autocomplete, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, Chip, CodeInput, CommandPalette, DatePicker, Dialog, Drawer, EmptyState, FileUpload, Menu, NumberInput, Pagination, Popover, Progress, Radio, Rating, Select, Skeleton, Slider, Snackbar, Stepper, Switch, Table, Tabs, TextField, Toast, ToggleButtonGroup, Tooltip
 - Variants: `solid`, `soft`, `outlined`, `ghost`, `plain` (Button also `dash`, `link`)
 - Colors: `primary`, `secondary`, `success`, `warning`, `danger`, `info`, `neutral`. Sizes: `xs` to `xl`
 - Every color pair is contrast-tested against WCAG AA in light and dark mode
