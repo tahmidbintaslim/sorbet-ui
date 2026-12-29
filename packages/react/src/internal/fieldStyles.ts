@@ -80,6 +80,8 @@ export function fieldStyles({
       '& legend': {
         fontSize: `${config.labelSize / fontPx}em`,
         fontWeight: typography.fontWeight.medium,
+        // The solid label floats above the fill, so its border needs no gap.
+        ...(variant === 'solid' && { maxWidth: '0.01px' }),
       },
     },
     [`& ${inputSelector}`]: {
@@ -178,7 +180,11 @@ export function fieldStyles({
         '&[data-shrink="false"]': { color: neutral[300] },
       }),
     '&.MuiInputLabel-shrink': {
-      transform: `translate(${padX}px, calc(-${HALF_LINE} * ${labelScale})) scale(${labelScale})`,
+      // On the border line, or above the fill (clear of the 3px focus ring) for solid.
+      transform:
+        variant === 'solid'
+          ? `translate(${padX}px, calc(-${HALF_LINE} * ${2 * labelScale} - 3px)) scale(${labelScale})`
+          : `translate(${padX}px, calc(-${HALF_LINE} * ${labelScale})) scale(${labelScale})`,
     },
     '&.Mui-focused': { color: isDark ? scale.light : scale.main },
     '&.Mui-error': { color: danger.main },
