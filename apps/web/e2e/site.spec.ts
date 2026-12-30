@@ -366,6 +366,32 @@ test('landing: live star count from the GitHub API', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Star Sorbet UI on GitHub, 42 stars' }).first()).toBeVisible();
 });
 
+test('landing: the comparison shows every library when wide and one at a time on phones', async ({ page }) => {
+  await page.goto('/');
+  const box = page.getByTestId('brand-compare');
+  const header = (name: string) => box.getByRole('columnheader', { name });
+  await expect(header('Sorbet UI')).toBeVisible();
+  if (page.viewportSize()!.width >= 900) {
+    await expect(box.getByRole('columnheader')).toHaveCount(6);
+    return;
+  }
+  await expect(box.getByRole('columnheader')).toHaveCount(2);
+  await box.getByText('Ant Design', { exact: true }).first().click();
+  await expect(header('Ant Design')).toBeVisible();
+  await expect(box.getByRole('columnheader')).toHaveCount(2);
+});
+
+test('landing: "Try it online" posts a complete starter app to StackBlitz in a new tab', async ({ page }) => {
+  await page.goto('/');
+  const form = page.locator('form', { has: page.getByRole('button', { name: /Try it online/ }) });
+  await expect(form).toHaveAttribute('target', '_blank');
+  await expect(form).toHaveAttribute('action', /^https:\/\/stackblitz\.com\/run/);
+  const file = (path: string) => form.locator(`input[name="project[files][${path}]"]`).inputValue();
+  expect(JSON.parse(await file('package.json')).dependencies).toHaveProperty('@sorbet-ui/theme');
+  expect(await file('index.html')).toContain('/src/main.jsx');
+  expect(await file('src/App.jsx')).toContain("from '@sorbet-ui/theme'");
+});
+
 test('landing: before/after slider moves with the keyboard', async ({ page }) => {
   await page.goto('/');
   const slider = page.getByRole('slider', { name: 'Compare the default Material UI theme with the Sorbet theme' });
@@ -1334,9 +1360,9 @@ test('docs search: Ctrl+K opens it, typing finds a component, Enter goes there',
 
 test('docs catalog: the filter narrows the live previews and says how many match', async ({ page }) => {
   await page.goto('/docs/components');
-  await expect(page.getByTestId('catalog-count')).toContainText('30');
+  await expect(page.getByTestId('catalog-count')).toContainText('36');
   await page.getByTestId('catalog-filter').fill('table');
-  await expect(page.getByTestId('catalog-count')).not.toContainText('30');
+  await expect(page.getByTestId('catalog-count')).not.toContainText('36');
   await expect(page.getByRole('link', { name: /^Table/ }).first()).toBeVisible();
 });
 

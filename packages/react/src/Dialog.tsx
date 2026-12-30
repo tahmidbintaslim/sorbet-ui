@@ -179,10 +179,13 @@ export const Dialog = React.forwardRef<HTMLDivElement, DialogProps>(
       loading = false,
       disableAnimation = false,
       children,
+      slotProps,
+      'aria-label': ariaLabel,
       ...rest
     },
     ref
   ) => {
+    const paper = slotProps?.paper;
     return (
       <StyledDialog
         ref={ref}
@@ -192,6 +195,12 @@ export const Dialog = React.forwardRef<HTMLDivElement, DialogProps>(
         $loading={loading}
         {...(disableAnimation && { transitionDuration: 0 })}
         {...rest}
+        // MUI leaves aria-label on the wrapper; the element with role="dialog" is the paper.
+        slotProps={
+          ariaLabel && typeof paper !== 'function'
+            ? { ...slotProps, paper: { 'aria-label': ariaLabel, ...paper } }
+            : slotProps
+        }
       >
         {loading && (
           <LoadingOverlay className="dialog-loading-overlay">

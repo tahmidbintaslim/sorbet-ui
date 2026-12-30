@@ -71,7 +71,9 @@ export default function DocsMobileNav() {
             '& .MuiButton-endIcon': { ml: 'auto' },
           }}
         >
-          Browse docs
+          <Box component="span" sx={{ flex: 'none' }}>
+            Browse docs
+          </Box>
           {current && (
             <Typography
               component="span"

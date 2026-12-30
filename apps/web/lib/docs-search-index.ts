@@ -1074,6 +1074,27 @@ export const SEARCH_INDEX: SearchEntry[] = [
     "keywords": "Rating"
   },
   {
+    "title": "NumberInput",
+    "href": "/docs/components/number-input",
+    "group": "Components",
+    "hint": "Number field with plus and minus buttons, limits, steps and fixed decimals.",
+    "keywords": "NumberInput"
+  },
+  {
+    "title": "CodeInput",
+    "href": "/docs/components/code-input",
+    "group": "Components",
+    "hint": "One-time code field that takes paste and codes filled in from a text message.",
+    "keywords": "CodeInput"
+  },
+  {
+    "title": "FileUpload",
+    "href": "/docs/components/file-upload",
+    "group": "Components",
+    "hint": "Drop zone and file picker that checks type, size and count, and lists the files.",
+    "keywords": "FileUpload"
+  },
+  {
     "title": "Avatar",
     "href": "/docs/components/avatar",
     "group": "Components",
@@ -1135,6 +1156,20 @@ export const SEARCH_INDEX: SearchEntry[] = [
     "group": "Components",
     "hint": "Brief, non-blocking message at the edge of the screen.",
     "keywords": "Snackbar"
+  },
+  {
+    "title": "Toast",
+    "href": "/docs/components/toast",
+    "group": "Components",
+    "hint": "Call toast() from anywhere to show a message, with undo, loading and promise support.",
+    "keywords": "toast Toaster"
+  },
+  {
+    "title": "EmptyState",
+    "href": "/docs/components/empty-state",
+    "group": "Components",
+    "hint": "Icon, title, next step and button for a list or page with nothing in it yet.",
+    "keywords": "EmptyState"
   },
   {
     "title": "Tabs",
@@ -1205,6 +1240,13 @@ export const SEARCH_INDEX: SearchEntry[] = [
     "group": "Components",
     "hint": "Floating panel anchored to an element.",
     "keywords": "Popover"
+  },
+  {
+    "title": "CommandPalette",
+    "href": "/docs/components/command-palette",
+    "group": "Components",
+    "hint": "Search box for every action in your app, opened with a keyboard shortcut.",
+    "keywords": "CommandPalette"
   },
   {
     "title": "Variants",
@@ -1711,6 +1753,118 @@ export const SEARCH_INDEX: SearchEntry[] = [
     "keywords": "color tints the filled stars; max sets how many there are."
   },
   {
+    "title": "Basic",
+    "href": "/docs/components/number-input#basic",
+    "group": "Examples",
+    "hint": "NumberInput",
+    "keywords": "Type, press the buttons or use the arrow keys. onChange gets a number, or null when the field is empty."
+  },
+  {
+    "title": "Decimals",
+    "href": "/docs/components/number-input#price",
+    "group": "Examples",
+    "hint": "NumberInput",
+    "keywords": "precision keeps two decimals and step sets how much each press adds."
+  },
+  {
+    "title": "Variants",
+    "href": "/docs/components/number-input#variants",
+    "group": "Examples",
+    "hint": "NumberInput",
+    "keywords": "Tinted, filled, outlined, borderless or underlined."
+  },
+  {
+    "title": "Sizes",
+    "href": "/docs/components/number-input#sizes",
+    "group": "Examples",
+    "hint": "NumberInput",
+    "keywords": "Same heights as TextField and Select, so they line up in a form."
+  },
+  {
+    "title": "States",
+    "href": "/docs/components/number-input#states",
+    "group": "Examples",
+    "hint": "NumberInput",
+    "keywords": "Error, disabled, and without the buttons."
+  },
+  {
+    "title": "Basic",
+    "href": "/docs/components/code-input#basic",
+    "group": "Examples",
+    "hint": "CodeInput",
+    "keywords": "Type or paste a code. onComplete runs when the last cell is filled."
+  },
+  {
+    "title": "Letters and numbers",
+    "href": "/docs/components/code-input#letters",
+    "group": "Examples",
+    "hint": "CodeInput",
+    "keywords": "mode accepts letters too. length sets the number of cells."
+  },
+  {
+    "title": "Variants",
+    "href": "/docs/components/code-input#variants",
+    "group": "Examples",
+    "hint": "CodeInput",
+    "keywords": "Tinted, filled, outlined, borderless or underlined."
+  },
+  {
+    "title": "Sizes",
+    "href": "/docs/components/code-input#sizes",
+    "group": "Examples",
+    "hint": "CodeInput",
+    "keywords": "Five sizes. Cells shrink to fit narrow screens."
+  },
+  {
+    "title": "States",
+    "href": "/docs/components/code-input#states",
+    "group": "Examples",
+    "hint": "CodeInput",
+    "keywords": "Error, masked and disabled."
+  },
+  {
+    "title": "Basic",
+    "href": "/docs/components/file-upload#basic",
+    "group": "Examples",
+    "hint": "FileUpload",
+    "keywords": "Drop files or browse. The list and the remove buttons are built in; uploading is up to your code."
+  },
+  {
+    "title": "Limits",
+    "href": "/docs/components/file-upload#limits",
+    "group": "Examples",
+    "hint": "FileUpload",
+    "keywords": "accept, maxSize and maxFiles also apply to dropped files. Refused files are explained under the drop zone."
+  },
+  {
+    "title": "In a form",
+    "href": "/docs/components/file-upload#form",
+    "group": "Examples",
+    "hint": "FileUpload",
+    "keywords": "Set name and the files are submitted with the form, no state needed."
+  },
+  {
+    "title": "Variants",
+    "href": "/docs/components/file-upload#variants",
+    "group": "Examples",
+    "hint": "FileUpload",
+    "keywords": "Tinted, filled, outlined, borderless or underlined."
+  },
+  {
+    "title": "Sizes",
+    "href": "/docs/components/file-upload#sizes",
+    "group": "Examples",
+    "hint": "FileUpload",
+    "keywords": "Five sizes, from a compact row to a large target."
+  },
+  {
+    "title": "States",
+    "href": "/docs/components/file-upload#states",
+    "group": "Examples",
+    "hint": "FileUpload",
+    "keywords": "Show your own upload error, or turn the field off."
+  },
+  {
     "title": "Initials",
     "href": "/docs/components/avatar#initials",
     "group": "Examples",
@@ -2111,6 +2265,69 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     "title": "Basic",
+    "href": "/docs/components/toast#basic",
+    "group": "Examples",
+    "hint": "Toast",
+    "keywords": "Render one Toaster near the root of your app, then call toast() from any event handler."
+  },
+  {
+    "title": "Types",
+    "href": "/docs/components/toast#types",
+    "group": "Examples",
+    "hint": "Toast",
+    "keywords": "Success, info, warning and error set the color and icon. description adds a second line."
+  },
+  {
+    "title": "Undo",
+    "href": "/docs/components/toast#undo",
+    "group": "Examples",
+    "hint": "Toast",
+    "keywords": "A toast with an action stays until it is used or closed."
+  },
+  {
+    "title": "Promise",
+    "href": "/docs/components/toast#promise",
+    "group": "Examples",
+    "hint": "Toast",
+    "keywords": "One toast that goes from loading to success or error."
+  },
+  {
+    "title": "Position",
+    "href": "/docs/components/toast#position",
+    "group": "Examples",
+    "hint": "Toast",
+    "keywords": "Set it for all toasts on Toaster, or for one toast."
+  },
+  {
+    "title": "Basic",
+    "href": "/docs/components/empty-state#basic",
+    "group": "Examples",
+    "hint": "EmptyState",
+    "keywords": "Say what is missing and offer the one step that fills it."
+  },
+  {
+    "title": "No results",
+    "href": "/docs/components/empty-state#search",
+    "group": "Examples",
+    "hint": "EmptyState",
+    "keywords": "For a search or filter with no matches, offer a way back."
+  },
+  {
+    "title": "Variants",
+    "href": "/docs/components/empty-state#variants",
+    "group": "Examples",
+    "hint": "EmptyState",
+    "keywords": "Tinted, filled, dashed outline, or no box at all."
+  },
+  {
+    "title": "Sizes",
+    "href": "/docs/components/empty-state#sizes",
+    "group": "Examples",
+    "hint": "EmptyState",
+    "keywords": "From a small panel to a whole page."
+  },
+  {
+    "title": "Basic",
     "href": "/docs/components/tabs#basic",
     "group": "Examples",
     "hint": "Tabs",
@@ -2507,5 +2724,33 @@ export const SEARCH_INDEX: SearchEntry[] = [
     "group": "Examples",
     "hint": "Popover",
     "keywords": "loading covers the panel with a spinner while its content loads."
+  },
+  {
+    "title": "Basic",
+    "href": "/docs/components/command-palette#basic",
+    "group": "Examples",
+    "hint": "CommandPalette",
+    "keywords": "Open it from a button. Type to filter, move with the arrow keys and press Enter."
+  },
+  {
+    "title": "Groups, icons and shortcuts",
+    "href": "/docs/components/command-palette#groups",
+    "group": "Examples",
+    "hint": "CommandPalette",
+    "keywords": "group adds headings, and keywords help people find a command by another word: try “dark”."
+  },
+  {
+    "title": "Keyboard shortcut",
+    "href": "/docs/components/command-palette#hotkey",
+    "group": "Examples",
+    "hint": "CommandPalette",
+    "keywords": "With hotkey it needs no state. This one opens with Ctrl or Command and J; most apps use K, as this site does for its own search."
+  },
+  {
+    "title": "No results",
+    "href": "/docs/components/command-palette#empty",
+    "group": "Examples",
+    "hint": "CommandPalette",
+    "keywords": "emptyText can point people somewhere useful."
   }
 ];

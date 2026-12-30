@@ -78,6 +78,11 @@ export default async function ComponentPage({ params }: { params: Params }) {
             </Typography>
             <Playground slug={demo.slug} />
             <CodeBlock code={`import { ${demo.imports.join(', ')} } from '@sorbet-ui/react';`} label="Import statement" />
+            {demo.since && (
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                Needs @sorbet-ui/react {demo.since} or newer.
+              </Typography>
+            )}
           </section>
 
           <Box component="section" aria-labelledby="examples" sx={section}>

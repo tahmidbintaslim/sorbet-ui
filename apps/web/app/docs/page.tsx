@@ -47,7 +47,7 @@ const BOX = [
   { href: '/docs/installation', title: 'Installation', note: 'Build the packages, install them, and render your first component.' },
   { href: '/docs/migrating-from-mui', title: 'Migrating from MUI', note: 'Restyle an existing app, then adopt components one screen at a time.' },
   { href: '/docs/theming', title: 'Theming', note: 'The light and dark themes, and how to extend them like any MUI theme.' },
-  { href: '/docs/components', title: 'Components', note: '30 components with live examples and props tables.' },
+  { href: '/docs/components', title: 'Components', note: '36 components with live examples and props tables.' },
   { href: '/blocks', title: 'Blocks', note: 'Ready-made page sections: heroes, pricing, dashboards and more. Copy the code.' },
   { href: '/templates', title: 'Templates', note: 'Full app screens to start from, shown on phone, tablet and desktop.' },
 ];
@@ -92,7 +92,7 @@ export default function Introduction() {
         <CodeBlock code={THEME} title="Root.tsx" label="Wrap your app in the Sorbet theme" />
         <H3 id="the-components">The components</H3>
         <p>
-          <code>@sorbet-ui/react</code> has 30 components built on MUI. Each takes the same three
+          <code>@sorbet-ui/react</code> has 36 components built on MUI. Each takes the same three
           props, plus the props of the MUI component it wraps, so <code>sx</code> and your theme keep
           working.
         </p>

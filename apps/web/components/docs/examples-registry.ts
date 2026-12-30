@@ -72,6 +72,22 @@ import RatingWithLabel from '@/docs-examples/rating/03-with-label';
 import RatingReadOnly from '@/docs-examples/rating/04-read-only';
 import RatingSizes from '@/docs-examples/rating/05-sizes';
 import RatingColorsAndMax from '@/docs-examples/rating/06-colors-and-max';
+import NumberInputBasic from '@/docs-examples/number-input/01-basic';
+import NumberInputPrice from '@/docs-examples/number-input/02-price';
+import NumberInputVariants from '@/docs-examples/number-input/03-variants';
+import NumberInputSizes from '@/docs-examples/number-input/04-sizes';
+import NumberInputStates from '@/docs-examples/number-input/05-states';
+import CodeInputBasic from '@/docs-examples/code-input/01-basic';
+import CodeInputLetters from '@/docs-examples/code-input/02-letters';
+import CodeInputVariants from '@/docs-examples/code-input/03-variants';
+import CodeInputSizes from '@/docs-examples/code-input/04-sizes';
+import CodeInputStates from '@/docs-examples/code-input/05-states';
+import FileUploadBasic from '@/docs-examples/file-upload/01-basic';
+import FileUploadLimits from '@/docs-examples/file-upload/02-limits';
+import FileUploadForm from '@/docs-examples/file-upload/03-form';
+import FileUploadVariants from '@/docs-examples/file-upload/04-variants';
+import FileUploadSizes from '@/docs-examples/file-upload/05-sizes';
+import FileUploadStates from '@/docs-examples/file-upload/06-states';
 import AvatarInitials from '@/docs-examples/avatar/01-initials';
 import AvatarImage from '@/docs-examples/avatar/02-image';
 import AvatarStatus from '@/docs-examples/avatar/03-status';
@@ -129,6 +145,15 @@ import SnackbarWithAction from '@/docs-examples/snackbar/03-with-action';
 import SnackbarPosition from '@/docs-examples/snackbar/04-position';
 import SnackbarVariants from '@/docs-examples/snackbar/05-variants';
 import SnackbarLoading from '@/docs-examples/snackbar/06-loading';
+import ToastBasic from '@/docs-examples/toast/01-basic';
+import ToastTypes from '@/docs-examples/toast/02-types';
+import ToastUndo from '@/docs-examples/toast/03-undo';
+import ToastPromise from '@/docs-examples/toast/04-promise';
+import ToastPosition from '@/docs-examples/toast/05-position';
+import EmptyStateBasic from '@/docs-examples/empty-state/01-basic';
+import EmptyStateSearch from '@/docs-examples/empty-state/02-search';
+import EmptyStateVariants from '@/docs-examples/empty-state/03-variants';
+import EmptyStateSizes from '@/docs-examples/empty-state/04-sizes';
 import TabsBasic from '@/docs-examples/tabs/01-basic';
 import TabsVariants from '@/docs-examples/tabs/02-variants';
 import TabsWithIcons from '@/docs-examples/tabs/03-with-icons';
@@ -186,6 +211,10 @@ import PopoverPositions from '@/docs-examples/popover/02-positions';
 import PopoverWithActions from '@/docs-examples/popover/03-with-actions';
 import PopoverVariants from '@/docs-examples/popover/04-variants';
 import PopoverLoading from '@/docs-examples/popover/05-loading';
+import CommandPaletteBasic from '@/docs-examples/command-palette/01-basic';
+import CommandPaletteGroups from '@/docs-examples/command-palette/02-groups';
+import CommandPaletteHotkey from '@/docs-examples/command-palette/03-hotkey';
+import CommandPaletteEmpty from '@/docs-examples/command-palette/04-empty';
 
 export const EXAMPLE_COMPONENTS: Record<string, Record<string, ComponentType>> = {
   "button": {
@@ -282,6 +311,28 @@ export const EXAMPLE_COMPONENTS: Record<string, Record<string, ComponentType>> =
     "sizes": RatingSizes,
     "colors-and-max": RatingColorsAndMax,
   },
+  "number-input": {
+    "basic": NumberInputBasic,
+    "price": NumberInputPrice,
+    "variants": NumberInputVariants,
+    "sizes": NumberInputSizes,
+    "states": NumberInputStates,
+  },
+  "code-input": {
+    "basic": CodeInputBasic,
+    "letters": CodeInputLetters,
+    "variants": CodeInputVariants,
+    "sizes": CodeInputSizes,
+    "states": CodeInputStates,
+  },
+  "file-upload": {
+    "basic": FileUploadBasic,
+    "limits": FileUploadLimits,
+    "form": FileUploadForm,
+    "variants": FileUploadVariants,
+    "sizes": FileUploadSizes,
+    "states": FileUploadStates,
+  },
   "avatar": {
     "initials": AvatarInitials,
     "image": AvatarImage,
@@ -356,6 +407,19 @@ export const EXAMPLE_COMPONENTS: Record<string, Record<string, ComponentType>> =
     "position": SnackbarPosition,
     "variants": SnackbarVariants,
     "loading": SnackbarLoading,
+  },
+  "toast": {
+    "basic": ToastBasic,
+    "types": ToastTypes,
+    "undo": ToastUndo,
+    "promise": ToastPromise,
+    "position": ToastPosition,
+  },
+  "empty-state": {
+    "basic": EmptyStateBasic,
+    "search": EmptyStateSearch,
+    "variants": EmptyStateVariants,
+    "sizes": EmptyStateSizes,
   },
   "tabs": {
     "basic": TabsBasic,
@@ -433,5 +497,11 @@ export const EXAMPLE_COMPONENTS: Record<string, Record<string, ComponentType>> =
     "with-actions": PopoverWithActions,
     "variants": PopoverVariants,
     "loading": PopoverLoading,
+  },
+  "command-palette": {
+    "basic": CommandPaletteBasic,
+    "groups": CommandPaletteGroups,
+    "hotkey": CommandPaletteHotkey,
+    "empty": CommandPaletteEmpty,
   },
 };

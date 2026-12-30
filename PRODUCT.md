@@ -23,7 +23,7 @@ A drop-in modern skin for MUI, not a new component library. Teams keep MUI's API
 - npm org `sorbet-ui` exists; first publish (0.1.0) waits on the owner's explicit go-ahead.
 
 ## Capabilities and Constraints
-- 30 components: Accordion, Alert, Autocomplete, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, Chip, DatePicker, Dialog, Drawer, Menu, Pagination, Popover, Progress, Radio, Rating, Select, Skeleton, Slider, Snackbar, Stepper, Switch, Table, Tabs, TextField, ToggleButtonGroup, Tooltip — each with stories and tests.
+- 36 components: Accordion, Alert, Autocomplete, Avatar, Badge, Breadcrumbs, Button, Card, Checkbox, Chip, CodeInput, CommandPalette, DatePicker, Dialog, Drawer, EmptyState, FileUpload, Menu, NumberInput, Pagination, Popover, Progress, Radio, Rating, Select, Skeleton, Slider, Snackbar, Stepper, Switch, Table, Tabs, TextField, Toast, ToggleButtonGroup, Tooltip — each with stories and tests.
 - 54 copy-paste blocks across 18 categories, 8 free page templates, and a working admin demo on the website.
 - Must stay API-compatible with MUI props where it wraps them.
 - Undecided: further v1 gap components (e.g. app shell). Accordion, Menu, Stepper and Skeleton were added on the owner's approval.

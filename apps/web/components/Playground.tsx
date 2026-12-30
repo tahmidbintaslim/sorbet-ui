@@ -75,7 +75,7 @@ export default function Playground({ slug }: { slug: string }) {
           {demo.render({ variant, color, size }, flags)}
         </Box>
       </CandyFrame>
-      <Stack direction="row" spacing={2} sx={{ mt: 2, flexWrap: 'wrap', rowGap: 2 }}>
+      <Stack direction="row" sx={{ mt: 2, flexWrap: 'wrap', gap: 2 }}>
         {pick('Variant', variant, VARIANTS, setVariant)}
         {pick('Color', color, COLORS, setColor, true)}
         {pick('Size', size, SIZES, setSize)}

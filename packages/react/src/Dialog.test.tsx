@@ -61,4 +61,13 @@ describe('Dialog', () => {
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Confirm' })).toBeInTheDocument();
   });
+
+  it('puts aria-label on the dialog itself', () => {
+    render(
+      <Dialog open aria-label="Search">
+        <DialogContent>Results</DialogContent>
+      </Dialog>
+    );
+    expect(screen.getByRole('dialog')).toHaveAttribute('aria-label', 'Search');
+  });
 });

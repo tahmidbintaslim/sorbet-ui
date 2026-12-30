@@ -147,7 +147,7 @@ export function CommandLine({ command, label = 'Install command', mt = 3 }: { co
         py: 0.5,
         border: 1,
         borderColor: 'divider',
-        borderRadius: 999,
+        borderRadius: '24px',
         bgcolor: 'background.paper',
         maxWidth: '100%',
       }}
@@ -163,7 +163,8 @@ export function CommandLine({ command, label = 'Install command', mt = 3 }: { co
           flex: 1,
           minWidth: 0,
           overflowX: 'auto',
-          whiteSpace: 'nowrap',
+          // Phones wrap at the spaces, so the whole command can be read.
+          whiteSpace: { xs: 'normal', sm: 'nowrap' },
           fontFamily: MONO,
           fontSize: 14,
           py: 1,
@@ -171,7 +172,15 @@ export function CommandLine({ command, label = 'Install command', mt = 3 }: { co
           '&::-webkit-scrollbar': { display: 'none' },
         }}
       >
-        {command}
+        {/* Inline blocks: break between words, never inside a package name like @sorbet-ui/react. */}
+        {command.split(' ').map((word, i) => (
+          <React.Fragment key={i}>
+            {i > 0 && ' '}
+            <Box component="span" sx={{ display: 'inline-block' }}>
+              {word}
+            </Box>
+          </React.Fragment>
+        ))}
       </Box>
       <CopyButton text={command} />
     </Box>
