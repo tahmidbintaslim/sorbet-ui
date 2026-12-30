@@ -42,7 +42,7 @@ Every component is bound to the variables. To change a component's color, set th
 Repo Actions secrets (names only; values live in GitHub settings):
 
 - `NPM_TOKEN`: publishes to npm from `release.yml`
-- `PAT`: lets the release workflow open the Version Packages PR so CI runs on it
+- `PAT`: no longer used by the release workflow (it could not create branches)
 - `CHROMATIC_PROJECT_TOKEN`: Chromatic visual tests
 
 Site environment variables are listed in [apps/web/.env.example](apps/web/.env.example) (Sentry DSN, Clarity id). All are optional: leave one empty and that service is off.

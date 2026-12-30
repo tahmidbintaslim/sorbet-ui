@@ -8,8 +8,9 @@
 #    whose version is not on npm yet, with provenance, then tags the commit and
 #    creates a GitHub release per package.
 #
-# Secrets: NPM_TOKEN (publish rights for the @sorbet-ui scope). PAT is optional:
-# with it, the Version Packages pull request also runs CI.
+# Secrets: NPM_TOKEN (publish rights for the @sorbet-ui scope). GitHub does not
+# start CI on a pull request opened with GITHUB_TOKEN; this workflow runs the type
+# check and unit tests itself before it versions or publishes.
 
 name: Release
 
@@ -74,7 +75,7 @@ jobs:
           pr-title: 'chore(release): version packages'
           commit-message: 'chore(release): version packages'
           create-github-releases: true
-          github-token: ${{ secrets.PAT || secrets.GITHUB_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
