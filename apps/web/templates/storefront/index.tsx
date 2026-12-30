@@ -398,7 +398,8 @@ export default function Storefront({ accent = 'danger' }: { accent?: Accent }) {
       {/* Quick view */}
       <Dialog open={viewOpen} onClose={() => setViewOpen(false)} maxWidth="md" fullWidth aria-labelledby={viewTitle} slotProps={{ transition: { onExited: () => setViewing(null) } }}>
         {viewing && (
-          <DialogContent sx={{ p: 0 }}>
+          // `&&`: Dialog sets its own content padding with a more specific rule.
+          <DialogContent sx={{ '&&': { p: 0 } }}>
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' } }}>
               <Box sx={{ bgcolor: 'action.hover', p: 3, display: 'grid', placeItems: 'center' }}>
                 <Box sx={{ width: '100%', maxWidth: 340 }}>

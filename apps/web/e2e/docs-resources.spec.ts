@@ -29,7 +29,7 @@ test('faq: a question opens and closes from the keyboard', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(q).toHaveAttribute('aria-expanded', 'true');
   const panel = page.locator(`#${await q.getAttribute('aria-controls')}`);
-  await expect(panel).toContainText('Version 0.1.1 is on npm');
+  await expect(panel).toContainText('Version 0.2.0 is on npm');
   await page.keyboard.press('Space');
   await expect(q).toHaveAttribute('aria-expanded', 'false');
 });
@@ -81,6 +81,8 @@ test('changelog: lists root and package releases with distinct links', async ({ 
       const heading = section.getByRole('heading', { level: 2 });
       await expect(heading).toBeVisible();
       await expect(section.getByTestId('release')).toHaveAttribute('data-version', version);
+      // Packages carry the newest versions, so only their first entry is the latest.
+      await expect(section.getByText('Latest', { exact: true })).toHaveCount(history.name && index === 0 ? 1 : 0);
 
       const id = await heading.getAttribute('id');
       expect(id, title).toBeTruthy();
