@@ -113,7 +113,7 @@ Releases use [Changesets](https://github.com/changesets/changesets), like most o
 2. On every push to `main`, `release.yml` opens or updates a **Version Packages** pull request that bumps the versions and writes each package's `CHANGELOG.md`.
 3. Merging that pull request runs `release.yml` again. It builds, type-checks and tests, then `changeset publish` publishes every package whose version is not on npm yet, with npm provenance, tags the commit (`@sorbet-ui/react@0.2.0`) and creates a GitHub release per package.
 
-Secrets: `NPM_TOKEN` (publish rights for the `@sorbet-ui` scope) and, optionally, `PAT`, so the Version Packages pull request also runs CI.
+Secrets: `NPM_TOKEN` (publish rights for the `@sorbet-ui` scope) only. CI does not start by itself on the Version Packages pull request; the release workflow runs the type check and unit tests before it publishes.
 
 Private packages (`docs`, `web`) are never versioned or published.
 
