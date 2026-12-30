@@ -215,7 +215,7 @@ export default function Page() {
           <li>Fill in the pull request template: what changed, which issue it fixes, how you tested it, and screenshots for UI changes.</li>
           <li>A maintainer reviews it, every check must pass, and it is squash-merged into <code>main</code>.</li>
           <li>
-            Your change ships in the next release. The maintainer versions packages with Changesets and publishes by creating a GitHub release; a merge never publishes on its own.
+            Your change ships in the next release. Changesets collects the changes into a version pull request, and the maintainer publishes to npm by merging that one.
             See the <Link href="/docs/changelog">changelog</Link>.
           </li>
         </ul>

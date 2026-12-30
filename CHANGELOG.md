@@ -2,7 +2,7 @@
 
 All notable changes to Sorbet UI are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-Once releases start, Changesets also writes a `CHANGELOG.md` inside each published package.
+Releases after 0.1.0 are listed per package, in the `CHANGELOG.md` inside each published package.
 
 ## [0.1.0] - 2026-12-07
 

@@ -105,17 +105,15 @@ export default function Page() {
   const packageLogs = logs.filter((l) => l !== root);
 
   const toc: TocItem[] = [
-    ...(root?.releases ?? []).map((r) => ({ id: releaseId(r), label: r.version, depth: 2 as const })),
     ...(pending.length ? [{ id: 'pending', label: 'Pending changes', depth: 2 as const }] : []),
     ...packageLogs.flatMap((l) => l.releases.map((r) => ({ id: releaseId(r, `${pkgSlug(l.source)}-`), label: `${pkgName(l.source)} ${r.version}`, depth: 2 as const }))),
+    ...(root?.releases ?? []).map((r) => ({ id: releaseId(r), label: r.version, depth: 2 as const })),
     { id: 'releases', label: 'How releases work', depth: 2 },
   ];
 
   return (
     <GuidePage href="/docs/changelog" doodle="jar" aside="fresh batches" toc={toc}>
       {root && <Blocks blocks={root.intro} />}
-
-      {root?.releases.map((r, i) => <ReleaseEntry key={r.version} release={r} latest={i === 0 && !r.unreleased} prefix="" />)}
 
       {pending.length > 0 && (
         <Section id="pending" title="Pending changes">
@@ -132,15 +130,17 @@ export default function Page() {
       )}
 
       {packageLogs.flatMap((l) =>
-        l.releases.map((r) => (
-          <ReleaseEntry key={`${l.source}-${r.version}`} release={r} latest={false} prefix={`${pkgSlug(l.source)}-`} pkg={pkgName(l.source)} />
+        l.releases.map((r, i) => (
+          <ReleaseEntry key={`${l.source}-${r.version}`} release={r} latest={i === 0} prefix={`${pkgSlug(l.source)}-`} pkg={pkgName(l.source)} />
         )),
       )}
 
+      {root?.releases.map((r, i) => <ReleaseEntry key={r.version} release={r} latest={i === 0 && !r.unreleased && packageLogs.length === 0} prefix="" />)}
+
       <Section id="releases" title="How releases work">
         <p>
-          The maintainer versions the packages with Changesets and publishes them to npm by creating a GitHub release. A merge or push never publishes on its own. Once releases start, each published package also gets its own
-          changelog, and this page picks it up.
+          Changesets collects merged changes into a version pull request. The maintainer publishes to npm by merging it, which also creates a GitHub release. Each published package has its own changelog, and this page picks it
+          up.
         </p>
         <p>
           This page is built from the repository&apos;s{' '}

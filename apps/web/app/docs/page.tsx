@@ -165,7 +165,7 @@ export default function Introduction() {
 
       <Section id="status" title="Project status">
         <Alert variant="soft" color="info" data-testid="intro-status">
-          <AlertTitle>Version 0.1.1</AlertTitle>
+          <AlertTitle>Version 0.2.0</AlertTitle>
           It is on npm; see <Link href="/docs/installation" color="inherit" sx={{ fontWeight: 600 }}>Installation</Link>. While the version is 0.x,
           minor releases can change APIs; the changelog says what changed and how to update.
         </Alert>
